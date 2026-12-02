@@ -1,2 +1,2 @@
-//Seulement pour tester les routes
+<!-- Seulement pour tester les routes -->
 <h1>Accueil</h1>
