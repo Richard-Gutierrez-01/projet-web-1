@@ -122,6 +122,7 @@ CREATE TABLE reviews (
   text    TEXT NULL,
   created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
+  UNIQUE KEY uq_reviews_shop_user (shop_id, user_id),
   CONSTRAINT ck_reviews_rating CHECK (rating BETWEEN 1 AND 5),
   CONSTRAINT fk_reviews_shop FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE,
   CONSTRAINT fk_reviews_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
