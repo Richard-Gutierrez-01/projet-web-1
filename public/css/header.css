@@ -104,6 +104,11 @@ nav.nav-authenticated .nav-account {
 	margin: 0 -4px;       	/* compense exactement les +4px ajoutés */
 }
 
+.nav-account li.nav-cart:hover {
+	padding: 0;
+	margin: 0;
+}
+
 /* Button light/dark mode */
 .theme-mode{ 
     display: flex;
@@ -125,6 +130,21 @@ nav.nav-authenticated .nav-account {
 	margin: 0 -4px;			/* compense exactement les +4px */
 }
 
+/* Button cart */
+a.theme-mode {
+	padding: 6px 8px;
+}
+
+a.theme-mode img {
+	width: 20px;
+	height: 20px;
+}
+
+a.theme-mode:hover {
+	padding: 6px 12px;
+	margin: 0 -4px;
+}
+
 /* Handles the light/dark mode changes */
 .logo-light{
     display: inline;
@@ -142,6 +162,18 @@ body.dark .logo-dark {
 body.dark .icon-moon,
 body.dark .logo-light {
 	display: none;
+}
+
+.cart-dark {
+	display: none;
+}
+
+body.dark .cart-light {
+	display: none;
+}
+
+body.dark .cart-dark {
+	display: inline;
 }
 
 body.dark .base_header::before {
@@ -353,6 +385,9 @@ nav.mobile,
 	.theme-slot {
 		position: relative;
 		z-index: 11;
+		display: flex;
+		align-items: center;
+		gap: 8px;
 	}
 
 	.theme-mode{
@@ -363,6 +398,11 @@ nav.mobile,
 	.theme-mode:hover {
 		padding: 8px 10px; 		
 		margin: 0;			
+	}
+
+	a.theme-mode:hover {
+		padding: 6px 8px;
+		margin: 0;
 	}
 
 	/*Logo */

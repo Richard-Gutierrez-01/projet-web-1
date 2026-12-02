@@ -4,23 +4,34 @@
 {# ===== Navigation bureau ===== #}
 <nav{% if not guest %} class="nav-authenticated"{% endif %}>
     {% if not guest %}
-        {# À ADAPTER PLUS TARD : liens différents selon le rôle (client ou admin) #}
-        <ul class="nav-links">
-            <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
-            <li><a href="{{ base }}/shops/create">Ajouter une crèmerie</a></li>
-            <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
-        </ul>
+        {% if session.user_role == 'client' %}
+            <ul class="nav-links">
+                <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
+                <li><a href="{{ base }}/account/orders">Mes commandes</a></li>
+            </ul>
+        {% else %}
+            {# À IMPLÉMENTER PLUS TARD : liens du propriétaire et de l'admin #}
+        {% endif %}
 
         <a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
         <a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
 
         <ul class="nav-account theme-slot">
-            <li class="btn"><a href="{{ base }}/user">Compte</a></li>
+            <li class="btn"><a href="{{ base }}/account">Compte</a></li>
             <li class="btn">
                 <form method="post" action="{{ base }}/logout">
                     <button type="submit">Se déconnecter</button>
                 </form>
             </li>
+            {# Panier : seulement pour les clients. nav.js ajoute le bouton du thème juste après #}
+            {% if session.user_role == 'client' %}
+                <li class="nav-cart">
+                    <a href="{{ base }}/cart" class="theme-mode" aria-label="Panier">
+                        <img src="{{ asset }}/img/cart-icon.svg" alt="" class="cart-light">
+                        <img src="{{ asset }}/img/cart-icon-dark.svg" alt="" class="cart-dark">
+                    </a>
+                </li>
+            {% endif %}
         </ul>
     {% else %}
         <a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
@@ -29,7 +40,7 @@
         <ul class="nav-account theme-slot">
             <li class="btn"><a href="{{ base }}/login">Se connecter</a></li>
             <li class="btn"><a href="{{ base }}/register/client">Créer un compte client</a></li>
-                <li class="btn"><a href="{{ base }}/register/owner">Créer un compte propriétaire</a></li>
+            <li class="btn"><a href="{{ base }}/register/owner">Créer un compte propriétaire</a></li>
         </ul>
     {% endif %}
 </nav>
@@ -45,17 +56,28 @@
     <a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
     <a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
 
-    <div class="theme-slot"></div>
+    {# nav.js ajoute le bouton du thème à la fin de cette div, donc après le panier #}
+    <div class="theme-slot">
+        {% if not guest and session.user_role == 'client' %}
+            <a href="{{ base }}/cart" class="theme-mode" aria-label="Panier">
+                <img src="{{ asset }}/img/cart-icon.svg" alt="" class="cart-light">
+                <img src="{{ asset }}/img/cart-icon-dark.svg" alt="" class="cart-dark">
+            </a>
+        {% endif %}
+    </div>
 
     <div class="mobile-menu" id="mobile-menu" popover>
         {% if not guest %}
-            <ul class="nav-links">
-                <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
-                <li><a href="{{ base }}/shops/create">Ajouter une crèmerie</a></li>
-                <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
-            </ul>
+            {% if session.user_role == 'client' %}
+                <ul class="nav-links">
+                    <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
+                    <li><a href="{{ base }}/account/orders">Mes commandes</a></li>
+                </ul>
+            {% else %}
+                {# À IMPLÉMENTER PLUS TARD : liens du propriétaire et de l'admin #}
+            {% endif %}
             <ul class="nav-account">
-                <li class="btn"><a href="{{ base }}/user">Compte</a></li>
+                <li class="btn"><a href="{{ base }}/account">Compte</a></li>
                 <li class="btn">
                     <form method="post" action="{{ base }}/logout">
                         <button type="submit">Se déconnecter</button>
