@@ -1,0 +1,283 @@
+/* --------------------------------------------------
+PAGES ACCUEIL, MES CRÈMERIES & MES FAVORIS
+-------------------------------------------------- */
+
+/* MAIN */
+main {
+  padding: 2rem;
+}
+
+/* TITLE home page only */
+.titre_accueil {
+  margin: 3.5rem 0 1rem 0;
+}
+
+/* LINK inside H2 */
+h2 a {
+  font-family: var(--font-title);
+  font-size: 48px;
+  line-height: 110%;
+  text-decoration: none;
+  color: #000;
+}
+
+h2 a:hover {
+  text-decoration: black wavy underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5rem;
+}
+
+/* P (Says the number of ice cream shops showing up) */
+.nombre_cremerie {
+  margin: 1rem 0;
+}
+
+/* OL */
+.liste_creme {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: 1fr 1fr;
+  margin: 2rem 0 0 0;
+  gap: 2rem;
+}
+
+/* ARTICLE */
+.article_creme {
+  grid-template-rows: repeat(4, auto) 1fr;
+  height: 100%;
+	box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  border: 1px solid var(--green-bush);
+  border-radius: 2rem;
+  padding: 2rem;
+  row-gap: 1.5rem;
+  column-gap: 3rem;
+  
+}
+
+/* FIGURE */
+.image_creme {
+  grid-row: 1 / -1;
+}
+
+/* IMG inside FIGURE */
+.image_creme img {
+  aspect-ratio: 1/1;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2rem;
+}
+
+/* FIGCAPTION & P (for the description of each cards) */
+figcaption{
+  text-align: center;
+   margin-top: 0.5rem;
+}
+
+.description {
+  margin: 0;
+}
+
+/* ADDRESS */
+address {
+  display: flex;
+  /* margin: 0.5rem 0 0.5rem 0; */
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* localisation IMG icone  - prevents deformation */
+.icone_adresse {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0; /* does not shrink in flex */
+}
+
+/* P (for the note) */
+.note {
+  border: 1px solid var(--green-bush);
+  background-color: var(--green-bush);
+  border-radius: 1rem;
+  color: var(--french-vanilla);
+  text-align: center;
+  padding: 0.25rem 1rem;
+  width: fit-content;
+  
+}
+
+/* UL (little list of the types of ice cream) */
+.categories_creme {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 1rem;
+  column-gap: 1.5rem;
+  width: fit-content;
+}
+
+/* LI */
+.type_creme {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* IMG icone svg */
+.icone_creme {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* --------------------------------------------------
+                    MODE SOMBRE
+-------------------------------------------------- */
+/* Most text (from main & footer) will switch to the color white here */
+body.dark h1,
+body.dark h2 a,
+body.dark figcaption,
+body.dark .nombre_cremerie,
+body.dark address,
+body.dark .description,
+body.dark .type_creme,
+body.dark .none_creme {
+  color: var(--french-vanilla);
+}
+
+/* To change the color of the wavy underline in dark mode */
+body.dark h2 a:hover {
+  text-decoration: var(--french-vanilla) wavy underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5rem;
+}
+
+body.dark .article_creme,
+body.dark .note {
+  border: 1px solid var(--green-mint);
+}
+
+body.dark .note {
+  background-color: var(--green-mint);
+  color: var(--dark-chocolat);
+}
+
+/* --------------------------------------------------
+    VERSION TABLETTE
+-------------------------------------------------- */
+@media (max-width: 1300px) {
+  .article_creme {
+    grid-template-columns: 1fr 2fr;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+
+  .image_creme img {
+    height: auto;
+    aspect-ratio: 1 / 2;
+    border-radius: 1rem;
+  }
+
+  h2 a {
+    font-size: 36px; /* shortens the title a bit */
+  }
+}
+
+/* --------------------------------------------------
+    VERSION MOBILE 
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+  /* The list of cards switches to 1 column.*/
+  .liste_creme {
+    grid-template-columns: 1fr;
+		grid-auto-rows: auto;
+		gap: 1rem;
+  }
+
+  /* The card itself switches to 1 column. */
+  .article_creme {
+    grid-template-columns: 1fr;
+		grid-template-rows: none;
+		padding: 1rem;
+		gap: 1rem;
+  }
+
+  /* The image should no longer take up 5 grid lines. */
+  .image_creme {
+    grid-row: auto;
+    padding-right: 0;
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Square image */
+  .image_creme img {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  /* Centers the text and the elements. */
+  .article_creme h2,
+  .article_creme .description,
+  .nombre_cremerie {
+    text-align: center;
+  }
+
+  /* Centered address block, icon aligned with the first line */
+  .article_creme address {
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 20rem;
+    margin: 0 auto;
+  }
+
+  /* Slight nudge to center the icon on the first text line */
+  .icone_adresse {
+    margin-top: -0.1rem;
+  }
+
+  /* The list of categories takes the full width and centers itself */
+  .categories_creme {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* The note is centered and aligned with IMG */
+  .note {
+    margin: 0.5rem auto;
+    width: fit-content;
+    padding: 4px 2.2rem;
+  }
+
+  /* Smaller title */
+  h2 a {
+    font-size: 32px;
+  }
+
+  /* The title goes above the image */
+  .article_creme h2 {
+    order: -1;
+  }
+
+  /* Margins/gaps aligned on the 16px grid */
+  main {
+    padding: 1rem;
+  }
+
+
+}
+
+@media screen and (max-width: 500px) {
+  .article_creme address {
+    align-items: flex-start;
+  }
+  .icone_adresse {
+    margin-top: -0.1rem; /* align with 1st line */
+  }
+}

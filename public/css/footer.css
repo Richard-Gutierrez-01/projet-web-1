@@ -1,0 +1,36 @@
+footer::before {
+	content: "";
+	display: block;
+	height: 16px;
+	background-image: url("../img/stripes-footer-light.svg");
+	background-repeat: no-repeat;
+	background-size: 100% auto;
+}
+
+footer p { 
+    text-align: center;
+    margin: 1.5rem;
+}
+
+
+body.dark footer p {
+    color: var(--french-vanilla);
+}
+
+body.dark footer::before {
+    background-image: url("../img/stripes-footer-dark.svg");
+}
+
+/* --------------------------------------------------
+    VERSION MOBILE 
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+    footer p {
+        margin: 1rem;
+    }
+
+    footer::before {
+		height: 24px;
+		background-size: 200% auto;
+	}
+}

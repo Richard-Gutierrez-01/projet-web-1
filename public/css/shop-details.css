@@ -1,0 +1,306 @@
+/* --------------------------------------------------
+    VERSION DESKTOP
+-------------------------------------------------- */
+
+/* Page grid: details on the left, photos and reviews on the right */
+.shop-page {
+    --shop-card-bg: var(--default-form-light);
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 2rem;
+    align-items: start;
+
+}
+
+body.dark .shop-page {
+    --shop-card-bg: var(--default-form-dark);
+}
+
+.shop-page__header {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* Left column stays visible while the right column scrolls */
+.shop-page__side {
+    position: sticky;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.shop-page__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+}
+
+/* Slot for the reviews section */
+.shop-page__reviews {
+    min-width: 0;
+}
+
+/* No empty pill before a message is shown */
+.favorite-message:empty {
+    display: none;
+}
+
+/* Space between the message and the page title */
+.container__messages.favorite-message {
+    margin-bottom: 3rem;
+}
+
+/* Pink cards shared by details and photos */
+.shop-details,
+.shop-photos {
+    padding: 3rem 2rem 2rem;
+    background-color: var(--shop-card-bg);
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    color: #000;
+}
+
+body.dark .shop-details,
+body.dark .shop-photos {
+    border-color: var(--bubble-gum);
+}
+
+/* Centered on the card padding line, like the Photos title */
+.shop-details__title {
+    margin-top: -0.5em;
+    line-height: 1;
+    text-align: center;
+}
+
+.shop-details__item {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--french-vanilla);
+    border: 2px solid var(--strawberry);
+    border-radius: 1.5rem;
+    box-shadow: var(--pink-shadow);
+}
+
+body.dark .shop-details__item {
+    border-color: var(--bubble-gum);
+    box-shadow: var(--pink-shadow-dark);
+}
+
+.shop-details__label {
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Address partial is shared, so fixed only inside this card */
+.shop-details address,
+body.dark .shop-details address {
+    color: #000;
+}
+
+.shop-details__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    list-style: none;
+}
+
+.shop-details__category {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.shop-details__icon {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+/* Buttons under the details card (edit shop or favorites) */
+.shop-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.shop-actions__btn {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    border: 0;
+    border-radius: 2rem;
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.dark .shop-actions__btn {
+    background-color: var(--french-vanilla);
+    color: var(--dark-chocolat);
+}
+
+.shop-photos__frame {
+    position: relative;
+    padding: 2rem 1.5rem 1.5rem;
+    border: 2px solid #000;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Title sits on the frame border */
+.shop-photos__title {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 1rem;
+    line-height: 1;
+    background-color: var(--shop-card-bg);
+}
+
+.shop-photos__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.shop-photos__figure {
+    display: grid;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.shop-photos__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1.5rem;
+}
+
+.shop-photos__caption {
+    color: #000;
+}
+
+body.dark .shop-photos__caption {
+    color: #000;
+}
+
+/* --------------------------------------------------
+    VERSION TABLETTE
+-------------------------------------------------- */
+@media screen and (max-width: 1300px) {
+    .shop-page {
+        gap: 1.5rem;
+    }
+
+    .shop-details__item {
+        grid-template-columns: 9rem 1fr;
+    }
+
+    .shop-photos__list {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-actions__form {
+        width: 100%;
+        margin-left: 0;
+    
+    }
+
+    .shop-actions {
+        flex-wrap: wrap;
+    }
+
+    .shop-actions__btn {
+        box-sizing: border-box;
+        display: inline-block;
+        width: 100%;   
+    }
+}
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+    .shop-page {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+    }
+
+    .shop-page__header,
+    .shop-page__side,
+    .shop-page__content {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    /* Stacked layout, so no sticky */
+    .shop-page__side {
+        position: static;
+    }
+
+    .shop-page__content {
+        gap: 16px;
+    }
+
+    .shop-details,
+    .shop-photos {
+        padding: 2.5rem 2rem 1rem;
+    }
+
+    .shop-details__item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .shop-details__label {
+        text-align: center;
+    }
+
+    .shop-photos__frame {
+        padding: 2rem 1rem 1rem;
+    }
+
+    .shop-details__title,
+    .shop-photos__title {
+        font-size: 1.5rem;
+    }
+
+    .shop-actions {
+        flex-direction: column;
+    }
+
+    .shop-actions__form {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .shop-actions__btn {
+        box-sizing: border-box;
+        display: inline-block;
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    .container__messages.favorite-message {
+        margin: 1rem;
+        padding: 1rem;
+        margin-bottom: 3rem;
+    }
+}

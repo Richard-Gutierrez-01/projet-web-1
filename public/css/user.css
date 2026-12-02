@@ -1,0 +1,255 @@
+/* PAGE Détails du compte */
+main:has(.account-card) {
+    min-height: clamp(60dvh, 45vw, 120dvh);
+    background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
+}
+
+.account-card {
+    background-color: var(--default-form-light);
+    margin-block: 2rem;
+    padding: 2rem;
+    max-width: 750px;
+    border-radius: 2rem;
+    border: 2px solid var(--strawberry);
+    font-size: 1rem;
+}
+
+.account-actions{
+	max-width: 750px;
+    max-width: calc(750px + 4rem + 4px);
+} 
+
+.account-actions {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.account-fieldset {
+    border: solid black 2px;
+    border-radius: 1.5rem;
+    padding: 2rem 2rem 3rem 2rem;
+}
+
+.account-fieldset_title {
+    padding: 0 0.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.description-list {
+    padding-inline: 0.5rem;
+}
+
+.account-fieldset> div {
+	padding-inline: 0.5rem;
+}
+
+.description-list_term,
+.account-fieldset label {
+    font-weight: 600;
+    font-size: 1.5rem;
+    display: block;
+    flex-basis: 100%;
+    padding-block:2rem 1rem;
+}
+
+
+.description-list_term:first-child,
+.account-fieldset div:first-of-type > label {
+	padding-top: 0;
+}
+
+
+
+.user-edit_btn {
+    display: inline-block;
+    background-color: var(--chocolat-milk);
+    color: var(--default-color);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.6rem 2rem;
+    border: 2px solid var(--chocolat-milk);
+    border-radius: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+
+/* PAGE Modifier le compte */
+
+.account-fieldset input {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.user-edit_submit {
+    background-color: var(--chocolat-milk);
+    color: var(--default-color);
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border:2px solid var(--chocolat-milk);
+    margin: 2rem 0.5rem 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.user-edit_btn-delete{
+    display: inline-block;
+    background-color: var(--french-vanilla);
+    color: black;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.6rem 2rem;
+    border: 2px solid black;
+    border-radius: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-left: 2rem;
+    
+}
+
+/* PAGE Supprimer le compte */
+
+.account-delete_title {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.account-delete_image {
+	display: block;
+	width: 271px;
+	height: 271px;
+	object-fit: cover;
+	border-radius: 50%;
+	margin: 32px auto;
+    border: 2px solid var(--strawberry);
+}
+
+.account-delete_card {
+	width: 536px;
+	max-width: 100%;
+	margin-inline: auto;
+	text-align: center;
+	padding: 24px;
+}
+
+.account-delete_warning {
+    margin-bottom: 1.5rem;
+}
+
+/* Le bouton de cette page est centré, sans la marge des autres pages */
+.account-delete_card .user-edit_btn-delete {
+    margin-left: 0;
+    font-size: 1rem;
+    background-color: var(--strawberry);
+}
+
+
+/* Handles the light/dark mode changes */
+body.dark .account-card {
+    background-color: var(--default-form-dark);
+    border: 2px solid var(--bubble-gum);  
+}
+
+body.dark .user-edit_btn {
+    background-color: var(--french-vanilla);
+    color: var(--dark-chocolat);
+    border: 2px solid var(--french-vanilla);
+}
+
+body.dark .user-edit_submit {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+    border: 2px solid var(--dark-chocolat);
+}
+
+/* Même style qu'en mode clair : le noir devient vanille française */
+body.dark .user-edit_btn-delete {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+    border: 2px solid var(--french-vanilla);
+}
+
+ body.dark main:has(.account-card) {
+    background: url("../img/cone-dark.png") right 20% bottom / auto 90% no-repeat;
+}
+
+/* La maquette de cette page n'a pas l'illustration de fond */
+main:has(.account-delete_card),
+body.dark main:has(.account-delete_card) {
+    background-image: none;
+}
+/* Page Supprimer le compte : le bouton reste rose en mode sombre */
+body.dark .account-delete_card .user-edit_btn-delete {
+    background-color: var(--strawberry);
+    color: var(--dark-chocolat);
+    border: 2px solid var(--dark-chocolat);
+}
+
+/* --------------------------------------------------
+    VERSION Tablette
+-------------------------------------------------- */
+@media screen and (max-width: 1100px) {
+    main:has(.account-card),
+    body.dark main:has(.account-card) {
+        background-image: none;
+    }
+}
+
+/* --------------------------------------------------
+    VERSION MOBILE 
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+
+    .account-card{
+        padding: 1rem 1rem 1.5rem 1rem;
+    }
+
+    .account-actions {
+		flex-direction: column;
+		gap: 0rem;
+	}
+
+    .account-fieldset {
+        padding: 2rem 1rem;
+    }
+
+
+    .description-list {
+        font-size: 1rem;
+    }
+
+    .description-list_term,
+    .account-fieldset label {
+        font-size: 1rem;
+        padding-block:1.5rem 0.5rem;
+    }
+    
+    .user-edit_submit{
+        margin: 2rem auto 0 auto;
+        width:100%;
+    }
+    .user-edit_btn,
+    .user-edit_btn-delete {
+        margin-left: 0;
+		text-align: center;
+        font-size: 1rem;
+        padding-block: 1rem;
+    }
+
+    .user-edit_btn-delete {
+        margin-block: 2rem;
+    }
+        .account-delete_card {
+        width: auto;
+    }
+
+    .account-delete_image {
+        width: 200px;
+        height: 200px;
+    }
+
+}

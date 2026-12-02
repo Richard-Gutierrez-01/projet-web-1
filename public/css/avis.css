@@ -1,0 +1,256 @@
+/* --------------------------------------------------
+PAGE ÉCRIRE UN AVIS SUR & CARTE AVIS
+-------------------------------------------------- */
+/* MAIN */
+main:has(.form_avis){
+    min-height: clamp(60dvh, 45vw, 120dvh);
+    background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
+}
+
+body.dark main:has(.form_avis) {
+    background: url("../img/cone-dark.png") right 20% bottom / auto 90% no-repeat;
+}
+
+/* FORM */
+.form_avis{
+    background-color: var(--default-form-light);
+    margin-block: 2rem;
+    padding: 1rem 2rem;
+    max-width: 750px;
+    border-radius: 2rem;
+    border: 2px solid var(--strawberry);
+}
+
+body.dark .form_avis {
+    background-color: var(--default-form-dark);
+    border: solid var(--bubble-gum) 2px;
+}
+
+/* DIV */
+.note_avis, .text_avis {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* BOUTON */
+.btn_avis{
+    background-color: var(--chocolat-milk);
+    color: var(--default-color);
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border: 2px solid var(--chocolat-milk);
+    margin-top: 1rem;
+    margin-block: 2rem;
+    width: 45%;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+body.dark .btn_avis {
+    background-color: var(--dark-chocolat);
+    border: 2x solid var(--dark-chocolat);
+    color: var(--french-vanilla);
+}
+
+/* LABEL */
+.label_rating, .label_avis{
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-weight: 600;
+    padding-block: 1rem 0.5rem;
+}
+
+/* SELECT & TEXTAREA */
+.select_rating{
+    appearance: none;
+    background-image: url("../img/arrow-icon.svg");
+    background-repeat: no-repeat;
+    background-position: right 1.5rem center;
+    background-size: 1rem;
+}
+
+.textarea_avis{
+    height: 6rem;
+    resize: vertical;
+}
+
+.select_rating, .textarea_avis{
+    box-shadow: var(--pink-shadow);
+}
+
+body.dark .select_rating,
+body.dark .textarea_avis {
+    border: 2px solid var(--bubble-gum);
+    box-shadow: var(--pink-shadow-dark);
+}
+
+
+/* ------ CARTES AVIS ------ */
+/* SECTION */
+.section_review{
+    padding: 3rem 2rem;
+    background-color: var(--default-form-light);
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    
+    color: #000;
+}
+
+body.dark .section_review{
+    background-color: var(--default-form-dark);
+    border: 2px solid var(--bubble-gum);
+}
+
+/* DIV */
+.frame-review{
+    position: relative;
+    padding: 2rem 1.5rem 1.5rem;
+    border: 2px solid #000;
+    border-radius: 1rem;
+}
+
+.info_review{
+    justify-items: center;
+}
+
+.header_review {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 3rem;
+    margin: 0 0 1rem;
+}
+
+/* TIME */
+.time_review{
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* H2 */
+.titre_review{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 1rem;
+    line-height: 1;
+    background-color: var(--default-form-light);
+}
+
+body.dark .titre_review{
+    background-color: var(--default-form-dark);
+}
+
+/* P */
+.author_review{
+    font-weight: 600;
+}
+
+.author_note{
+    border: 1px solid var(--green-bush);
+    background-color: var(--green-bush);
+    border-radius: 1rem;
+    color: var(--french-vanilla);
+    text-align: center;
+    padding: 2px;
+    width: 3.5rem;
+}
+
+body.dark .author_note{
+    background-color: var(--green-mint);
+    border: 1px solid var(--green-mint);
+    color: var(--dark-chocolat);
+}
+
+.commentary_review{
+    margin: 1.5rem 0;
+}
+
+/* OL */
+.liste_review{
+    display: grid;
+    grid-auto-flow: row;
+    align-items: flex-start;
+    margin: 2rem 0 1rem 0;
+    gap: 2rem;
+}
+
+/* ARTICLE */
+.article_review{
+    background-color: var(--french-vanilla);
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    box-shadow: var(--pink-shadow);
+    padding: 1.3rem;
+    min-height: 200px;
+}
+
+body.dark .article_review{
+    border: 2px solid var(--bubble-gum);
+    box-shadow: var(--pink-shadow-dark);
+
+}
+
+/* BOUTON */
+.btn_review{
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border: 2px solid var(--chocolat-milk);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+body.dark .btn_review{
+    background-color: var(--dark-chocolat);
+    border: 2px solid var(--dark-chocolat);
+}
+
+
+/* FORM */
+.form_details-avis{
+    display: grid;
+    gap: 0.5rem;
+}
+
+
+/* --------------------------------------------------
+    VERSION TABLETTE
+-------------------------------------------------- */
+@media screen and (max-width: 1100px) {
+    main:has(.form_avis),
+    body.dark main:has(.form_avis) {
+        background-image: none;
+    }
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+    .form_avis {
+        font-size: 1rem;
+    }
+
+
+    .btn_avis{
+        font-size: 1rem;
+        width: 100%;
+        padding-block: 1rem;
+    }
+
+    .frame-review {
+        padding: 2rem 1rem 1rem;
+    }
+
+    .section_review {
+        padding: 2.5rem 2rem 2rem 2rem;
+    }
+}

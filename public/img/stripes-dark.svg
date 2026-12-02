@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="a" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1920.5 32">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #7ded93;
+      }
+
+      .st1 {
+        fill: #e39c92;
+      }
+
+      .st2 {
+        fill: #42a1ff;
+      }
+
+      .st3 {
+        fill: #fcfaf7;
+      }
+    </style>
+  </defs>
+  <rect class="st2" x=".5" width="1920" height="32"/>
+  <rect class="st0" y="16" width="1920" height="16"/>
+  <rect class="st1" y="16" width="74.5" height="16"/>
+  <path class="st1" d="M1684.5,32h-161v-16h161v16ZM1362.5,32h-161v-16h161v16ZM1040.5,32h-161v-16h161v16ZM718.5,32h-161v-16h161v16ZM396.5,32h-161v-16h161v16Z"/>
+  <rect class="st1" x="1845.5" y="16" width="75" height="16"/>
+  <rect class="st3" width="14" height="16"/>
+  <path class="st3" d="M1880.3,16h-26.7V0h26.7v16ZM1827,16h-26.7V0h26.7v16ZM1773.7,16h-26.7V0h26.7v16ZM1720.3,16h-26.7V0h26.7v16ZM1667,16h-26.7V0h26.7v16ZM1613.7,16h-26.7V0h26.7v16ZM1560.4,16h-26.7V0h26.7v16ZM1507,16h-26.7V0h26.7v16ZM1453.7,16h-26.7V0h26.7v16ZM1400.4,16h-26.7V0h26.7v16ZM1347.1,16h-26.7V0h26.7v16ZM1293.7,16h-26.7V0h26.7v16ZM1240.4,16h-26.7V0h26.7v16ZM1187.1,16h-26.7V0h26.7v16ZM1133.8,16h-26.7V0h26.7v16ZM1080.4,16h-26.7V0h26.7v16ZM1027.1,16h-26.7V0h26.7v16ZM973.8,16h-26.7V0h26.7v16ZM920.5,16h-26.7V0h26.7v16ZM867.2,16h-26.7V0h26.7v16ZM813.8,16h-26.7V0h26.7v16ZM760.5,16h-26.7V0h26.7v16ZM707.2,16h-26.7V0h26.7v16ZM653.8,16h-26.7V0h26.7v16ZM600.5,16h-26.7V0h26.7v16ZM547.2,16h-26.7V0h26.7v16ZM493.9,16h-26.7V0h26.7v16ZM440.6,16h-26.7V0h26.7v16ZM387.2,16h-26.7V0h26.7v16ZM333.9,16h-26.7V0h26.7v16ZM280.6,16h-26.7V0h26.7v16ZM227.3,16h-26.7V0h26.7v16ZM173.9,16h-26.7V0h26.7v16ZM120.6,16h-26.7V0h26.7v16ZM67.3,16h-26.7V0h26.7v16Z"/>
+  <rect class="st3" x="1907" width="13.5" height="16"/>
+</svg>

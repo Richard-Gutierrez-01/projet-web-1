@@ -1,0 +1,471 @@
+/* ------ PAGE AJOUTER UNE CRÈMERIE ------ */
+
+/* --------------------------------------------------
+    VERSION DESKTOP
+-------------------------------------------------- */
+    /* MAIN */
+    main:has(.formulaire_creme){
+        background: url("../img/popsicles.png") right 10% top 5rem / auto 145dvh no-repeat;
+    }
+
+    /* H2 */
+    .number_image {
+        font-size: 1.2rem;
+        grid-column: 1 / -1;
+        margin-top: 1rem;
+    }
+
+    /* LABEL */
+    .label_name,
+    .label_description,
+    .label_address,
+    .legend_categories {
+        font-size: 1.5rem;
+        line-height: 1.4;
+        font-weight: 600;
+        display: block;
+        padding-block:2rem 1rem;
+    }
+
+    .label_url,
+    .label_caption {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .label_province,
+    .label_city {
+        flex-shrink: 0;
+        font-size: 1.5rem;
+        line-height: 1.4;
+        font-weight: 600;
+    }
+
+    /* FORM & FIELDSET*/
+    .formulaire_creme {
+        background-color: var(--default-form-light);
+        margin-block: 2rem;
+        padding: 1rem 2rem;
+        max-width: 750px;
+        border: 2px solid var(--strawberry);
+        font-size: 1rem;
+    }
+
+    .formulaire_creme>.form_name,
+    .formulaire_creme>.form_description,
+    .formulaire_creme>.form_address {
+        display: grid;
+    }
+
+    .formulaire_creme>.image-fields_creme {
+        border: solid black 2px;
+       
+    }
+
+    .formulaire_creme .category-fields_creme {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 2px solid var(--strawberry);
+        background-color: var(--default-color);
+        box-shadow: var(--pink-shadow);
+    }
+
+    .formulaire_creme .category-fields_creme>div {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+    
+    .formulaire_creme,
+    .image-fields_creme,
+    .category-fields_creme {
+        border-radius: 2rem;
+    }
+
+    .image-fields_creme,
+    .category-fields_creme {
+        padding: 1rem;
+    }
+
+
+    /* DIV */
+    
+    .obligatory_image,
+    .not-obligatory_image:not([hidden]) {
+        row-gap: 1rem;
+        column-gap: 2rem;
+    }
+
+    .not-obligatory_image:not([hidden]) label {
+        font-weight: 600;
+    }
+
+    .form_province,
+    .form_city{
+        display:flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-block: 2rem;
+        gap: 1rem;
+    }
+
+    .obligatory_image,
+    .not-obligatory_image:not([hidden]) {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        align-items: center;
+        margin: 0.5rem 0.5rem 1.5rem;
+    }
+
+
+    /* INPUT & SELECT */
+    .input_description {
+        height: 3rem;
+        resize: vertical;
+    }
+
+    .input_checkbox {
+        appearance: none;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid #000;
+        border-radius: 4px;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .input_checkbox:checked{
+        background-color: #000;
+    }
+
+    .input_checkbox:checked::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0.25rem;
+        height: 0.5rem;
+        border: solid var(--french-vanilla);
+        border-width: 0 2px 2px 0;
+        transform: translate(-50%, -60%) rotate(45deg);
+        }
+
+    .select_province,
+    .select_city {
+        width: 100%;
+        font-size: 1rem;
+        appearance: none;
+        background-image: url("../img/arrow-icon.svg");
+        background-repeat: no-repeat;
+        background-position: right 1.5rem center;
+        background-size: 1rem;
+        }
+
+    /* LEGEND (!!! NOT to confuse with the balise label légende !!!) */
+    .legend_images {
+        padding: 0 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    /* BUTTON */
+    .btn_form {
+        background-color: var(--chocolat-milk);
+        color: var(--default-color);
+        text-transform: uppercase;
+        padding: 0.6rem 2rem;
+        border-radius: 2rem;
+        margin-block: 2rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    
+    .btn-image {
+        background-color: var(--chocolat-milk);
+        color: var(--default-color);
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        border:2px solid var(--chocolat-milk);
+        margin-top: 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .btn-image_delete {
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border:2px solid black;
+        color: black;
+    }
+
+    .btn-image,
+    .btn-image_delete{
+        grid-column: 1 / -1;
+        justify-self: start;
+	    width: 12rem;
+    }
+
+    /* IMG (preview) */
+    .preview_image, .old-preview_image {
+        /* margin: 1rem 0; */
+        height: 275px;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 2rem;
+        grid-column: 1 / -1;
+    }
+
+
+/* ------ PAGE MODIFIER UNE CRÈMERIE ------ */
+
+    .form_buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn_delete {
+        color: black;
+        border: 2px solid black;
+        text-transform: uppercase;
+        padding: 0.6rem 2rem;
+        border-radius: 2rem;
+        margin-block: 2rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .delete-popover {
+        border: solid var(--strawberry) 2px;
+        border-radius: 2rem;
+        padding: 2rem;
+        max-width: 360px;
+        background-color: var(--default-form-light);
+        text-align: center;
+        font-size: 1.25rem;
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        height: fit-content;
+    }
+
+    /* Le display reste sur :popover-open, sinon la fenêtre ne se ferme plus */
+    .delete-popover:popover-open {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .delete-popover::backdrop {
+        background-color: rgb(0 0 0 / 0.5);
+    }
+
+    .delete-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .delete-actions button {
+        padding: 0.6rem 2.5rem;
+        border-radius: 64px;
+        font-size: 16px;
+        text-transform: uppercase;
+        font-weight: 600;
+        box-sizing: border-box;
+    }
+
+    .delete-actions .btn_popover {
+        background-color: var(--chocolat-milk);
+        color: var(--french-vanilla);
+        border: solid 2px var(--chocolat-milk);
+    }
+
+    .delete-actions button[popovertargetaction="hide"] {
+        border: 2px solid black;
+        background-color: transparent;
+        color: inherit;
+    }
+
+    /* ------ Mode sombre ------ */
+    body.dark .formulaire_creme{
+        background-color: var(--default-form-dark);
+        border: solid var(--bubble-gum) 2px;
+    }
+
+    /* body.dark .input_name,
+    body.dark .input_description,
+    body.dark .input_address,
+    body.dark .select_province,
+    body.dark .select_city,
+    body.dark .input_url,
+    body.dark .input_caption{
+        box-shadow: 3px 3px 8px 0 color-mix(in srgb, var(--bubble-gum) 50%, transparent);
+        border:solid var(--bubble-gum) 2px;
+    } */
+
+    body.dark .category-fields_creme {
+        border:2px solid var(--bubble-gum);
+        background-color: var(--french-vanilla);
+        box-shadow: var(--pink-shadow-dark);
+    }
+
+    body.dark .btn_form,
+    body.dark .btn-image {
+        color: var(--french-vanilla);
+    }
+    
+    body.dark .delete-popover {
+        background-color: var(--default-form-dark);
+        border: solid var(--bubble-gum) 2px;
+    }
+
+    body.dark .btn_form,
+    body.dark .btn-image,
+    body.dark .btn_popover {
+        background-color: var(--dark-chocolat);
+        border: 2x solid var(--dark-chocolat) ;
+    }    
+
+/* --------------------------------------------------
+    VERSION TABLETTE
+-------------------------------------------------- */
+@media (max-width: 1100px) {
+    /* MAIN */
+    main:has(.formulaire_creme),
+    body.dark main:has(.formulaire_creme) {
+        background-image: none;
+    }
+      .form_buttons {
+        padding: 0 1rem;
+    }
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+@media (max-width: 850px) {
+    .ajout_creme{
+        text-align: center;
+    }
+
+
+    .label_name,
+    .label_description,
+    .label_address,
+    .label_province,
+    .label_city,
+    .label_url,
+    .label_caption,
+    .legend_images,
+    .legend_categories {
+        font-size: 1rem;
+        padding-block: 1.5rem 0 ;
+    }
+
+    .label_category {
+        font-size: 1rem;
+    }
+
+    .number_image {
+        font-size: 1rem;
+        margin-top: 0.5rem ;
+    }
+
+
+    .formulaire_creme > div {
+        display: grid;
+        gap: 0.5rem;
+    }
+
+    .formulaire_creme .category-fields_creme {
+        grid-template-columns: 1fr;
+    }
+
+
+    .obligatory_image, .not-obligatory_image:not([hidden]){
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+
+    .form_province,
+    .form_city {
+        grid-template-columns: 1fr;
+        margin-block: 0;
+    }
+
+    
+
+    .legend_categories{
+        margin: 1rem;
+    }
+
+
+    .btn_form{
+        font-size: 1rem;
+        width: 100%;
+        margin: 1.5rem auto;
+        padding: 1rem;
+        border: 2px solid inherit;
+    }
+
+    .btn-image{
+        width: 100%;
+        margin: 1rem auto 0 auto ;
+    }
+
+    .btn-image_delete{
+        width: 100%;
+        margin: 1rem auto 0 auto ;
+    }
+
+    .form_buttons {
+        margin-block: 1.5rem;
+    }
+
+    .btn_delete {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+
+
+    .preview_image,
+    .old-preview_image{
+        width: 100%;
+    }
+    /* ------ PAGE MODIFIER ------ */
+
+    .formulaire_creme .form_buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0;
+    }
+
+    .formulaire_creme .form_buttons .btn_form,
+    .formulaire_creme .form_buttons .btn_delete {
+        margin: 0;
+        width: 100%;
+    }
+
+    .delete-popover {
+        width: min(300px, 90vw);
+        padding: 1.5rem;
+    }
+
+    .delete-actions {
+        flex-direction: column;
+    }
+
+    .delete-actions button {
+        width: 100%;
+    }
+}
