@@ -202,14 +202,13 @@ body.dark .theme-mode {
     VERSION MOBILE
 -------------------------------------------------- */
 nav.mobile,
-.nav-toggle-input,
 .close-icon {
 	display: none;
 }
 
 @media (max-width: 850px) {
 
-	body:has(.nav-toggle-input:checked) {
+	body:has(.mobile-menu:popover-open) {
 		overflow: hidden;
 	}
 
@@ -227,6 +226,29 @@ nav.mobile,
 		height: 40px;
 	}
 
+	/* Menu open: the nav bar takes the menu color, like when the menu covered it */
+	nav.mobile:has(.mobile-menu:popover-open) {
+		background-color: var(--chocolat-milk);
+	}
+
+	body.dark nav.mobile:has(.mobile-menu:popover-open) {
+		background-color: var(--dark-chocolat);
+	}
+
+	/* Space under the stripes: same color as the open menu */
+	body:has(.mobile-menu:popover-open) .base_header::before {
+		background-color: var(--chocolat-milk);
+	}
+
+	body.dark:has(.mobile-menu:popover-open) .base_header::before {
+		background-color: var(--dark-chocolat);
+	}
+
+	nav.mobile:has(.mobile-menu:popover-open) .logo-light,
+	nav.mobile:has(.mobile-menu:popover-open) .logo-dark {
+		visibility: hidden;
+	}
+
 	/* Button hamburger */
 	.nav-toggle {
 		display: flex;
@@ -234,6 +256,10 @@ nav.mobile,
 		justify-content: center;
 		position: relative;
 		z-index: 11;
+		padding: 0;
+		border: none;
+		background: none;
+		cursor: pointer;
 	}
 
 	.nav-toggle img {
@@ -242,12 +268,12 @@ nav.mobile,
 	}
 
 	/* Hamburger/X icons based on open/closed state and dark/light mode */
-	.nav-toggle-input:checked ~ .nav-toggle .menu-burger-light,
-	.nav-toggle-input:checked ~ .nav-toggle .menu-burger-dark {
+	nav.mobile:has(.mobile-menu:popover-open) .menu-burger-light,
+	nav.mobile:has(.mobile-menu:popover-open) .menu-burger-dark {
 		display: none;
 	}
 
-	.nav-toggle-input:checked ~ .nav-toggle .close-icon {
+	nav.mobile:has(.mobile-menu:popover-open) .close-icon {
 		display: inline;
 	}
 
@@ -263,28 +289,30 @@ nav.mobile,
 		display: inline;
 	}
 
-	/* Overlay Nav */
+	/* Overlay Nav (popover): starts right under the nav bar.
+	   --menu-top is set by nav.js; 96px = stripes (24px) + nav bar (72px) */
 	.mobile-menu {
-		display: none;
+		position: fixed;
+		inset: var(--menu-top, 96px) 0 0 0;
+		width: auto;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		overflow-y: auto;
+		color: inherit;
+		background-color: var(--chocolat-milk);
 	}
 
-	.nav-toggle-input:checked ~ .mobile-menu {
+	.mobile-menu:popover-open {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		gap: 32px;
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100vh;
-		overflow-y: auto;
-		background-color: var(--chocolat-milk);
-		z-index: 10;
 	}
 
-	body.dark .nav-toggle-input:checked ~ .mobile-menu {
+	body.dark .mobile-menu {
 		background-color: var(--dark-chocolat);
 	}
 
