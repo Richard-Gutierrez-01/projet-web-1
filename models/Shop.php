@@ -13,21 +13,19 @@ class Shop extends CRUD {
     // Ajoute la ville, la province, la note moyenne et la première image
     public function selectHome(): array {
         $sql = "SELECT s.id, s.name, s.description, s.street_address, s.postal_code,
-                       c.name AS city_name,
-                       p.name AS province_name,
-                       ROUND(COALESCE(r.average_rating, 0), 1) AS average_rating,
-                       i.url AS image_url,
-                       i.caption AS image_caption
+                    c.name AS city_name,
+                    p.name AS province_name,
+                    ROUND(COALESCE(AVG(r.rating), 0), 1) AS average_rating,
+                    i.url AS image_url,
+                    i.caption AS image_caption
                 FROM shops AS s
                 INNER JOIN cities AS c ON c.id = s.city_id
                 INNER JOIN provinces AS p ON p.id = c.province_id
-                LEFT JOIN (
-                    SELECT shop_id, AVG(rating) AS average_rating
-                    FROM reviews
-                    GROUP BY shop_id
-                ) AS r ON r.shop_id = s.id
+                LEFT JOIN reviews AS r ON r.shop_id = s.id
                 LEFT JOIN shop_images AS i ON i.shop_id = s.id AND i.position = 1
                 WHERE s.is_active = 1
+                GROUP BY s.id, s.name, s.description, s.street_address, s.postal_code,
+                        c.name, p.name, i.url, i.caption
                 ORDER BY s.name ASC";
         $stmt = $this->query($sql);
         return $stmt->fetchAll();
