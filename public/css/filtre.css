@@ -1,0 +1,495 @@
+/* ==================================================
+   FILTRES ET BARRE DE RECHERCHE
+   ================================================== */
+
+
+/* --------------------------------------------------
+   1. PANNEAU
+-------------------------------------------------- */
+
+#filters {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 1.5rem;
+
+	position: fixed;
+	inset: 32px 0 0 auto;
+	width: min(620px, 90vw);
+	height: auto;
+
+	background-color: var(--default-form-light);
+	color: #000;
+	font-family: var(--font-main);
+	overflow-y: auto;
+}
+
+/* display uniquement sur :popover-open, sinon le panneau ne se ferme plus */
+#filters:popover-open {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+#filters::backdrop {
+	background-color: rgb(0 0 0 / 0.25);
+}
+
+body:has(#filters:popover-open) {
+	overflow: hidden;
+}
+
+
+/* --------------------------------------------------
+   2. EN-TÊTE
+-------------------------------------------------- */
+
+.filters-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.filters-header h2 {
+	margin: 0;
+	font-size: 2.5rem;
+	font-weight: 600;
+	color: inherit;
+}
+
+.filters-header button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	padding:0.3rem 0.5rem;
+	border-radius: 1.3rem;
+	margin-top: -8px;
+	background-color: var(--chocolat-milk);
+	cursor: pointer;
+}
+
+.filters-header button img {
+	width: 2rem;
+	height: 2rem;
+}
+
+
+/* --------------------------------------------------
+   3. INTITULÉS ET CHAMPS
+-------------------------------------------------- */
+
+#filters fieldset {
+	padding: 0;
+	margin: 0;
+}
+
+#filters > div {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+#filters > div > label,
+#filters legend {
+	flex-shrink: 0;
+	font-weight: 600;
+	font-size: 1.5rem;
+	line-height: 1.4;
+	color: inherit;
+}
+
+
+#filters legend {
+	margin-bottom: 1rem;
+}
+
+#filters label {
+	cursor: pointer;
+}
+
+#filters select {
+	width: 100%;
+	font-size: 1rem;
+	appearance: none;
+	background-image: url("../img/arrow-icon.svg");
+	background-repeat: no-repeat;
+	background-position: right 1.5rem center;
+	background-size: 1rem;
+}
+
+
+/* --------------------------------------------------
+   4. CATÉGORIES
+-------------------------------------------------- */
+
+.filters-categories {
+	padding: 1rem;
+	border-radius: 16px;
+	border: 2px solid var(--strawberry);
+	background-color: var(--french-vanilla);
+	color: #000;
+	font-size: 1rem;
+	box-shadow: var(--pink-shadow);
+
+	/* 7 lignes par colonne, remplissage vertical */
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(7, auto);
+	align-items: start;
+	gap: 0.6rem 0.75rem;
+}
+
+.filters-categories > div {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 1.5rem;
+}
+
+/* Case dessinée en CSS : appearance:none retire le rendu système */
+.filters-categories input[type="checkbox"] {
+	appearance: none;
+	position: relative;
+	flex-shrink: 0;
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid #000;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.filters-categories input[type="checkbox"]:checked {
+	background-color: #000;
+}
+
+.filters-categories input[type="checkbox"]:checked::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 0.25rem;
+	height: 0.5rem;
+	border: solid var(--french-vanilla);
+	border-width: 0 2px 2px 0;
+	transform: translate(-50%, -60%) rotate(45deg);
+}
+
+/* Sans rendu système, le focus clavier doit être redessiné */
+.filters-categories input[type="checkbox"]:focus-visible {
+	outline: 2px solid #000;
+	outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------
+   5. BOUTONS DU PANNEAU
+-------------------------------------------------- */
+
+#filters .filters-actions {
+	display: flex;
+	gap: 2rem;
+	margin-top: 0.5rem;
+}
+
+.filters-actions button,
+.filters-actions a {
+	flex: 1;
+	padding: 0.5rem 1rem;
+	border: 2px solid;
+	border-radius: 64px;
+	text-transform: uppercase;
+	font-weight: 600;
+	font-size: 1.5rem;
+	letter-spacing: 0.05em;
+	text-align: center;
+	text-decoration: none;
+}
+
+.filters-actions button {
+	background-color: var(--chocolat-milk);
+	border-color: var(--chocolat-milk);
+	color: var(--french-vanilla);
+}
+
+/* currentColor : la bordure suit la couleur du texte, aussi en mode sombre */
+.filters-actions a {
+	background-color: transparent;
+	border-color: currentColor;
+	color: inherit;
+}
+
+
+/* --------------------------------------------------
+   6. BARRE DE RECHERCHE
+-------------------------------------------------- */
+
+.search-bar {
+	display: flex;
+	align-items: center;
+	gap: 3rem;
+	width: fit-content;
+	margin: 2rem auto;
+}
+
+.search-field {
+	display: flex;
+	align-items: center;
+	width: 56rem;
+	padding: 1.5rem 1rem;
+	border: 2px solid var(--strawberry);
+	border-radius: 64px;
+	background-color: var(--default-form-light);
+	color: #000;
+}
+
+.search-field label {
+	padding:0 1rem;
+	text-transform: uppercase;
+	font-weight: 600;
+	font-size: 2rem;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: inherit;
+}
+
+.search-field input[type="search"] {
+	flex: 1;
+	font-size: 1rem;
+}
+
+.search-submit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	margin: 0 1rem;
+	padding:0.5rem 1rem;
+	border-radius: 1.5rem;
+	background-color: var(--chocolat-milk);
+}
+
+.search-submit img {
+	width: 2rem;
+	height: 2rem;
+}
+
+/* Le > exclut la loupe, qui est imbriquée dans .search-field */
+.search-bar > button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	flex-shrink: 0;
+	padding: 1.85rem 2rem;
+	border: 2px solid var(--strawberry);
+	border-radius: 64px;
+	background-color: var(--default-form-light);
+	color: #000;
+	text-transform: uppercase;
+	font-weight: 600;
+	font-size: 2rem;
+}
+
+.search-bar > button img {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+
+/* --------------------------------------------------
+   7. MODE SOMBRE
+-------------------------------------------------- */
+
+body.dark #filters,
+body.dark .search-field,
+body.dark .search-bar > button {
+	background-color: var(--default-form-dark);
+}
+
+
+body.dark .filters-categories {
+	box-shadow: var(--pink-shadow-dark);
+}
+
+body.dark .filters-categories {
+	border: 2px solid var(--bubble-gum);
+}
+
+body.dark .filters-header button,
+body.dark .search-submit {
+	background-color: var(--dark-chocolat);
+}
+
+body.dark .filters-actions button {
+	background-color: var(--dark-chocolat);
+	border-color: var(--dark-chocolat);
+}
+
+
+/* --------------------------------------------------
+   8. VERSION TABLETTE
+-------------------------------------------------- */
+
+@media (max-width: 1300px) {
+
+	/* Panneau des filtres : un peu plus étroit */
+	#filters {
+		width: min(450px, 95vw);
+		padding: 1.25rem;
+		inset: 20px 0 0 auto;
+	}
+
+	.filters-header h2 {
+		font-size: 2rem;
+	}
+	
+	#filters > div > label,
+	#filters legend {
+		font-size: 1.25rem;
+	}
+
+	/* Barre de recherche : on réduit les largeurs fixes */
+	.search-field {
+		width: 100%;
+		max-width: 40rem;
+		padding: 1rem;
+	}
+
+	.search-field label {
+		padding: 0.6rem 0.6rem 0.6rem 1rem;
+		font-size: 1.5rem;
+	}
+
+	.search-field input[type="search"] {
+		padding: 0.75rem 1.25rem;
+	}
+
+	.search-bar {
+		gap: 1rem;
+	}
+
+	.search-bar > button {
+		padding:1.3rem 1.5rem;
+		font-size: 1.5rem;
+	}
+
+	.search-bar > button img {
+		width: 2.5rem;
+		height: 2rem;
+	}
+
+	.search-submit img {
+		width: 1.7rem;
+		height: 1.7rem;
+	}
+
+	
+}
+
+
+/* --------------------------------------------------
+   9. VERSION MOBILE
+-------------------------------------------------- */
+
+@media (max-width: 850px) {
+	
+
+	.search-bar {
+		justify-content: space-between;
+		width: 100%;
+		margin: 1rem 0;
+	}
+
+	/* Le champ de recherche prend l'espace disponible */
+	.search-field {
+		flex: auto;
+		width: auto;
+		max-width: none;
+		min-width: 0;
+		padding: 0.8rem 1rem;
+	}
+
+	.search-field label {
+		display: none;
+	}
+
+	.search-field input[type="search"] {
+		min-width: 0;
+		padding: 0.7rem 1rem;
+		font-size: 0.8rem;
+	}
+
+	.search-submit {
+		margin: 0 0.25rem 0 0.75rem;
+		padding-inline: 0.8rem;
+	}
+
+	.search-submit img {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	/* Bouton Filtres compact : on garde seulement l'icône */
+	.search-bar > button {
+		padding:1rem 0.5rem;
+		gap: 0;
+		border-radius: 1.5rem;
+		font-size: 0;
+	}
+
+	.search-bar > button img {
+		width: 1.8rem;
+		height: 1.8rem;
+	}
+
+	/* Panneau des filtres : plein écran */
+	#filters {
+		inset: 1rem 0 0 0;
+		width: auto;
+		padding: 1rem;
+	}
+
+	#filters::backdrop {
+		background-color: rgb(0 0 0 / 0);
+	}
+
+	.filters-header {
+		margin-top: 0.5rem;
+	}
+
+	.filters-header h2 {
+		font-size: 1.75rem;
+	}
+
+
+	.filters-header button {
+		padding:0.2rem 0.5rem;
+	}
+
+	#filters > div > label,
+	#filters legend {
+		width: auto;
+		font-size: 1rem;
+	}
+
+	#filters > div select {
+		flex: 1;
+		width: auto;
+		min-width: 0;
+	}
+
+	/* Boutons Appliquer / Effacer empilés */
+	#filters .filters-actions {
+		flex-direction: column;
+		
+	}
+
+	.filters-actions button,
+	.filters-actions a {
+		width: 100%;
+		box-sizing: border-box;
+		padding:1rem;
+		font-size: 1rem;
+	}
+}

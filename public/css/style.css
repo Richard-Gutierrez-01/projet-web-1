@@ -1,0 +1,121 @@
+@import url("https://use.typekit.net/dyj5zsa.css");
+@import "reset.css";
+@import "tokens.css";
+@import "header.css";
+@import "footer.css";
+@import "cartes.css";
+@import "filtre.css";
+@import "login.css";
+@import "register.css";
+@import "shop-details.css"; 
+@import "formulaire.css";
+@import "user.css";
+@import "avis.css";
+
+
+
+
+
+/* --------------------------------------------------
+    ÉLÉMENTS GLOBAUX
+-------------------------------------------------- */
+body {
+    background-color: var(--default-color);
+    --toggle-bg: var(--chocolat-milk);
+    font-family: var(--font-main);
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+/* Color for the elements that have "dark" in class */
+.dark {
+    --default-color: var(--dark-chocolat);
+    --toggle-bg: var(--dark-chocolat);
+}
+
+
+h1 {
+    font-family: var(--font-title);
+    font-size: 48px;
+}
+
+h2 {
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 130%;
+}
+
+p {
+    font-size: 16px;
+    line-height: 140%;
+}
+
+figcaption {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 120%;
+}
+
+.btn {
+    padding: 8px 16px;
+    background-color: var(--chocolat-milk);
+    border-radius: 64px;
+    font-size: 16px;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: 600;
+}
+
+body.dark .btn {
+    background-color: var(--french-vanilla);
+}
+
+
+.form__toggle{
+    background: url("../img/visibility-on.svg") center / 2rem no-repeat;
+    background-color: var(--chocolat-milk);
+    color: var(--default-color);
+    padding: 1.6rem  2rem;
+    margin-left: 1rem;
+    border-radius: 2rem;   
+}
+
+.form__toggle--visible {
+    background-image: url("../img/visibility-off.svg");
+}
+
+body.dark .form__toggle {
+    background-color: var(--dark-chocolat);
+}
+
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea,
+.description-list_detail {
+	border-radius: 2rem;
+	padding: 1rem 1.5rem;
+    font-size: 1rem;
+	font: inherit;
+	background-color: var(--french-vanilla);
+    border: 2px solid var(--strawberry);
+    box-shadow: var(--pink-shadow);
+	color: #000;
+}
+
+
+body.dark input:not([type="checkbox"], [type="radio"]),
+select,
+textarea,
+.description-list_detail {
+    border: 2px solid var(--bubble-gum);
+    box-shadow: var(--pink-shadow-dark);
+}
+
+
+
+@media screen and (max-width: 850px) {
+    h1 {
+        text-align: center;
+    }
+}

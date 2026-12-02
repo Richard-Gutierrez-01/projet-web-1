@@ -1,0 +1,51 @@
+:root {
+    /* --------------------------------------------------
+      Palette principale
+    -------------------------------------------------- */
+    /* Primary color light*/
+    --chocolat-milk: #713930;
+    --french-vanilla: #FCFAF7;
+    --caramel: #D67161;
+
+    /* Secondary color light */
+    --green-bush: #108041;
+    --blueberry: #0072E4;
+    --strawberry: #ED5AA6;
+    --orange: #F45F25;
+
+    /* ------------------------------ */
+
+    /* Primary color dark */
+    --dark-chocolat: #371C18;
+    --french-vanilla: #FCFAF7;
+    --sand: #E39C92;
+
+    /* Secondary color dark */
+    --green-mint: #7DED93;
+    --blue-sky: #42A1FF;
+    --bubble-gum: #F17EBA;
+    --orange: #F45F25;
+
+
+    /* Default color for the background */
+    --default-color: var(--french-vanilla);
+    --default-form-light: #f4aacf;
+    --default-form-dark: #f6b4d6;
+
+
+    /* Box shadow */
+    --pink-shadow: 3px 3px 8px 0 color-mix(in srgb, var(--strawberry) 50%, transparent);
+    --pink-shadow-dark: 3px 3px 8px 0 color-mix(in srgb, var(--bubble-gum) 50%, transparent);
+    
+
+    /* --------------------------------------------------
+      Police principale
+    -------------------------------------------------- */
+    --font-main: 'basic-sans', sans-serif;
+
+    /* --------------------------------------------------
+      Police titres principaux
+    -------------------------------------------------- */
+    --font-title: "brooklyn-heritage-script", sans-serif;
+
+}

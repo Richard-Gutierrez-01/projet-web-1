@@ -1,0 +1,107 @@
+.register-form {
+    background-color: var(--default-form-light);
+    margin-block: 2rem;
+    padding: 1rem 2rem;
+    max-width: 750px;
+    border-radius: 2rem;
+    border: 2px solid var(--strawberry);
+    font-size: 1rem;
+}
+
+.register-form__field {
+    display: flex;
+    flex-wrap: wrap; 
+    align-items: center;
+}
+
+.register-form__label {
+    font-weight: 600;
+    font-size: 1.5rem;
+    display: block;
+    flex-basis: 100%;
+    padding-block: 2rem 1rem;
+}
+
+.register-form__hint {
+    font-size: 1rem;
+}
+
+.register-form__input {
+    flex: 1;
+    min-width: 0;
+    
+}
+
+.register-form__submit {
+    background-color: var(--chocolat-milk);
+    color: var(--default-color);
+    text-transform: uppercase;
+    padding: 0.6rem 2rem;
+    border-radius: 2rem;
+    margin-block: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+main:has(.register-form) {
+    min-height: clamp(60dvh, 45vw, 120dvh);
+    background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
+}
+
+/* Handles the light/dark mode changes */
+body.dark .register-form {
+    background-color: var(--default-form-dark);
+    border: 2px solid var(--bubble-gum);
+}
+
+body.dark .register-form__submit {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+}
+
+body.dark main:has(.register-form) {
+    background: url("../img/cone-dark.png") right 20% bottom / auto 90% no-repeat;
+}
+
+.register-form__error,
+.password-feedback {
+    flex-basis: 100%; /* Force le paragraphe à prendre toute la largeur disponible */
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-height: 1.5rem;
+}
+
+/* --------------------------------------------------
+    VERSION TABLETTE
+-------------------------------------------------- */
+@media screen and (max-width: 1100px) {
+    main:has(.register-form),
+    body.dark main:has(.register-form) {
+        background-image: none;
+    }
+}
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+    .register-form {
+        font-size: 1rem;
+    }
+
+    .register-form__label {
+        font-size: 1rem;
+        padding-block:1.5rem 0.5rem;
+    }
+
+    .register-form__submit {
+        font-size: 1rem;
+        width: 100%;
+        padding-block: 1rem;
+    }
+    
+    .register-form__hint {
+        font-size: 0.8rem;
+    }
+}

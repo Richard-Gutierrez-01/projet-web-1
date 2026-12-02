@@ -1,0 +1,126 @@
+.login-form {
+    background-color: var(--default-form-light);
+    margin-block: 2rem;
+    padding: 1rem 2rem;
+    max-width: 750px;
+    border-radius: 2rem;
+    border: 2px solid var(--strawberry);
+    font-size: 1rem;
+}
+
+.login-form__field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.login-form__label {
+    font-weight: 600;
+    font-size: 1.5rem;
+    display: block;
+    flex-basis: 100%;
+    padding-block:2rem 1rem;
+}
+
+.login-form__input {
+    flex: 1;
+    min-width: 0;
+}
+
+.login-form__submit {
+    background-color: var(--chocolat-milk);
+    color: var(--default-color);
+    text-transform: uppercase;
+    padding: 0.6rem 2rem;
+    border-radius: 2rem;
+    margin-block: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+main:has(.login-form) {
+    min-height: clamp(60dvh, 45vw, 120dvh);
+    background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
+}
+
+.container{
+    background-color: var(--default-form-light);
+    max-width: 500px;
+    padding: 1rem;
+    border:  2px solid var(--strawberry);
+    border-radius: 2rem;
+    margin: 1rem auto;
+}
+
+.container__messages {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+
+/* Handles the light/dark mode changes */
+body.dark .login-form {
+    background-color: var(--default-form-dark);
+    border: 2px solid var(--bubble-gum);  
+}
+
+
+
+body.dark .login-form__submit {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+}
+
+ body.dark main:has(.login-form) {
+    background: url("../img/cone-dark.png") right 20% bottom / auto 90% no-repeat;
+}
+
+body.dark .container {
+    background-color: var(--default-form-dark);
+    border:  2px solid var(--strawberry);
+}
+
+
+/* --------------------------------------------------
+    VERSION Tablette
+-------------------------------------------------- */
+@media screen and (max-width: 1100px) {
+    main:has(.login-form),
+    body.dark main:has(.login-form) {
+        background-image: none;
+    }
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE 
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+    .container{
+    margin: 1.5rem auto;
+    padding: 0.5rem;
+    }
+
+    .container__messages {
+        font-size: 1rem;
+    }
+
+    .login-form {
+        font-size: 1rem;
+    }
+
+    .login-form__label {
+        font-size: 1rem;
+        padding-block:1.5rem 0;
+    }
+
+    .login-form__submit {
+        font-size: 1rem;
+        width: 100%;
+        padding-block: 1rem;
+    }
+
+}
+
