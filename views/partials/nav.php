@@ -28,7 +28,8 @@
 
         <ul class="nav-account theme-slot">
             <li class="btn"><a href="{{ base }}/login">Se connecter</a></li>
-            <li class="btn"><a href="{{ base }}/register">Créer un compte</a></li>
+            <li class="btn"><a href="{{ base }}/register/client">Créer un compte client</a></li>
+                <li class="btn"><a href="{{ base }}/register/owner">Créer un compte propriétaire</a></li>
         </ul>
     {% endif %}
 </nav>
@@ -64,7 +65,8 @@
         {% else %}
             <ul class="nav-account">
                 <li class="btn"><a href="{{ base }}/login">Se connecter</a></li>
-                <li class="btn"><a href="{{ base }}/register">Créer un compte</a></li>
+                <li class="btn"><a href="{{ base }}/register/client">Créer un compte client</a></li>
+                <li class="btn"><a href="{{ base }}/register/owner">Créer un compte propriétaire</a></li>
             </ul>
         {% endif %}
     </div>
