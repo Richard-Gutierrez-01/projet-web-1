@@ -94,6 +94,7 @@ class AccountController {
         ], (int) $user['id']);
 
         $_SESSION['user_first_name'] = $firstName;
+        $_SESSION['flash'] = 'Compte modifié avec succès!';
         View::redirect('user');
     }
 
@@ -141,6 +142,7 @@ class AccountController {
             return;
         }
 
+        $_SESSION['flash'] = 'Mot de passe modifié avec succès!';
         View::redirect('user');
     }
 
@@ -176,7 +178,8 @@ class AccountController {
         }
 
         session_unset();
-        session_destroy();
+        session_regenerate_id(true);
+        $_SESSION['flash'] = 'Compte supprimé avec succès!';
         View::redirect('login');
     }
 }
