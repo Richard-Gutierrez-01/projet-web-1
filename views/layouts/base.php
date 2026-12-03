@@ -14,10 +14,7 @@
     </header>
 
     <main>
-        {# À IMPLÉMENTER PLUS TARD : messages flash (succès, erreurs)
-           avec la connexion et les formulaires.
-           Équivalent de {{ template "messages" . }} dans base.gotmpl
-           {{ include('layouts/messages.php') }} #}
+        {{ include('partials/messages.php') }}
 
         {% block main %}{% endblock %}
     </main>

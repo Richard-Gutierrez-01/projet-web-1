@@ -18,12 +18,23 @@ class View {
             $guest = false;
         }
 
-        
         $twig->addGlobal('guest', $guest);
+
+        // MESSAGE FLASH (technique reprise du projet Go)
+        // Un message flash est un message enregistré dans la session juste avant une redirection, pour l'afficher sur la page suivante, une seule fois.
+        $flash = $_SESSION['flash'] ?? null;
+
+        // unset() supprime une case d'un tableau. On retire le message de la session dès qu'on l'a lu : s'il restait, il s'afficherait sur toutes les pages suivantes.
+        unset($_SESSION['flash']);
+
+        $twig->addGlobal('flash', $flash);
+
         echo $twig->render($template.".php", $data);
     }
 
     static public function redirect(string $url){
         header('location:'.BASE.'/'.$url);
+        // exit arrête le script : sans lui, PHP continuerait à exécuter le reste du contrôleur après avoir demandé la redirection
+        exit;
     }
 }
