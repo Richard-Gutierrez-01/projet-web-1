@@ -1,0 +1,98 @@
+/* --------------------------------------------------
+    PAGE D'ERREUR
+    Même look que la page Supprimer le compte, avec un bouton brun
+-------------------------------------------------- */
+
+.error_title {
+    text-align: center;
+    padding-bottom: 0.5rem;
+}
+
+body.dark .error_title {
+    color: black;
+}
+
+/* GIF en cercle, centré */
+.error_image {
+    display: block;
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 32px auto;
+    border: 2px solid var(--strawberry);
+}
+
+/* Carte rose centrée */
+.error_card {
+    width: 536px;
+    max-width: 100%;
+    margin-inline: auto;
+    margin-block: 2rem;
+    padding: 24px;
+    text-align: center;
+    background-color: var(--default-form-light);
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    font-size: 1rem;
+}
+
+.error_message {
+    margin-bottom: 1.5rem;
+}
+
+/* Bouton brun */
+.error_btn {
+    display: inline-block;
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.6rem 2rem;
+    border: 2px solid var(--chocolat-milk);
+    border-radius: 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+/* Handles the light/dark mode changes */
+body.dark .error_image {
+    border: 2px solid var(--bubble-gum);
+}
+
+body.dark .error_card {
+    background-color: var(--default-form-dark);
+    border: 2px solid var(--bubble-gum);
+}
+
+body.dark .error_message {
+    color: var(--dark-chocolat);
+}
+
+body.dark .error_btn {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+    border: 2px solid var(--dark-chocolat);
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+
+    .error_image {
+        width: 200px;
+        height: 200px;
+    }
+
+    .error_card {
+        width: auto;
+        padding: 1rem 1rem 1.5rem 1rem;
+    }
+
+    .error_btn {
+        padding-block: 1rem;
+    }
+}

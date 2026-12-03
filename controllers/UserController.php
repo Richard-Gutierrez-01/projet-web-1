@@ -40,9 +40,13 @@ class UserController {
             ];
 
             if ($model->insert($newUser)) {
+                // Message flash : affiché une seule fois sur la page de connexion
+                $_SESSION['flash'] = 'Compte créé avec succès!';
                 return View::redirect('login');
             }
-            return View::render('error');
+
+            // L'insertion a échoué : page d'erreur avec un message
+            return View::render('error', ['message' => "Une erreur est survenue lors de la création du compte."]);
         }
 
         // Erreurs : on réaffiche le formulaire, sans jamais renvoyer le mot de passe
