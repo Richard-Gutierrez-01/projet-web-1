@@ -17,7 +17,7 @@
         <a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
 
         <ul class="nav-account theme-slot">
-            <li class="btn"><a href="{{ base }}/account">Compte</a></li>
+            <li class="btn"><a href="{{ base }}/user">Compte</a></li>
             <li class="btn">
                 <form method="post" action="{{ base }}/logout">
                     <button type="submit">Se déconnecter</button>
@@ -77,7 +77,7 @@
                 {# À IMPLÉMENTER PLUS TARD : liens du propriétaire et de l'admin #}
             {% endif %}
             <ul class="nav-account">
-                <li class="btn"><a href="{{ base }}/account">Compte</a></li>
+                <li class="btn"><a href="{{ base }}/user">Compte</a></li>
                 <li class="btn">
                     <form method="post" action="{{ base }}/logout">
                         <button type="submit">Se déconnecter</button>
