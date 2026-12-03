@@ -65,6 +65,21 @@ class Validator {
         }
         return $this;
     }
+    
+    //verifie que le mot de passe contient une majuscule et un chiffre
+    public function password(){
+    if(!empty($this->value) && (!preg_match('/[A-Z]/', $this->value) || !preg_match('/[0-9]/', $this->value))){
+        $this->errors[$this->key]="$this->name doit contenir au moins une majuscule et un chiffre";
+    }
+    return $this;
+    }
+
+    public function confirm(string $other){
+        if($this->value !== $other){
+            $this->errors[$this->key]="La confirmation ne correspond pas au mot de passe";
+        }
+        return $this;
+    }
 
     //-- regles fin
     
