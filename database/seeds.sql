@@ -75,10 +75,10 @@ INSERT INTO users (id, first_name, last_name, email, hashed_password, role, crea
   (2, 'Alex', 'Nguyen', 'alex@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'client', '2026-05-11 09:45:00'),
   (3, 'Sofia', 'Benali', 'sofia@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'client', '2026-05-18 18:05:00'),
   (4, 'Thomas', 'Roy', 'thomas@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'client', '2026-06-02 12:30:00'),
-  (5, 'Julie', 'Gagnon', 'julie@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'proprietaire', '2026-03-20 10:00:00'),
-  (6, 'Marc', 'Lavoie', 'marc@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'proprietaire', '2026-03-21 10:00:00'),
-  (7, 'Nadia', 'Côté', 'nadia@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'proprietaire', '2026-03-22 10:00:00'),
-  (8, 'Félix', 'Bouchard', 'felix@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'proprietaire', '2026-03-23 10:00:00'),
+  (5, 'Julie', 'Gagnon', 'julie@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'owner', '2026-03-20 10:00:00'),
+  (6, 'Marc', 'Lavoie', 'marc@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'owner', '2026-03-21 10:00:00'),
+  (7, 'Nadia', 'Côté', 'nadia@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'owner', '2026-03-22 10:00:00'),
+  (8, 'Félix', 'Bouchard', 'felix@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'owner', '2026-03-23 10:00:00'),
   (9, 'Admin', 'Cône', 'admin@example.com', '$2a$12$ItGTU9HWHKoCioIL94rIdeXHqYxFKPYK00FbG6cBwyja6FTI/epL6', 'admin', '2026-03-01 09:00:00');
 
 -- Crèmeries

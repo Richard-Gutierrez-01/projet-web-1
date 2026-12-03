@@ -9,7 +9,7 @@ CREATE TABLE users (
   last_name       VARCHAR(50)  NOT NULL,
   email           VARCHAR(100) NOT NULL,
   hashed_password VARCHAR(255) NOT NULL,
-  role            ENUM('client','proprietaire','admin') NOT NULL DEFAULT 'client',
+  role            ENUM('client','owner','admin') NOT NULL DEFAULT 'client',
   is_active       TINYINT(1) NOT NULL DEFAULT 1,
   created         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
