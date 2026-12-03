@@ -21,4 +21,7 @@ Route::post('/user/password', 'AccountController@updatePassword');
 Route::get('/user/delete', 'AccountController@delete');
 Route::post('/user/delete', 'AccountController@deleteAccount');
 
+Route::get('/register/owner', 'UserController@createOwner');
+Route::post('/register/owner', 'UserController@storeOwner');
+
 Route::dispatch();
