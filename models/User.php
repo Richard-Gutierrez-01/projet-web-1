@@ -29,4 +29,44 @@ class User extends CRUD {
         }
         return false;
     }
+
+        // Vérifie si un autre compte utilise déjà ce courriel.
+    public function emailUsedByAnother(string $email, int $userId): bool {
+        $sql = "SELECT id FROM $this->table
+                WHERE email = :email AND id != :id
+                LIMIT 1";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':email', $email);
+        $stmt->bindValue(':id', $userId);
+        $stmt->execute();
+
+        return $stmt->fetch() !== false;
+    }
+
+    // Vérifie l'ancien mot de passe et enregistre le nouveau.
+    public function updatePassword(
+        int $userId,
+        string $oldPassword,
+        string $newPassword
+    ): bool {
+        $user = $this->selectId($userId);
+
+        if (!$user || !password_verify($oldPassword, $user['hashed_password'])) {
+            return false;
+        }
+
+        $oldHash = $user['hashed_password'];
+        $newHash = $this->hashPassword($newPassword);
+
+        $sql = "UPDATE $this->table
+                SET hashed_password = :new_hash
+                WHERE id = :id AND hashed_password = :old_hash";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':new_hash', $newHash);
+        $stmt->bindValue(':id', $userId);
+        $stmt->bindValue(':old_hash', $oldHash);
+        $stmt->execute();
+
+        return $stmt->rowCount() === 1;
+    }
 }
