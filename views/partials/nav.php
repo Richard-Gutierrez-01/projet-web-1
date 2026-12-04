@@ -9,15 +9,33 @@
                 <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
                 <li><a href="{{ base }}/account/orders">Mes commandes</a></li>
             </ul>
-        {% else %}
-            {# À IMPLÉMENTER PLUS TARD : liens du propriétaire et de l'admin #}
+        {%elseif session.user_role == 'owner' %}
+            <ul class="nav-links">
+                <li><a href="{{ base }}/shops/create">Ajouter une crèmerie</a></li>
+                <li><a href="{{ base }}/products/create">Ajouter des produits</a></li>
+                <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
+            </ul>
+
+        {% else %}  
+         {# menu pour l'admin #}
+
         {% endif %}
 
         <a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
         <a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
 
         <ul class="nav-account theme-slot">
-            <li class="btn"><a href="{{ base }}/user">Compte</a></li>
+            <li class="btn">
+                <a href="{{ base }}/user">
+                    {% if session.user_role == 'owner' %}
+                         Mon Compte propriétaire
+                    {% elseif session.user_role == 'admin' %}
+                        Mon Compte administrateur
+                    {% else %}
+                        Mon Compte client
+                    {% endif %}
+                </a>
+            </li>
             <li class="btn">
                 <form method="post" action="{{ base }}/logout">
                     <button type="submit">Se déconnecter</button>
@@ -73,11 +91,29 @@
                     <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
                     <li><a href="{{ base }}/account/orders">Mes commandes</a></li>
                 </ul>
-            {% else %}
-                {# À IMPLÉMENTER PLUS TARD : liens du propriétaire et de l'admin #}
+            {%elseif session.user_role == 'owner' %}
+                <ul class="nav-links">
+                    <li><a href="{{ base }}/shops/create">Ajouter une crèmerie</a></li>
+                    <li><a href="{{ base }}/products/create">Ajouter des produits</a></li>
+                    <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
+                </ul>
+
+            {% else %}  
+            {# menu pour l'admin #}
+
             {% endif %}
             <ul class="nav-account">
-                <li class="btn"><a href="{{ base }}/user">Compte</a></li>
+                <li class="btn">
+                    <a href="{{ base }}/user">
+                        {% if session.user_role == 'owner' %}
+                            Mon Compte propriétaire
+                        {% elseif session.user_role == 'admin' %}
+                            Mon Compte administrateur
+                        {% else %}
+                            Mon Compte client
+                        {% endif %}
+                    </a>
+                </li>
                 <li class="btn">
                     <form method="post" action="{{ base }}/logout">
                         <button type="submit">Se déconnecter</button>
