@@ -54,6 +54,6 @@
 
 <div class="account-actions">
     <a href="{{ base }}/user/password" class="user-edit_btn">Modifier le mot de passe</a>
-    <a href="{{ base }}/user/delete" class="user-edit_btn-delete">Supprimer le compte</a>
+    <a href="{{ base }}/user/delete" class="user-edit_btn-delete">Désactiver le compte</a>
 </div>
 {% endblock %}

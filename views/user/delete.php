@@ -1,9 +1,9 @@
 {% extends 'layouts/base.php' %}
 
-{% block title %}Supprimer le compte{% endblock %}
+{% block title %}Désactiver le compte{% endblock %}
 
 {% block main %}
-<h1 class="account-delete_title">Supprimer le compte</h1>
+<h1 class="account-delete_title">Désactiver le compte</h1>
 
 <img
     src="{{ asset }}/img/sad_ice_cream_v2.gif"
@@ -12,9 +12,13 @@
 >
 
 <div class="account-card account-delete_card">
+    {# le compte est désactivé, pas supprimé définitivement#}
     <p class="account-delete_warning">
-        Cette action supprimera définitivement ton compte.
-    </p>
+        Ton compte sera désactivé et tu ne pourras plus te connecter. Pour le réactiver, tu devras contacter l'administrateur.
+        {% if session.user_role == 'owner' %}
+            Tes crèmeries seront aussi désactivées et ne seront plus visibles sur le site.
+        {% endif %}
+    </p>    
 
     {% if errors.message is defined %}
         <p>{{ errors.message }}</p>
@@ -22,7 +26,7 @@
 
     <form method="post" action="{{ base }}/user/delete">
         <button type="submit" class="user-edit_btn-delete">
-            Supprimer le compte
+            Désactiver le compte
         </button>
     </form>
 </div>

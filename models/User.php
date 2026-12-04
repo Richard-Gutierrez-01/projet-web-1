@@ -69,4 +69,21 @@ class User extends CRUD {
 
         return $stmt->rowCount() === 1;
     }
+
+    // Désactive un compte au lieu de le supprimer, pour conserver l'historique des commandes. checkUser() refuse ensuite la connexion, puisque is_active vaut 0.
+    public function deactivate(int $userId): bool {
+        $sql = "UPDATE $this->table SET is_active = 0 WHERE id = :id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $userId);
+        return $stmt->execute();
+    }
+
+    // Réactive un compte désactivé. Réservé à l'administrateur (espace administrateur, sprint 3).
+    public function reactivate(int $userId): bool {
+        $sql = "UPDATE $this->table SET is_active = 1 WHERE id = :id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $userId);
+        return $stmt->execute();
+    }
+
 }
