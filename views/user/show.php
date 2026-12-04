@@ -7,7 +7,15 @@
 
 <div class="account-card">
     <fieldset class="account-fieldset">
-        <legend class="account-fieldset_title">Compte</legend>
+        <legend class="account-fieldset_title">
+            {% if session.user_role == 'owner' %}
+                Compte propriétaire
+            {% elseif session.user_role == 'admin' %}
+                Compte administrateur
+            {% else %}
+                Compte client
+            {% endif %}
+        </legend>
 
         <dl class="description-list">
             <dt class="description-list_term">Courriel</dt>

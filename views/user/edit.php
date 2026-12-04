@@ -7,7 +7,15 @@
 
 <form method="post" action="{{ base }}/user/edit" class="account-card">
     <fieldset class="account-fieldset">
-        <legend class="account-fieldset_title">Compte</legend>
+        <legend class="account-fieldset_title">
+            {% if session.user_role == 'owner' %}
+                Compte propriétaire
+            {% elseif session.user_role == 'admin' %}
+                Compte administrateur
+            {% else %}
+                Compte client
+            {% endif %}
+        </legend>
 
         <div>
             <label for="email">Courriel</label>
