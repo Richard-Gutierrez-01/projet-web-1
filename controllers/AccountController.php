@@ -4,6 +4,7 @@ namespace App\Controllers;
 use App\Models\User;
 use App\Providers\Validator;
 use App\Providers\View;
+use App\Models\Shop;
 
 class AccountController {
 
@@ -154,32 +155,33 @@ class AccountController {
         View::render('user/delete');
     }
 
-    // POST /user/delete
+    // POST /user/delete (le compte est désactivé au lieu d'être supprimé.)
+    // Seul l'administrateur peut le réactiver.
     public function deleteAccount(): void {
         $user = $this->requireUser();
         if (!$user) return;
 
-        try {
-            $deleted = (new User)->delete((int) $user['id']);
-        } catch (\PDOException $e) {
-            View::render('user/delete', [
-                'errors' => [
-                    'message' => 'Ce compte est lié à des commandes ou à des crèmeries et ne peut pas être supprimé.'
-                ]
-            ]);
-            return;
+        $userId = (int) $user['id'];
+
+        if ($user['role'] === 'owner') {
+            // Propriétaire : ses crèmeries d'abord, puis son compte
+            $deactivated = (new Shop)->deactivateByOwner($userId)
+                        && (new User)->deactivate($userId);
+        } else {
+            // Client : seulement son compte
+            $deactivated = (new User)->deactivate($userId);
         }
 
-        if (!$deleted) {
+        if (!$deactivated) {
             View::render('user/delete', [
-                'errors' => ['message' => 'Le compte n’a pas pu être supprimé.']
+                'errors' => ['message' => 'Le compte n’a pas pu être désactivé.']
             ]);
             return;
         }
 
         session_unset();
         session_regenerate_id(true);
-        $_SESSION['flash'] = 'Compte supprimé avec succès!';
+        $_SESSION['flash'] = 'Compte désactivé avec succès.';
         View::redirect('login');
     }
 }

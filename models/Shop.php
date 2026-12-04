@@ -43,4 +43,12 @@ class Shop extends CRUD {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+    // Désactive toutes les crèmeries d'un propriétaire. Elles disparaissent de l'accueil grâce au WHERE s.is_active = 1 de selectHome().
+    public function deactivateByOwner(int $ownerId): bool {
+        $sql = "UPDATE shops SET is_active = 0 WHERE owner_user_id = :owner_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':owner_id', $ownerId);
+        return $stmt->execute();
+    }
 }
