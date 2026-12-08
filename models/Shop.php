@@ -31,6 +31,66 @@ class Shop extends CRUD {
         return $stmt->fetchAll();
     }
 
+
+    // Une seule crèmerie active, avec sa ville, sa province et sa note moyenne et retourne false si l'id n'existe pas ou si la crèmerie est désactivée
+    public function selectDetail($id) {
+        $sql = "SELECT s.id, s.owner_user_id, s.name, s.description, s.street_address,
+                    s.postal_code, s.latitude, s.longitude,
+                    c.name AS city_name,
+                    p.name AS province_name,
+                    ROUND(COALESCE(AVG(r.rating), 0), 1) AS average_rating,
+                    COUNT(r.id) AS review_count
+                FROM shops AS s
+                INNER JOIN cities AS c ON c.id = s.city_id
+                INNER JOIN provinces AS p ON p.id = c.province_id
+                LEFT JOIN reviews AS r ON r.shop_id = s.id
+                WHERE s.id = :id AND s.is_active = 1
+                GROUP BY s.id, s.owner_user_id, s.name, s.description, s.street_address,
+                        s.postal_code, s.latitude, s.longitude, c.name, p.name";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
+
+    // Images d'une crèmerie (jusqu'à 3), dans l'ordre de leur position
+    public function selectImages($shopId): array {
+        $sql = "SELECT url, caption, position
+                FROM shop_images
+                WHERE shop_id = :shop_id
+                ORDER BY position ASC";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    // Menu d'une crèmerie : seulement les produits actifs, triés par nom
+    public function selectProducts($shopId): array {
+        $sql = "SELECT id, name, price
+                FROM products
+                WHERE shop_id = :shop_id AND is_active = 1
+                ORDER BY name ASC";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    // Avis d'une crèmerie, avec le prénom de l'auteur, du plus récent au plus ancien
+    public function selectReviews($shopId): array {
+        $sql = "SELECT r.id, r.rating, r.text, r.created,
+                    u.first_name AS author_first_name
+                FROM reviews AS r
+                INNER JOIN users AS u ON u.id = r.user_id
+                WHERE r.shop_id = :shop_id
+                ORDER BY r.created DESC";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
     // Catégories d'une crèmerie (avec le nom de l'icône)
     public function selectCategories($shopId): array {
         $sql = "SELECT c.id, c.name, c.icon
