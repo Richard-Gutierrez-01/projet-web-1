@@ -3,9 +3,7 @@
 {% block title %}{{ shop.name }}{% endblock %}
 
 {% block scripts %}
-    {# À IMPLÉMENTER favoris et avis
-    <script type="module" src="{{ asset }}/js/favorite.js"></script>
-    <script type="module" src="{{ asset }}/js/reviews.js"></script> #}
+    <script type="module" src="{{ asset }}/js/reviews.js"></script>
 {% endblock %}
 
 {% block main %}
