@@ -24,4 +24,6 @@ Route::post('/user/delete', 'AccountController@deleteAccount');
 Route::get('/register/owner', 'UserController@createOwner');
 Route::post('/register/owner', 'UserController@storeOwner');
 
+Route::get('/shops/show', 'ShopController@show');
+
 Route::dispatch();
