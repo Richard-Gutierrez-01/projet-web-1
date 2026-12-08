@@ -1,31 +1,40 @@
 <?php
 namespace App\Controllers;
 
+use App\Providers\Validator;
+
 class ApiController {
 
-    // POST /api/account/password/validate
-    // Reçoit {"password": "..."} en JSON
-    // Retourne les critères non respectés : {"errors": ["length", "uppercase", "digit"]}
+    // POST /api/account/password/validate, reçoit {"password": "..."} en JSON
+    // Valide : 200 {"valid": true},  Invalide : 422 {"valid": false, "field_errors": {"password": "message"}}
     public function validatePassword($data = []) {
         $body = json_decode(file_get_contents('php://input'), true);
 
         header('Content-Type: application/json; charset=utf-8');
 
-        // Requête invalide : pas de JSON ou pas de champ "password"
-        if (!is_array($body) || !isset($body['password']) || !is_string($body['password'])) {
+        // Comme dans Go : un champ absent compte comme un mot de passe vide
+        $password = is_array($body) ? ($body['password'] ?? '') : null;
+
+        // Requête invalide : pas de JSON, ou un mot de passe qui n'est pas du texte
+        if (!is_string($password)) {
             http_response_code(400);
-            echo json_encode(['message' => 'Le champ password est obligatoire.']);
+            echo json_encode(['message' => 'Requête invalide.']);
             return;
         }
 
-        $password = $body['password'];
-        $errors = [];
+        // Mêmes règles que dans storeClient() et storeOwner()
+        $validator = new Validator;
+        $validator->field('password', $password, 'Mot de passe')->required()->min(8)->max(64)->password();
 
-        // Mêmes règles que min(8) et password() du Validator
-        if (mb_strlen($password) < 8) $errors[] = 'length';
-        if (!preg_match('/[A-Z]/', $password)) $errors[] = 'uppercase';
-        if (!preg_match('/[0-9]/', $password)) $errors[] = 'digit';
+        if ($validator->isSuccess()) {
+            echo json_encode(['valid' => true]);
+            return;
+        }
 
-        echo json_encode(['errors' => $errors]);
+        http_response_code(422);
+        echo json_encode([
+            'valid' => false,
+            'field_errors' => ['password' => $validator->getErrors()['password']]
+        ]);
     }
 }
