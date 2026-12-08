@@ -1,12 +1,3 @@
-/**
- * Custom element that validates the form it contains with JavaScript.
- * Without JavaScript, the browser's HTML validation and the PHP validation still work.
- *
- * Usage:
- * <form-validator>
- *     <form>...</form>
- * </form-validator>
- */
 class FormValidator extends HTMLElement {
     /** @type {HTMLFormElement | null} */
     #form = null;
@@ -15,6 +6,7 @@ class FormValidator extends HTMLElement {
         this.#form = this.querySelector("form");
         if (this.#form === null) return;
 
+        
         this.#form.noValidate = true;
 
         const fields = this.#form.querySelectorAll("input:not([type='hidden']), textarea, select");
@@ -23,15 +15,18 @@ class FormValidator extends HTMLElement {
             // Quand l'utilisateur quitte un champ : on le valide
             field.addEventListener("blur", () => this.#validateField(field));
 
-            // Une fois qu'une erreur est affichée : on la met à jour pendant la saisi
+            // Une fois qu'une erreur est affichée : on la met à jour pendant la saisie
             field.addEventListener("input", () => {
                 if (field.classList.contains("is-invalid")) {
                     this.#validateField(field);
                 }
+
+                // Si un champ de confirmation dépend de celui-ci, on le revalide aussi
+                this.#revalidateConfirmation(field);
             });
         }
 
-        // On submit: on valide tous les champs et on bloque l'envoi si un champ est invalide
+        // À la soumission : on valide tous les champs et on bloque l'envoi si un champ est invalide
         this.#form.addEventListener("submit", (event) => {
             let firstInvalid = null;
 
@@ -64,8 +59,7 @@ class FormValidator extends HTMLElement {
     }
 
     /**
-     * For a confirmation field (data-confirm="password"),
-     * checks that its value matches the other field.
+     * For a confirmation field (data-confirm="password"), checks that its value matches the other field.
      * @param {HTMLInputElement} field
      */
     #checkConfirmation(field) {
@@ -79,6 +73,18 @@ class FormValidator extends HTMLElement {
         } else {
             field.setCustomValidity("Le mot de passe ne correspond pas.");
         }
+    }
+
+    /**
+     * Revalidates the confirmation field that depends on the modified field (e.g. editing "password" revalidates the field with data-confirm="password").
+     * @param {HTMLInputElement} field
+     */
+    #revalidateConfirmation(field) {
+        const confirmField = this.#form.querySelector(`[data-confirm="${field.name}"]`);
+
+        if (confirmField === null || confirmField.value === "") return;
+
+        this.#validateField(confirmField);
     }
 }
 
@@ -117,8 +123,7 @@ function createErrorElement(id) {
 }
 
 /**
- * Shows the error message under the field, or clears it.
- * Reuses the PHP error paragraph if it exists (same id).
+ * Shows the error message under the field, or clears it. Reuses the PHP error paragraph if it exists (same id).
  * @param {HTMLInputElement} field
  * @param {string} message
  */
