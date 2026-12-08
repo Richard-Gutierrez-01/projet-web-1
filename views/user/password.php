@@ -4,11 +4,13 @@
 
 {% block scripts %}
 <script type="module" src="{{ asset }}/js/PasswordToggle.js"></script>
+<script type="module" src="{{ asset }}/js/FormValidator.js"></script>
 {% endblock %}
 
 {% block main %}
 <h1>Modifier le mot de passe</h1>
 
+<form-validator>
 <form method="post" action="{{ base }}/user/password" class="register-form">
 
     <div class="register-form__field">
@@ -22,11 +24,12 @@
                 name="old_password"
                 autocomplete="current-password"
                 required
+                maxlength="64"
                 class="register-form__input"
             >
         </password-toggle>
         {% if errors.old_password is defined %}
-            <p class="register-form__error">{{ errors.old_password }}</p>
+            <p class="register-form__error form-error" id="old_password-error">{{ errors.old_password }}</p>
         {% endif %}
     </div>
 
@@ -44,11 +47,15 @@
                 name="new_password"
                 autocomplete="new-password"
                 required
+                minlength="8"
+                maxlength="64"
+                pattern="(?=.*[A-Z])(?=.*[0-9]).+"
+                data-pattern-message="Le mot de passe doit contenir au moins une majuscule et un chiffre."
                 class="register-form__input"
             >
         </password-toggle>
         {% if errors.new_password is defined %}
-            <p class="register-form__error">{{ errors.new_password }}</p>
+            <p class="register-form__error form-error" id="new_password-error">{{ errors.new_password }}</p>
         {% endif %}
     </div>
 
@@ -63,11 +70,13 @@
                 name="password_confirmation"
                 autocomplete="new-password"
                 required
+                maxlength="64"
+                data-confirm="new_password"
                 class="register-form__input"
             >
         </password-toggle>
         {% if errors.password_confirmation is defined %}
-            <p class="register-form__error">{{ errors.password_confirmation }}</p>
+            <p class="register-form__error form-error" id="password_confirmation-error">{{ errors.password_confirmation }}</p>
         {% endif %}
     </div>
 
@@ -75,4 +84,5 @@
         Modifier le mot de passe
     </button>
 </form>
+</form-validator>
 {% endblock %}
