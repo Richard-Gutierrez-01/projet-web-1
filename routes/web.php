@@ -26,4 +26,7 @@ Route::post('/register/owner', 'UserController@storeOwner');
 
 Route::get('/shops/show', 'ShopController@show');
 
+Route::get('/reviews/create', 'ReviewController@create');
+Route::post('/reviews/create', 'ReviewController@store');
+
 Route::dispatch();
