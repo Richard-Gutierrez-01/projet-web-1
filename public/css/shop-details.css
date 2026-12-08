@@ -265,6 +265,12 @@ body.dark .shop-menu__qty {
     box-shadow: var(--pink-shadow-dark);
 }
 
+body.dark .shop-menu__qty-btn,
+body.dark .shop-menu__order {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+}
+
 .shop-menu__order {
     display: inline-block;
     margin-top: 2rem;
@@ -366,7 +372,7 @@ body.dark .shop-photos__caption {
     .shop-menu__qty-btn {
         width: 1.75rem;
         height: 1.75rem;
-        font-size: 1.25rem;
+        font-size: 1rem;
     }
 
     .shop-actions__form {
@@ -466,7 +472,7 @@ body.dark .shop-photos__caption {
     .shop-menu__qty-btn {
         width: 1.75rem;
         height: 1.75rem;
-        font-size: 1.25rem;
+        font-size: 1rem;
     }
 
     .shop-menu__order {

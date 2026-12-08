@@ -196,6 +196,8 @@ body.dark .article_review{
 
 /* BOUTON */
 .btn_review{
+    display: inline-block;
+    margin-top: 1rem;
     background-color: var(--chocolat-milk);
     color: var(--french-vanilla);
     text-transform: uppercase;
@@ -203,7 +205,7 @@ body.dark .article_review{
     padding: 0.5rem 1rem;
     border-radius: 2rem;
     border: 2px solid var(--chocolat-milk);
-    font-size: 1rem;
+    font-size: 1.25rem;
     font-weight: 600;
 }
 
