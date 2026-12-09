@@ -29,4 +29,8 @@ Route::get('/shops/show', 'ShopController@show');
 Route::get('/reviews/create', 'ReviewController@create');
 Route::post('/reviews/create', 'ReviewController@store');
 
+Route::get('/shops/favorites', 'FavoriteController@index');
+Route::post('/api/favorites/store', 'FavoriteController@store');
+Route::post('/api/favorites/delete', 'FavoriteController@delete');
+
 Route::dispatch();
