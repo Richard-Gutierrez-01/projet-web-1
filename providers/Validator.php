@@ -19,72 +19,94 @@ class Validator {
         return $this;
     }
 
+    // Vrai si le champ courant a déjà une erreur.
+    // Chaque règle s'arrête alors, pour ne pas écraser le premier message.
+    private function hasError(){
+        return isset($this->errors[$this->key]);
+    }
+
+    // Vrai si la valeur est vide (ou seulement des espaces).
+    // Les règles de format ignorent les champs vides : c'est required() qui s'en occupe.
+    private function isEmpty(){
+        return trim($this->value) === '';
+    }
+
     //regles
     public function required(){
-        if(empty($this->value)){
+        if($this->hasError()) return $this;
+        if($this->isEmpty()){
             $this->errors[$this->key]="$this->name est obligatoire";
         }
         return $this;
     }
 
+    // mb_strlen compte les caractères (« é » = 1), comme minlength et maxlength en HTML
     public function min(int $length){
-        if(strlen($this->value) < $length){
-            $this->errors[$this->key]="$this->name doit contenir au moins $length caracteres";
+        if($this->hasError() || $this->isEmpty()) return $this;
+        if(mb_strlen($this->value) < $length){
+            $this->errors[$this->key]="$this->name doit contenir au moins $length caractères";
         }
         return $this;
     }
 
     public function max(int $length){
-        if(strlen($this->value) > $length){
-            $this->errors[$this->key]="$this->name doit contenir au plus $length caracteres";
+        if($this->hasError()) return $this;
+        if(mb_strlen($this->value) > $length){
+            $this->errors[$this->key]="$this->name doit contenir au plus $length caractères";
         }
         return $this;
     }
 
+    // === false : filter_var retourne 0 pour "0", qui n'est pas une erreur
     public function int(){
-        if(!empty($this->value) && !filter_var($this->value, FILTER_VALIDATE_INT)){
-             $this->errors[$this->key]="$this->name doit etre un nombre entier";
+        if($this->hasError() || $this->isEmpty()) return $this;
+        if(filter_var($this->value, FILTER_VALIDATE_INT) === false){
+            $this->errors[$this->key]="$this->name doit être un nombre entier";
         }
         return $this;
     }
 
     public function email(){
-        if(!empty($this->value) && !filter_var($this->value, FILTER_VALIDATE_EMAIL)){
-             $this->errors[$this->key]="Format de $this->name invalide";
+        if($this->hasError() || $this->isEmpty()) return $this;
+        if(filter_var($this->value, FILTER_VALIDATE_EMAIL) === false){
+            $this->errors[$this->key]="Format de $this->name invalide";
         }
         return $this;
     }
 
     public function unique($model){
+        if($this->hasError()) return $this;
         // chemin complet du modele, car on est a l'interieur d'une fonction
         $model = 'App\\Models\\'.$model;
         $model = new $model;
         $unique = $model->unique($this->key, $this->value);
         if($unique){
-            $this->errors[$this->key]="$this->name existe deja";
+            $this->errors[$this->key]="$this->name existe déjà";
         }
         return $this;
     }
-    
+
     //verifie que le mot de passe contient une majuscule et un chiffre
     public function password(){
-    if(!empty($this->value) && (!preg_match('/[A-Z]/', $this->value) || !preg_match('/[0-9]/', $this->value))){
-        $this->errors[$this->key]="$this->name doit contenir au moins une majuscule et un chiffre";
-    }
-    return $this;
+        if($this->hasError() || $this->isEmpty()) return $this;
+        if(!preg_match('/[A-Z]/', $this->value) || !preg_match('/[0-9]/', $this->value)){
+            $this->errors[$this->key]="$this->name doit contenir au moins une majuscule et un chiffre";
+        }
+        return $this;
     }
 
     public function confirm(string $other){
+        if($this->hasError()) return $this;
         if($this->value !== $other){
-            $this->errors[$this->key]="La confirmation ne correspond pas au mot de passe";
+            $this->errors[$this->key]="Le mot de passe ne correspond pas";
         }
         return $this;
     }
 
     //-- regles fin
-    
+
     public function isSuccess(){
-        if(empty($this->errors)) return true;
+        return empty($this->errors);
     }
 
     public function getErrors(){
