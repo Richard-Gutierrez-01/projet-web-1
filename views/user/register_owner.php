@@ -5,8 +5,7 @@
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/PasswordToggle.js"></script>
     <script type="module" src="{{ asset }}/js/FormValidator.js"></script>
-    {# À IMPLÉMENTER (validation en direct avec l'API) :
-    <script type="module" src="{{ asset }}/js/password.js"></script> #}
+    <script type="module" src="{{ asset }}/js/password.js"></script>
 {% endblock %}
 
 {% block main %}
@@ -50,6 +49,7 @@
                    autocomplete="new-password" required minlength="8" maxlength="64"
                    pattern="(?=.*[A-Z])(?=.*[0-9]).+"
                    data-pattern-message="Le mot de passe doit contenir au moins une majuscule et un chiffre."
+                   data-check-url="{{ base }}/api/account/password/validate"
                    class="register-form__input">
         </password-toggle>
         {% if errors.password is defined %}<p class="register-form__error form-error" id="password-error">{{ errors.password }}</p>{% endif %}
