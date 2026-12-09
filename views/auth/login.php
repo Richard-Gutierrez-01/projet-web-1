@@ -4,17 +4,17 @@
 
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/PasswordToggle.js"></script>
-    {# À IMPLÉMENTER: validation du mot de passe avec l'API
-    <script type="module" src="{{ asset }}/js/password.js"></script> #}
+    <script type="module" src="{{ asset }}/js/FormValidator.js"></script>
 {% endblock %}
 
 {% block main %}
 <h1>Se connecter</h1>
 
+<form-validator>
 <form method="post" action="{{ base }}/login" class="login-form">
 
     {% if errors.message is defined %}
-        <ul><li>{{ errors.message }}</li></ul>
+        <ul><li class="form-error">{{ errors.message }}</li></ul>
     {% endif %}
 
     <div class="login-form__field">
@@ -28,7 +28,7 @@
             required
             class="login-form__input"
         >
-        {% if errors.email is defined %}<p>{{ errors.email }}</p>{% endif %}
+        {% if errors.email is defined %}<p class="form-error" id="email-error">{{ errors.email }}</p>{% endif %}
     </div>
 
     <div class="login-form__field">
@@ -43,9 +43,10 @@
             class="login-form__input"
         >
         </password-toggle>
-        {% if errors.password is defined %}<p>{{ errors.password }}</p>{% endif %}
+        {% if errors.password is defined %}<p class="form-error" id="password-error">{{ errors.password }}</p>{% endif %}
     </div>
 
     <button type="submit" class="login-form__submit">Se connecter</button>
 </form>
+</form-validator>
 {% endblock %}

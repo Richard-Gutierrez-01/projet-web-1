@@ -29,4 +29,7 @@ Route::get('/shops/show', 'ShopController@show');
 Route::get('/reviews/create', 'ReviewController@create');
 Route::post('/reviews/create', 'ReviewController@store');
 
+// API JSON
+Route::post('/api/account/password/validate', 'ApiController@validatePassword');
+
 Route::dispatch();
