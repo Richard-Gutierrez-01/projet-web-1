@@ -31,7 +31,8 @@ class Shop extends CRUD {
         return $stmt->fetchAll();
     }
 
-    // Crèmeries actives d'un propriétaire (page Mes crèmeries) même requête que selectHome(), filtrée sur le propriétaire
+    // Crèmeries actives d'un propriétaire (page Mes crèmeries)
+    // Même requête que selectHome(), filtrée sur le propriétaire
     public function selectOwned(int $ownerId): array {
         $sql = "SELECT s.id, s.name, s.description, s.street_address, s.postal_code,
                     c.name AS city_name,
@@ -125,6 +126,29 @@ class Shop extends CRUD {
         $stmt->bindValue(':shop_id', $shopId);
         $stmt->execute();
         return $stmt->fetchAll();
+    }
+
+    // Ajoute une image à une crèmerie (position 1, 2 ou 3)
+    // Une légende vide est enregistrée comme NULL
+    public function insertImage(int $shopId, string $url, string $caption, int $position): bool {
+        $sql = "INSERT INTO shop_images (shop_id, url, caption, position)
+                VALUES (:shop_id, :url, :caption, :position)";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->bindValue(':url', $url);
+        $stmt->bindValue(':caption', $caption === '' ? null : $caption);
+        $stmt->bindValue(':position', $position);
+        return $stmt->execute();
+    }
+
+    // Associe une catégorie à une crèmerie
+    public function insertCategory(int $shopId, int $categoryId): bool {
+        $sql = "INSERT INTO shop_categories (shop_id, category_id)
+                VALUES (:shop_id, :category_id)";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->bindValue(':category_id', $categoryId);
+        return $stmt->execute();
     }
 
     // Désactive toutes les crèmeries d'un propriétaire. Elles disparaissent de l'accueil grâce au WHERE s.is_active = 1 de selectHome().

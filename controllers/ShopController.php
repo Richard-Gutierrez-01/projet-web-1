@@ -7,11 +7,13 @@ use App\Models\Favorite;
 use App\Models\Province;
 use App\Models\Shop;
 use App\Models\User;
+use App\Providers\Validator;
 use App\Providers\View;
 
 class ShopController {
 
-    // Vérifie la session et retourne le propriétaire connecté. (même principe que requireClient() dans ReviewController)
+    // Vérifie la session et retourne le propriétaire connecté.
+    // Même principe que requireClient() dans ReviewController.
     private function requireOwner(): ?array {
         $fingerprint = md5(
             ($_SERVER['HTTP_USER_AGENT'] ?? '') .
@@ -50,6 +52,7 @@ class ShopController {
     }
 
     // Listes des menus du formulaire (provinces, villes et catégories)
+    // Utilisé par le formulaire d'ajout, et plus tard par celui de modification
     private function formLists(): array {
         return [
             'provinces'  => (new Province)->select('name'),
@@ -103,7 +106,8 @@ class ShopController {
         ]);
     }
 
-    // GET /shops/owned,  les crèmeries actives du propriétaire connecté
+    // GET /shops/owned
+    // Les crèmeries actives du propriétaire connecté
     public function owned() {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -119,7 +123,8 @@ class ShopController {
         return View::render('shop/owned', ['shops' => $shops]);
     }
 
-    // GET /shops/create, affiche le formulaire vide
+    // GET /shops/create
+    // Affiche le formulaire vide
     public function create() {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -128,5 +133,144 @@ class ShopController {
             'form'   => [],
             'errors' => []
         ]);
+    }
+
+    // POST /shops/create
+    // Valide le formulaire, puis enregistre la crèmerie, ses images et ses catégories
+    public function store($data = []) {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        // Valeurs reçues (trim enlève les espaces au début et à la fin)
+        $form = [
+            'name'           => trim($data['name'] ?? ''),
+            'description'    => trim($data['description'] ?? ''),
+            'street_address' => trim($data['street_address'] ?? ''),
+            'province_id'    => $data['province_id'] ?? '',
+            'city_id'        => $data['city_id'] ?? '',
+            'postal_code'    => strtoupper(trim($data['postal_code'] ?? '')),
+            'image1_url'     => trim($data['image1_url'] ?? ''),
+            'image1_caption' => trim($data['image1_caption'] ?? ''),
+            'image2_url'     => trim($data['image2_url'] ?? ''),
+            'image2_caption' => trim($data['image2_caption'] ?? ''),
+            'image3_url'     => trim($data['image3_url'] ?? ''),
+            'image3_caption' => trim($data['image3_caption'] ?? ''),
+            'categories'     => $data['categories'] ?? []
+        ];
+
+        // Si quelqu'un modifie la page, categories pourrait ne pas être un tableau
+        if (!is_array($form['categories'])) {
+            $form['categories'] = [];
+        }
+        // Retire les doublons (une catégorie ne peut être liée qu'une fois)
+        $form['categories'] = array_unique($form['categories']);
+
+        // --- Validation avec le Validator ---
+        $validator = new Validator;
+        $validator->field('name', $form['name'], 'Nom')->required()->max(120);
+        $validator->field('description', $form['description'], 'Description')->max(1000);
+        $validator->field('street_address', $form['street_address'], 'Adresse')->required()->max(255);
+        $validator->field('province_id', $form['province_id'], 'Province')->required();
+        $validator->field('city_id', $form['city_id'], 'Ville')->required()->int();
+        $validator->field('postal_code', $form['postal_code'], 'Code postal')->required();
+        $validator->field('image1_url', $form['image1_url'], "URL de l'image 1")->required()->url()->max(500);
+        $validator->field('image1_caption', $form['image1_caption'], "Légende de l'image 1")->required()->max(255);
+        $validator->field('image2_url', $form['image2_url'], "URL de l'image 2")->url()->max(500);
+        $validator->field('image2_caption', $form['image2_caption'], "Légende de l'image 2")->max(255);
+        $validator->field('image3_url', $form['image3_url'], "URL de l'image 3")->url()->max(500);
+        $validator->field('image3_caption', $form['image3_caption'], "Légende de l'image 3")->max(255);
+
+        $errors = $validator->getErrors() ?? [];
+
+        // --- Vérifications que le Validator ne fait pas ---
+
+        // Code postal canadien : lettre-chiffre-lettre, espace facultatif, chiffre-lettre-chiffre
+        if (!isset($errors['postal_code']) && !preg_match('/^[A-Z][0-9][A-Z] ?[0-9][A-Z][0-9]$/', $form['postal_code'])) {
+            $errors['postal_code'] = "Entrez un code postal valide (ex. : H1V 2S7).";
+        }
+
+        // La ville doit exister et appartenir à la province choisie
+        if (!isset($errors['city_id'])) {
+            $city = (new City)->selectId((int) $form['city_id']);
+            if (!$city || $city['province_id'] !== $form['province_id']) {
+                $errors['city_id'] = "Choisissez une ville de la province sélectionnée.";
+            }
+        }
+
+        // Une légende sans URL ne sert à rien
+        if ($form['image2_url'] === '' && $form['image2_caption'] !== '') {
+            $errors['image2_url'] = "Ajoutez l'URL de l'image 2, ou retirez sa légende.";
+        }
+        if ($form['image3_url'] === '' && $form['image3_caption'] !== '') {
+            $errors['image3_url'] = "Ajoutez l'URL de l'image 3, ou retirez sa légende.";
+        }
+
+        // Au moins une catégorie, et seulement des catégories qui existent
+        if (count($form['categories']) === 0) {
+            $errors['categories'] = "Choisissez au moins une catégorie.";
+        } else {
+            $categoryModel = new Category;
+            foreach ($form['categories'] as $categoryId) {
+                if (!$categoryModel->selectId((int) $categoryId)) {
+                    $errors['categories'] = "Une des catégories choisies n'existe pas.";
+                    break;
+                }
+            }
+        }
+
+        // Des erreurs → on réaffiche le formulaire avec les valeurs saisies
+        if (!empty($errors)) {
+            http_response_code(422);
+            return View::render('shop/create', $this->formLists() + [
+                'form'   => $form,
+                'errors' => $errors
+            ]);
+        }
+
+        // --- Enregistrement ---
+
+        // Code postal toujours au format « H1V 2S7 » (CHAR(7) dans la BD)
+        $postalCode = str_replace(' ', '', $form['postal_code']);
+        $postalCode = substr($postalCode, 0, 3) . ' ' . substr($postalCode, 3);
+
+        // 1. La crèmerie (insert() du CRUD retourne le nouvel id)
+        $shopModel = new Shop;
+        $shopId = $shopModel->insert([
+            'owner_user_id'  => $user['id'],
+            'name'           => $form['name'],
+            'description'    => $form['description'] === '' ? null : $form['description'],
+            'street_address' => $form['street_address'],
+            'city_id'        => (int) $form['city_id'],
+            'postal_code'    => $postalCode
+        ]);
+
+        if (!$shopId) {
+            http_response_code(500);
+            return View::render('error', [
+                'message' => "Une erreur est survenue lors de l'ajout de la crèmerie."
+            ]);
+        }
+
+        // 2. Les images : positions 1, 2, 3 sans trou
+        // (si l'image 2 est vide mais pas l'image 3, l'image 3 prend la position 2)
+        $position = 1;
+        $shopModel->insertImage((int) $shopId, $form['image1_url'], $form['image1_caption'], $position);
+
+        if ($form['image2_url'] !== '') {
+            $position++;
+            $shopModel->insertImage((int) $shopId, $form['image2_url'], $form['image2_caption'], $position);
+        }
+        if ($form['image3_url'] !== '') {
+            $position++;
+            $shopModel->insertImage((int) $shopId, $form['image3_url'], $form['image3_caption'], $position);
+        }
+
+        // 3. Les catégories
+        foreach ($form['categories'] as $categoryId) {
+            $shopModel->insertCategory((int) $shopId, (int) $categoryId);
+        }
+
+        $_SESSION['flash'] = 'Crèmerie ajoutée avec succès!';
+        return View::redirect('shops/owned');
     }
 }
