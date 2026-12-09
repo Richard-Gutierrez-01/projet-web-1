@@ -109,7 +109,7 @@
                     <button type="submit" class="shop-menu__order">Commander</button>
                     {% endif %}
 
-                    {# À IMPLÉMENTER : la route /products/edit #}
+        
                     {% if session.user_id == shop.owner_user_id %}
                     <a href="{{ base }}/products/edit?shop_id={{ shop.id }}" class="shop-menu__order">Modifier le menu</a>
                     {% endif %}
@@ -171,7 +171,6 @@
                     <p class="no-review">Aucun avis pour le moment.</p>
                     {% endif %}
 
-                    {# À IMPLÉMENTER : la route /reviews/create #}
                     {% if session.user_role == 'client' %}
                     <a href="{{ base }}/reviews/create?shop_id={{ shop.id }}" class="btn_review">Écrire un avis</a>
                     {% endif %}

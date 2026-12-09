@@ -12,7 +12,7 @@ use App\Providers\View;
 
 class ShopController {
 
-    // Vérifie la session et retourne le propriétaire connecté. (même principe que requireClient() dans ReviewController)
+    // Vérifie la session et retourne le propriétaire connecté. Même principe que requireClient() dans ReviewController.
     private function requireOwner(): ?array {
         $fingerprint = md5(
             ($_SERVER['HTTP_USER_AGENT'] ?? '') .
@@ -59,7 +59,7 @@ class ShopController {
         ];
     }
 
-    // Lit les valeurs reçues du formulaire (ajout et modification)(trim enlève les espaces au début et à la fin)
+    // Lit les valeurs reçues du formulaire (ajout et modification) et trim enlève les espaces au début et à la fin
     private function readForm(array $data): array {
         $form = [
             'name'           => trim($data['name'] ?? ''),
@@ -218,7 +218,7 @@ class ShopController {
         ]);
     }
 
-    // GET /shops/owned (les crèmeries actives du propriétaire connecté)
+    // GET /shops/owned (Les crèmeries actives du propriétaire connecté)
     public function owned() {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -234,7 +234,7 @@ class ShopController {
         return View::render('shop/owned', ['shops' => $shops]);
     }
 
-    // GET /shops/create (affiche le formulaire vide)
+    // GET /shops/create (Affiche le formulaire vide)
     public function create() {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -245,7 +245,7 @@ class ShopController {
         ]);
     }
 
-    // POST /shops/create (valide le formulaire, puis enregistre la crèmerie, ses images et ses catégories)
+    // POST /shops/create (Valide le formulaire, puis enregistre la crèmerie, ses images et ses catégories)
     public function store($data = []) {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -288,7 +288,7 @@ class ShopController {
         return View::redirect('shops/owned');
     }
 
-    // GET /shops/edit?id=5 (affiche le formulaire prérempli avec les valeurs actuelles)
+    // GET /shops/edit?id=5 (Affiche le formulaire prérempli avec les valeurs actuelles)
     public function edit($data = []) {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -337,7 +337,8 @@ class ShopController {
         ]);
     }
 
-    // POST /shops/edit?id=5 (valide le formulaire, puis met à jour la crèmerie, ses images et ses catégories)
+    // POST /shops/edit?id=5
+    // Valide le formulaire, puis met à jour la crèmerie, ses images et ses catégories
     public function update($data = [], $query = []) {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -383,5 +384,25 @@ class ShopController {
 
         $_SESSION['flash'] = 'Crèmerie modifiée avec succès!';
         return View::redirect('shops/show?id=' . $shop['id']);
+    }
+
+    // POST /shops/delete?id=5 « Supprime » une crèmerie du propriétaire connecté (bouton dans la page de modification)
+    public function delete($data = [], $query = []) {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        // Même vérification que edit() : on ne désactive que ses propres crèmeries
+        $shopModel = new Shop;
+        $shop = $shopModel->selectForEdit((int) ($query['id'] ?? 0), (int) $user['id']);
+
+        if (!$shop) {
+            http_response_code(404);
+            return View::render('error', ['message' => "Cette crèmerie n'existe pas."]);
+        }
+
+        $shopModel->deactivate((int) $shop['id'], (int) $user['id']);
+
+        $_SESSION['flash'] = 'Crèmerie désactivée avec succès.';
+        return View::redirect('shops/owned');
     }
 }
