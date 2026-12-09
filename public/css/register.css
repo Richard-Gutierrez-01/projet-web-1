@@ -44,8 +44,9 @@
 }
 
 main:has(.register-form) {
-    min-height: clamp(60dvh, 45vw, 120dvh);
-    background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
+    --register-area: clamp(60dvh, 45vw, 120dvh);
+    min-height: var(--register-area);
+    background: url("../img/cone-light.png") right 20% bottom / auto calc(var(--register-area) * 0.9) no-repeat;
 }
 
 /* Handles the light/dark mode changes */

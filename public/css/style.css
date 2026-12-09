@@ -122,7 +122,7 @@ textarea,
 }
 
 
-/* Error messages of the JS validation (FormValidator.js) */
+/* Error messages (FormValidator.js) */
 .form-error {
     flex-basis: 100%;
     margin-top: 0.5rem;
@@ -130,7 +130,7 @@ textarea,
     font-weight: 600;
 }
 
-/* Invalid field (class added by FormValidator.js) */
+/* Invalid field (FormValidator.js) */
 input.is-invalid,
 body.dark input.is-invalid {
     border-color: red;

@@ -40,8 +40,9 @@
 }
 
 main:has(.login-form) {
-    min-height: clamp(60dvh, 45vw, 120dvh);
-    background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
+    --login-area: clamp(60dvh, 45vw, 120dvh);
+    min-height: var(--login-area);
+    background: url("../img/cone-light.png") right 20% bottom / auto calc(var(--login-area) * 0.9) no-repeat;
 }
 
 .container{
