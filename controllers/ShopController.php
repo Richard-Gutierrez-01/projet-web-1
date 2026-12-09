@@ -1,14 +1,17 @@
 <?php
 namespace App\Controllers;
 
+use App\Models\Category;
+use App\Models\City;
 use App\Models\Favorite;
+use App\Models\Province;
 use App\Models\Shop;
 use App\Models\User;
 use App\Providers\View;
 
 class ShopController {
 
-    // Vérifie la session et retourne le propriétaire connecté. même principe que requireClient() dans ReviewController.
+    // Vérifie la session et retourne le propriétaire connecté. (même principe que requireClient() dans ReviewController)
     private function requireOwner(): ?array {
         $fingerprint = md5(
             ($_SERVER['HTTP_USER_AGENT'] ?? '') .
@@ -44,6 +47,15 @@ class ShopController {
         }
 
         return $user;
+    }
+
+    // Listes des menus du formulaire (provinces, villes et catégories)
+    private function formLists(): array {
+        return [
+            'provinces'  => (new Province)->select('name'),
+            'cities'     => (new City)->select('name'),
+            'categories' => (new Category)->select('name')
+        ];
     }
 
     // GET /shops/show?id=5
@@ -91,8 +103,7 @@ class ShopController {
         ]);
     }
 
-    // GET /shops/owned
-    // Les crèmeries actives du propriétaire connecté
+    // GET /shops/owned,  les crèmeries actives du propriétaire connecté
     public function owned() {
         $user = $this->requireOwner();
         if (!$user) return;
@@ -106,5 +117,16 @@ class ShopController {
         }
 
         return View::render('shop/owned', ['shops' => $shops]);
+    }
+
+    // GET /shops/create, affiche le formulaire vide
+    public function create() {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        return View::render('shop/create', $this->formLists() + [
+            'form'   => [],
+            'errors' => []
+        ]);
     }
 }

@@ -123,7 +123,7 @@ function createErrorElement(id) {
 }
 
 /**
- * Shows the error message under the field, or clears it. Reuses the PHP error paragraph if it exists (same id).
+ * Shows the error message right after the field, or clears it. Reuses the PHP error paragraph if it exists (same id).
  * @param {HTMLInputElement} field
  * @param {string} message
  */
@@ -139,7 +139,9 @@ function renderError(field, message) {
 
     if (errorEl === null) {
         errorEl = createErrorElement(errorId);
-        field.closest("div").append(errorEl);
+        // Juste après le champ, ou après son <password-toggle> pour un mot de passe
+        const anchor = field.closest("password-toggle") ?? field;
+        anchor.after(errorEl);
     }
 
     errorEl.textContent = message;

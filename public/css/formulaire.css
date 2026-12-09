@@ -59,6 +59,7 @@
 
     .formulaire_creme>.image-fields_creme {
         border: solid black 2px;
+        margin-top: 2rem;
        
     }
 
@@ -104,10 +105,23 @@
     .form_province,
     .form_city{
         display:flex;
+        flex-wrap: wrap; 
         align-items: center;
         justify-content: space-between;
         margin-block: 2rem;
         gap: 1rem;
+    }
+
+
+    .form_city {
+        margin-bottom: 0;
+    }
+
+
+    .obligatory_image .form-error,
+    .not-obligatory_image .form-error {
+        grid-column: 2;
+        margin-top: 0;
     }
 
     .obligatory_image,
@@ -153,7 +167,8 @@
 
     .select_province,
     .select_city {
-        width: 100%;
+        flex: 1; 
+        min-width: 0;
         font-size: 1rem;
         appearance: none;
         background-image: url("../img/arrow-icon.svg");
@@ -362,10 +377,15 @@
     .label_city,
     .label_url,
     .label_caption,
-    .legend_images,
     .legend_categories {
         font-size: 1rem;
         padding-block: 1.5rem 0 ;
+    }
+
+    /* Le legend est dessiné sur la bordure du fieldset : pas d'espace au-dessus */
+    .legend_images {
+        font-size: 1rem;
+        padding-block: 0;
     }
 
     .label_category {
@@ -393,6 +413,12 @@
         grid-template-columns: 1fr;
         gap: 0.5rem;
         margin-bottom: 1.5rem;
+    }
+
+    /* En mobile, la grille des images n'a qu'une colonne */
+    .obligatory_image .form-error,
+    .not-obligatory_image .form-error {
+        grid-column: 1;
     }
 
 
