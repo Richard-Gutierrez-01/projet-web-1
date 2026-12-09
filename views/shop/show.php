@@ -4,9 +4,15 @@
 
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/reviews.js"></script>
+    <script type="module" src="{{ asset }}/js/favorite.js"></script>
 {% endblock %}
 
 {% block main %}
+<favorite-toggle>
+    <div class="container container__messages favorite-message"
+         role="status"
+         aria-live="polite"></div>
+
 <article class="shop-page">
     <div class="shop-page__header">
         <h1>{{ shop.name }}</h1>
@@ -50,12 +56,21 @@
             <a href="{{ base }}/shops/edit?id={{ shop.id }}" class="shop-actions__btn">Modifier la crèmerie</a>
             {% endif %}
 
-            <form class="shop-actions__form" method="post" action="{{ base }}/favorites/store">
+            {% if session.user_role == 'client' %}
+            <form
+                class="shop-actions__form"
+                method="post"
+                action="{{ base }}/api/favorites/{{ is_favorite ? 'delete' : 'store' }}"
+                data-favorite-form
+            >
                 <input type="hidden" name="shop_id" value="{{ shop.id }}">
-                <button type="submit" class="shop-actions__btn">Ajouter aux favoris</button>
+                <button type="submit" class="shop-actions__btn">
+                    {{ is_favorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+                </button>
             </form>
+            {% endif %}
         </div>
-        {% endif %} 
+        {% endif %}
     </div>
 
     <div class="shop-page__content">
@@ -165,4 +180,5 @@
         </div>
     </div>
 </article>
+</favorite-toggle>
 {% endblock %}

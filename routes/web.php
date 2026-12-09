@@ -29,7 +29,11 @@ Route::get('/shops/show', 'ShopController@show');
 Route::get('/reviews/create', 'ReviewController@create');
 Route::post('/reviews/create', 'ReviewController@store');
 
+Route::get('/shops/favorites', 'FavoriteController@index');
+
 // API JSON
 Route::post('/api/account/password/validate', 'ApiController@validatePassword');
+Route::post('/api/favorites/store', 'FavoriteController@store');
+Route::post('/api/favorites/delete', 'FavoriteController@delete');
 
 Route::dispatch();

@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 
+use App\Models\Favorite;
 use App\Models\Shop;
 use App\Providers\View;
 
@@ -27,12 +28,27 @@ class ShopController {
         $reviews    = $shopModel->selectReviews($data['id']);
         $categories = $shopModel->selectCategories($data['id']);
 
+        // Vérifie si le client connecté a déjà ajouté cette crèmerie à ses favoris
+        $isFavorite = false;
+
+        if (
+            isset($_SESSION['user_id']) &&
+            ($_SESSION['user_role'] ?? '') === 'client'
+        ) {
+            $favoriteModel = new Favorite;
+            $isFavorite = $favoriteModel->existsForUserAndShop(
+                (int) $_SESSION['user_id'],
+                (int) $data['id']
+            );
+        }
+
         return View::render('shop/show', [
-            'shop'       => $shop,
-            'images'     => $images,
-            'products'   => $products,
-            'reviews'    => $reviews,
-            'categories' => $categories
+            'shop'        => $shop,
+            'images'      => $images,
+            'products'    => $products,
+            'reviews'     => $reviews,
+            'categories'  => $categories,
+            'is_favorite' => $isFavorite
         ]);
     }
 }
