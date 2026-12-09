@@ -31,6 +31,45 @@ class Shop extends CRUD {
         return $stmt->fetchAll();
     }
 
+    // Crèmeries actives d'un propriétaire (page Mes crèmeries)
+    // Même requête que selectHome(), filtrée sur le propriétaire
+    public function selectOwned(int $ownerId): array {
+        $sql = "SELECT s.id, s.name, s.description, s.street_address, s.postal_code,
+                    c.name AS city_name,
+                    p.name AS province_name,
+                    ROUND(COALESCE(AVG(r.rating), 0), 1) AS average_rating,
+                    i.url AS image_url,
+                    i.caption AS image_caption
+                FROM shops AS s
+                INNER JOIN cities AS c ON c.id = s.city_id
+                INNER JOIN provinces AS p ON p.id = c.province_id
+                LEFT JOIN reviews AS r ON r.shop_id = s.id
+                LEFT JOIN shop_images AS i ON i.shop_id = s.id AND i.position = 1
+                WHERE s.is_active = 1 AND s.owner_user_id = :owner_id
+                GROUP BY s.id, s.name, s.description, s.street_address, s.postal_code,
+                        c.name, p.name, i.url, i.caption
+                ORDER BY s.name ASC";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':owner_id', $ownerId);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    // Une crèmerie active à modifier, seulement si elle appartient au propriétaire
+    // Ajoute la province (par la ville) pour présélectionner le menu, retourne false si la crèmerie n'existe pas ou appartient à quelqu'un d'autre
+    public function selectForEdit(int $id, int $ownerId) {
+        $sql = "SELECT s.id, s.name, s.description, s.street_address, s.city_id, s.postal_code,
+                    c.province_id
+                FROM shops AS s
+                INNER JOIN cities AS c ON c.id = s.city_id
+                WHERE s.id = :id AND s.owner_user_id = :owner_id AND s.is_active = 1";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->bindValue(':owner_id', $ownerId);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
+
 
     // Une seule crèmerie active, avec sa ville, sa province et sa note moyenne et retourne false si l'id n'existe pas ou si la crèmerie est désactivée
     public function selectDetail($id) {
@@ -103,6 +142,57 @@ class Shop extends CRUD {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+    // Ajoute une image à une crèmerie (position 1, 2 ou 3)
+    // Une légende vide est enregistrée comme NULL
+    public function insertImage(int $shopId, string $url, string $caption, int $position): bool {
+        $sql = "INSERT INTO shop_images (shop_id, url, caption, position)
+                VALUES (:shop_id, :url, :caption, :position)";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->bindValue(':url', $url);
+        $stmt->bindValue(':caption', $caption === '' ? null : $caption);
+        $stmt->bindValue(':position', $position);
+        return $stmt->execute();
+    }
+
+    // Associe une catégorie à une crèmerie
+    public function insertCategory(int $shopId, int $categoryId): bool {
+        $sql = "INSERT INTO shop_categories (shop_id, category_id)
+                VALUES (:shop_id, :category_id)";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        $stmt->bindValue(':category_id', $categoryId);
+        return $stmt->execute();
+    }
+
+    // Retire toutes les images d'une crèmerie (avant de réenregistrer les nouvelles)
+    public function deleteImages(int $shopId): bool {
+        $sql = "DELETE FROM shop_images WHERE shop_id = :shop_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        return $stmt->execute();
+    }
+
+    // Retire toutes les catégories d'une crèmerie (avant de réenregistrer les nouvelles)
+    public function deleteCategories(int $shopId): bool {
+        $sql = "DELETE FROM shop_categories WHERE shop_id = :shop_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        return $stmt->execute();
+    }
+
+    // Désactive une crèmerie, seulement si elle appartient au propriétaire, Elle disparaît de l'accueil et de Mes crèmeries (WHERE s.is_active = 1)
+    // Ses commandes, avis et images restent dans la BD ; l'admin pourra la réactiver
+    public function deactivate(int $id, int $ownerId): bool {
+        $sql = "UPDATE shops SET is_active = 0
+                WHERE id = :id AND owner_user_id = :owner_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->bindValue(':owner_id', $ownerId);
+        return $stmt->execute();
+    }
+
 
     // Désactive toutes les crèmeries d'un propriétaire. Elles disparaissent de l'accueil grâce au WHERE s.is_active = 1 de selectHome().
     public function deactivateByOwner(int $ownerId): bool {

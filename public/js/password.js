@@ -51,7 +51,8 @@ function getFeedbackElement(passwordEl) {
     const p = document.createElement("p");
     p.id = errorId;
     p.className = "form-error";
-    passwordEl.closest("div").append(p);
+    const anchor = passwordEl.closest("password-toggle") ?? passwordEl;
+    anchor.after(p);
     return p;
 }
 

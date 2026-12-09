@@ -25,6 +25,12 @@ Route::get('/register/owner', 'UserController@createOwner');
 Route::post('/register/owner', 'UserController@storeOwner');
 
 Route::get('/shops/show', 'ShopController@show');
+Route::get('/shops/owned', 'ShopController@owned');
+Route::get('/shops/create', 'ShopController@create');
+Route::post('/shops/create', 'ShopController@store');
+Route::get('/shops/edit', 'ShopController@edit');
+Route::post('/shops/edit', 'ShopController@update');
+Route::post('/shops/delete', 'ShopController@delete');
 
 Route::get('/reviews/create', 'ReviewController@create');
 Route::post('/reviews/create', 'ReviewController@store');

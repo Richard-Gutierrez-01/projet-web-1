@@ -74,6 +74,15 @@ class Validator {
         return $this;
     }
 
+    // Adresse web (images des crèmeries)
+    public function url(){
+        if($this->hasError() || $this->isEmpty()) return $this;
+        if(filter_var($this->value, FILTER_VALIDATE_URL) === false){
+            $this->errors[$this->key]="$this->name doit être une adresse web valide";
+        }
+        return $this;
+    }
+
     public function unique($model){
         if($this->hasError()) return $this;
         // chemin complet du modele, car on est a l'interieur d'une fonction
