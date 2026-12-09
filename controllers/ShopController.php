@@ -3,9 +3,48 @@ namespace App\Controllers;
 
 use App\Models\Favorite;
 use App\Models\Shop;
+use App\Models\User;
 use App\Providers\View;
 
 class ShopController {
+
+    // Vérifie la session et retourne le propriétaire connecté. même principe que requireClient() dans ReviewController.
+    private function requireOwner(): ?array {
+        $fingerprint = md5(
+            ($_SERVER['HTTP_USER_AGENT'] ?? '') .
+            ($_SERVER['REMOTE_ADDR'] ?? '')
+        );
+
+        // Pas connecté → page de connexion
+        if (
+            !isset($_SESSION['user_id'], $_SESSION['fingerprint']) ||
+            !hash_equals($_SESSION['fingerprint'], $fingerprint)
+        ) {
+            View::redirect('login');
+            return null;
+        }
+
+        $user = (new User)->selectId((int) $_SESSION['user_id']);
+
+        // Compte supprimé ou désactivé → on vide la session
+        if (!$user || (int) $user['is_active'] !== 1) {
+            session_unset();
+            session_destroy();
+            View::redirect('login');
+            return null;
+        }
+
+        // Connecté, mais pas propriétaire → accès refusé
+        if ($user['role'] !== 'owner') {
+            http_response_code(403);
+            View::render('error', [
+                'message' => "Cette page est réservée aux propriétaires."
+            ]);
+            return null;
+        }
+
+        return $user;
+    }
 
     // GET /shops/show?id=5
     public function show($data = []) {
@@ -50,5 +89,22 @@ class ShopController {
             'categories'  => $categories,
             'is_favorite' => $isFavorite
         ]);
+    }
+
+    // GET /shops/owned
+    // Les crèmeries actives du propriétaire connecté
+    public function owned() {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        $shopModel = new Shop;
+        $shops = $shopModel->selectOwned((int) $user['id']);
+
+        // Même chose que l'accueil : on ajoute les catégories de chaque crèmerie
+        foreach ($shops as $key => $item) {
+            $shops[$key]['categories'] = $shopModel->selectCategories($item['id']);
+        }
+
+        return View::render('shop/owned', ['shops' => $shops]);
     }
 }
