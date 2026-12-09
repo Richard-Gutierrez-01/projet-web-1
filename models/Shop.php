@@ -55,6 +55,21 @@ class Shop extends CRUD {
         return $stmt->fetchAll();
     }
 
+    // Une crèmerie active à modifier, seulement si elle appartient au propriétaire
+    // Ajoute la province (par la ville) pour présélectionner le menu, retourne false si la crèmerie n'existe pas ou appartient à quelqu'un d'autre
+    public function selectForEdit(int $id, int $ownerId) {
+        $sql = "SELECT s.id, s.name, s.description, s.street_address, s.city_id, s.postal_code,
+                    c.province_id
+                FROM shops AS s
+                INNER JOIN cities AS c ON c.id = s.city_id
+                WHERE s.id = :id AND s.owner_user_id = :owner_id AND s.is_active = 1";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->bindValue(':owner_id', $ownerId);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
+
 
     // Une seule crèmerie active, avec sa ville, sa province et sa note moyenne et retourne false si l'id n'existe pas ou si la crèmerie est désactivée
     public function selectDetail($id) {
@@ -148,6 +163,22 @@ class Shop extends CRUD {
         $stmt = $this->prepare($sql);
         $stmt->bindValue(':shop_id', $shopId);
         $stmt->bindValue(':category_id', $categoryId);
+        return $stmt->execute();
+    }
+
+    // Retire toutes les images d'une crèmerie (avant de réenregistrer les nouvelles)
+    public function deleteImages(int $shopId): bool {
+        $sql = "DELETE FROM shop_images WHERE shop_id = :shop_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
+        return $stmt->execute();
+    }
+
+    // Retire toutes les catégories d'une crèmerie (avant de réenregistrer les nouvelles)
+    public function deleteCategories(int $shopId): bool {
+        $sql = "DELETE FROM shop_categories WHERE shop_id = :shop_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':shop_id', $shopId);
         return $stmt->execute();
     }
 

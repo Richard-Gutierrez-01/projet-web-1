@@ -12,8 +12,7 @@ use App\Providers\View;
 
 class ShopController {
 
-    // Vérifie la session et retourne le propriétaire connecté.
-    // Même principe que requireClient() dans ReviewController.
+    // Vérifie la session et retourne le propriétaire connecté. (même principe que requireClient() dans ReviewController)
     private function requireOwner(): ?array {
         $fingerprint = md5(
             ($_SERVER['HTTP_USER_AGENT'] ?? '') .
@@ -52,7 +51,6 @@ class ShopController {
     }
 
     // Listes des menus du formulaire (provinces, villes et catégories)
-    // Utilisé par le formulaire d'ajout, et plus tard par celui de modification
     private function formLists(): array {
         return [
             'provinces'  => (new Province)->select('name'),
@@ -61,87 +59,8 @@ class ShopController {
         ];
     }
 
-    // GET /shops/show?id=5
-    public function show($data = []) {
-        // Pas d'id dans l'URL → page d'erreur
-        if (!isset($data['id'])) {
-            return View::render('error', ['message' => "Aucune crèmerie sélectionnée."]);
-        }
-
-        $shopModel = new Shop;
-        $shop = $shopModel->selectDetail($data['id']);
-
-        // Id inexistant ou crèmerie désactivée → page d'erreur
-        if (!$shop) {
-            return View::render('error', ['message' => "Cette crèmerie n'existe pas."]);
-        }
-
-        // Les autres informations de la fiche
-        $images     = $shopModel->selectImages($data['id']);
-        $products   = $shopModel->selectProducts($data['id']);
-        $reviews    = $shopModel->selectReviews($data['id']);
-        $categories = $shopModel->selectCategories($data['id']);
-
-        // Vérifie si le client connecté a déjà ajouté cette crèmerie à ses favoris
-        $isFavorite = false;
-
-        if (
-            isset($_SESSION['user_id']) &&
-            ($_SESSION['user_role'] ?? '') === 'client'
-        ) {
-            $favoriteModel = new Favorite;
-            $isFavorite = $favoriteModel->existsForUserAndShop(
-                (int) $_SESSION['user_id'],
-                (int) $data['id']
-            );
-        }
-
-        return View::render('shop/show', [
-            'shop'        => $shop,
-            'images'      => $images,
-            'products'    => $products,
-            'reviews'     => $reviews,
-            'categories'  => $categories,
-            'is_favorite' => $isFavorite
-        ]);
-    }
-
-    // GET /shops/owned
-    // Les crèmeries actives du propriétaire connecté
-    public function owned() {
-        $user = $this->requireOwner();
-        if (!$user) return;
-
-        $shopModel = new Shop;
-        $shops = $shopModel->selectOwned((int) $user['id']);
-
-        // Même chose que l'accueil : on ajoute les catégories de chaque crèmerie
-        foreach ($shops as $key => $item) {
-            $shops[$key]['categories'] = $shopModel->selectCategories($item['id']);
-        }
-
-        return View::render('shop/owned', ['shops' => $shops]);
-    }
-
-    // GET /shops/create
-    // Affiche le formulaire vide
-    public function create() {
-        $user = $this->requireOwner();
-        if (!$user) return;
-
-        return View::render('shop/create', $this->formLists() + [
-            'form'   => [],
-            'errors' => []
-        ]);
-    }
-
-    // POST /shops/create
-    // Valide le formulaire, puis enregistre la crèmerie, ses images et ses catégories
-    public function store($data = []) {
-        $user = $this->requireOwner();
-        if (!$user) return;
-
-        // Valeurs reçues (trim enlève les espaces au début et à la fin)
+    // Lit les valeurs reçues du formulaire (ajout et modification)(trim enlève les espaces au début et à la fin)
+    private function readForm(array $data): array {
         $form = [
             'name'           => trim($data['name'] ?? ''),
             'description'    => trim($data['description'] ?? ''),
@@ -165,6 +84,11 @@ class ShopController {
         // Retire les doublons (une catégorie ne peut être liée qu'une fois)
         $form['categories'] = array_unique($form['categories']);
 
+        return $form;
+    }
+
+    // Valide le formulaire et retourne les erreurs (tableau vide si tout est valide)
+    private function validateForm(array $form): array {
         // --- Validation avec le Validator ---
         $validator = new Validator;
         $validator->field('name', $form['name'], 'Nom')->required()->max(120);
@@ -218,6 +142,117 @@ class ShopController {
             }
         }
 
+        return $errors;
+    }
+
+    // Code postal toujours au format « H1V 2S7 » (CHAR(7) dans la BD)
+    private function formatPostalCode(string $postalCode): string {
+        $postalCode = str_replace(' ', '', $postalCode);
+        return substr($postalCode, 0, 3) . ' ' . substr($postalCode, 3);
+    }
+
+    // Enregistre les images : positions 1, 2, 3 sans trou (si l'image 2 est vide mais pas l'image 3, l'image 3 prend la position 2)
+    private function saveImages(Shop $shopModel, int $shopId, array $form): void {
+        $position = 1;
+        $shopModel->insertImage($shopId, $form['image1_url'], $form['image1_caption'], $position);
+
+        if ($form['image2_url'] !== '') {
+            $position++;
+            $shopModel->insertImage($shopId, $form['image2_url'], $form['image2_caption'], $position);
+        }
+        if ($form['image3_url'] !== '') {
+            $position++;
+            $shopModel->insertImage($shopId, $form['image3_url'], $form['image3_caption'], $position);
+        }
+    }
+
+    // Enregistre les catégories cochées
+    private function saveCategories(Shop $shopModel, int $shopId, array $form): void {
+        foreach ($form['categories'] as $categoryId) {
+            $shopModel->insertCategory($shopId, (int) $categoryId);
+        }
+    }
+
+    // GET /shops/show?id=5
+    public function show($data = []) {
+        // Pas d'id dans l'URL → page d'erreur
+        if (!isset($data['id'])) {
+            return View::render('error', ['message' => "Aucune crèmerie sélectionnée."]);
+        }
+
+        $shopModel = new Shop;
+        $shop = $shopModel->selectDetail($data['id']);
+
+        // Id inexistant ou crèmerie désactivée → page d'erreur
+        if (!$shop) {
+            return View::render('error', ['message' => "Cette crèmerie n'existe pas."]);
+        }
+
+        // Les autres informations de la fiche
+        $images     = $shopModel->selectImages($data['id']);
+        $products   = $shopModel->selectProducts($data['id']);
+        $reviews    = $shopModel->selectReviews($data['id']);
+        $categories = $shopModel->selectCategories($data['id']);
+
+        // Vérifie si le client connecté a déjà ajouté cette crèmerie à ses favoris
+        $isFavorite = false;
+
+        if (
+            isset($_SESSION['user_id']) &&
+            ($_SESSION['user_role'] ?? '') === 'client'
+        ) {
+            $favoriteModel = new Favorite;
+            $isFavorite = $favoriteModel->existsForUserAndShop(
+                (int) $_SESSION['user_id'],
+                (int) $data['id']
+            );
+        }
+
+        return View::render('shop/show', [
+            'shop'        => $shop,
+            'images'      => $images,
+            'products'    => $products,
+            'reviews'     => $reviews,
+            'categories'  => $categories,
+            'is_favorite' => $isFavorite
+        ]);
+    }
+
+    // GET /shops/owned (les crèmeries actives du propriétaire connecté)
+    public function owned() {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        $shopModel = new Shop;
+        $shops = $shopModel->selectOwned((int) $user['id']);
+
+        // Même chose que l'accueil : on ajoute les catégories de chaque crèmerie
+        foreach ($shops as $key => $item) {
+            $shops[$key]['categories'] = $shopModel->selectCategories($item['id']);
+        }
+
+        return View::render('shop/owned', ['shops' => $shops]);
+    }
+
+    // GET /shops/create (affiche le formulaire vide)
+    public function create() {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        return View::render('shop/create', $this->formLists() + [
+            'form'   => [],
+            'errors' => []
+        ]);
+    }
+
+    // POST /shops/create (valide le formulaire, puis enregistre la crèmerie, ses images et ses catégories)
+    public function store($data = []) {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        $form = $this->readForm($data);
+        $errors = $this->validateForm($form);
+
         // Des erreurs → on réaffiche le formulaire avec les valeurs saisies
         if (!empty($errors)) {
             http_response_code(422);
@@ -227,12 +262,6 @@ class ShopController {
             ]);
         }
 
-        // --- Enregistrement ---
-
-        // Code postal toujours au format « H1V 2S7 » (CHAR(7) dans la BD)
-        $postalCode = str_replace(' ', '', $form['postal_code']);
-        $postalCode = substr($postalCode, 0, 3) . ' ' . substr($postalCode, 3);
-
         // 1. La crèmerie (insert() du CRUD retourne le nouvel id)
         $shopModel = new Shop;
         $shopId = $shopModel->insert([
@@ -241,7 +270,7 @@ class ShopController {
             'description'    => $form['description'] === '' ? null : $form['description'],
             'street_address' => $form['street_address'],
             'city_id'        => (int) $form['city_id'],
-            'postal_code'    => $postalCode
+            'postal_code'    => $this->formatPostalCode($form['postal_code'])
         ]);
 
         if (!$shopId) {
@@ -251,26 +280,108 @@ class ShopController {
             ]);
         }
 
-        // 2. Les images : positions 1, 2, 3 sans trou
-        // (si l'image 2 est vide mais pas l'image 3, l'image 3 prend la position 2)
-        $position = 1;
-        $shopModel->insertImage((int) $shopId, $form['image1_url'], $form['image1_caption'], $position);
-
-        if ($form['image2_url'] !== '') {
-            $position++;
-            $shopModel->insertImage((int) $shopId, $form['image2_url'], $form['image2_caption'], $position);
-        }
-        if ($form['image3_url'] !== '') {
-            $position++;
-            $shopModel->insertImage((int) $shopId, $form['image3_url'], $form['image3_caption'], $position);
-        }
-
-        // 3. Les catégories
-        foreach ($form['categories'] as $categoryId) {
-            $shopModel->insertCategory((int) $shopId, (int) $categoryId);
-        }
+        // 2. Les images et 3. les catégories
+        $this->saveImages($shopModel, (int) $shopId, $form);
+        $this->saveCategories($shopModel, (int) $shopId, $form);
 
         $_SESSION['flash'] = 'Crèmerie ajoutée avec succès!';
         return View::redirect('shops/owned');
+    }
+
+    // GET /shops/edit?id=5 (affiche le formulaire prérempli avec les valeurs actuelles)
+    public function edit($data = []) {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        // La crèmerie doit exister, être active et appartenir au propriétaire connecté
+        $shopModel = new Shop;
+        $shop = $shopModel->selectForEdit((int) ($data['id'] ?? 0), (int) $user['id']);
+
+        if (!$shop) {
+            http_response_code(404);
+            return View::render('error', ['message' => "Cette crèmerie n'existe pas."]);
+        }
+
+        // Les valeurs actuelles, avec les mêmes clés que le formulaire
+        $form = [
+            'name'           => $shop['name'],
+            'description'    => $shop['description'] ?? '',
+            'street_address' => $shop['street_address'],
+            'province_id'    => $shop['province_id'],
+            'city_id'        => $shop['city_id'],
+            'postal_code'    => $shop['postal_code'],
+            'image1_url'     => '',
+            'image1_caption' => '',
+            'image2_url'     => '',
+            'image2_caption' => '',
+            'image3_url'     => '',
+            'image3_caption' => '',
+            'categories'     => []
+        ];
+
+        // L'image de position 1 remplit image1_url, la position 2 remplit image2_url, etc.
+        foreach ($shopModel->selectImages($shop['id']) as $image) {
+            $form['image' . $image['position'] . '_url'] = $image['url'];
+            $form['image' . $image['position'] . '_caption'] = $image['caption'] ?? '';
+        }
+
+        // Les id des catégories, pour cocher les bonnes cases
+        foreach ($shopModel->selectCategories($shop['id']) as $category) {
+            $form['categories'][] = $category['id'];
+        }
+
+        return View::render('shop/edit', $this->formLists() + [
+            'shop'   => $shop,
+            'form'   => $form,
+            'errors' => []
+        ]);
+    }
+
+    // POST /shops/edit?id=5 (valide le formulaire, puis met à jour la crèmerie, ses images et ses catégories)
+    public function update($data = [], $query = []) {
+        $user = $this->requireOwner();
+        if (!$user) return;
+
+        // Même vérification que edit() : on ne modifie que ses propres crèmeries
+        $shopModel = new Shop;
+        $shop = $shopModel->selectForEdit((int) ($query['id'] ?? 0), (int) $user['id']);
+
+        if (!$shop) {
+            http_response_code(404);
+            return View::render('error', ['message' => "Cette crèmerie n'existe pas."]);
+        }
+
+        $form = $this->readForm($data);
+        $errors = $this->validateForm($form);
+
+        // Des erreurs → on réaffiche le formulaire avec les valeurs saisies
+        if (!empty($errors)) {
+            http_response_code(422);
+            return View::render('shop/edit', $this->formLists() + [
+                'shop'   => $shop,
+                'form'   => $form,
+                'errors' => $errors
+            ]);
+        }
+
+        // 1. La crèmerie (update() du CRUD)
+        $shopModel->update([
+            'name'           => $form['name'],
+            'description'    => $form['description'] === '' ? null : $form['description'],
+            'street_address' => $form['street_address'],
+            'city_id'        => (int) $form['city_id'],
+            'postal_code'    => $this->formatPostalCode($form['postal_code'])
+        ], $shop['id']);
+
+        // 2. Les images : on retire les anciennes, puis on enregistre les nouvelles
+        $shopModel->deleteImages((int) $shop['id']);
+        $this->saveImages($shopModel, (int) $shop['id'], $form);
+
+        // 3. Les catégories : même principe
+        $shopModel->deleteCategories((int) $shop['id']);
+        $this->saveCategories($shopModel, (int) $shop['id'], $form);
+
+        $_SESSION['flash'] = 'Crèmerie modifiée avec succès!';
+        return View::redirect('shops/show?id=' . $shop['id']);
     }
 }
