@@ -4,6 +4,7 @@
 
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/FormValidator.js"></script>
+    <script type="module" src="{{ asset }}/js/ProductForm.js"></script>
 {% endblock %}
 
 {% block main %}
@@ -15,8 +16,8 @@
         <span class="label_name">Nom de la crèmerie *</span>
         <p class="description-list_detail">{{ shop.name }}</p>
     </div>
-
-    <fieldset class="image-fields_creme product-fieldset">
+<product-form min-items="0">
+    <fieldset id="products-section" class="image-fields_creme product-fieldset">
         <legend class="legend_images">Produits</legend>
 
         <div class="product-fieldset__list">
@@ -69,6 +70,10 @@
                             >
                                 Supprimer
                             </button>
+                        {% else %}
+                            <button type="button" class="btn-image_delete product-item__delete" data-remove-new>
+                                Supprimer
+                            </button>
                         {% endif %}
                     </div>
                 {% endfor %}
@@ -81,7 +86,7 @@
             Ajouter un autre produit
         </button>
     </fieldset>
-
+</product-form>
     <div class="form_buttons">
         <button type="submit" class="btn_form">Enregistrer</button>
         {% if items is not empty %}

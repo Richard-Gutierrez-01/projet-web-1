@@ -242,7 +242,7 @@ class ProductController {
         $shops = $shopModel->selectOwned((int) $user['id']);
         $items = $this->readItems($data);
 
-        // Bouton « Ajouter un autre produit » (sans JS)
+        // Bouton « Ajouter un autre produit » 
         if (isset($data['add_product'])) {
             $items[] = ['id' => '', 'name' => '', 'price' => ''];
             return View::render('product/edit', [
@@ -308,8 +308,7 @@ class ProductController {
                 return View::render('error', ['message' => "Impossible de supprimer le menu."]);
             }
 
-            $_SESSION['flash'] = 'Menu supprimé ou désactivé avec succès.';
-            return View::redirect('shops/show?id=' . $shop['id']);
+            return View::redirect('products/edit?shop_id=' . $shop['id'] . '#products-section');
         }
 
         // Suppression / désactivation d'un produit individuel
@@ -332,7 +331,6 @@ class ProductController {
             return View::render('error', ['message' => "Le produit n'a pas pu être supprimé ou désactivé."]);
         }
 
-        $_SESSION['flash'] = 'Produit supprimé ou désactivé avec succès.';
-        return View::redirect('products/edit?shop_id=' . $shop['id']);
+        return View::redirect('products/edit?shop_id=' . $shop['id'] . '#products-section');
     }
 }
