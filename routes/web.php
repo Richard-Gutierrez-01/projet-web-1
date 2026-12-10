@@ -47,6 +47,11 @@ Route::get('/shops/favorites', 'FavoriteController@index');
 // Panier
 Route::get('/cart', 'CartController@show');
 
+// Mes commandes
+// À IMPLÉMENTER (sprint 3) : la route POST /user/orders/cancel
+Route::get('/user/orders', 'OrderController@index');
+Route::get('/user/orders/show', 'OrderController@show');
+
 // API JSON
 Route::post('/api/account/password/validate', 'ApiController@validatePassword');
 Route::post('/api/favorites/store', 'FavoriteController@store');
