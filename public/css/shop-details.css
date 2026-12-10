@@ -318,7 +318,7 @@ body.dark .shop-photos__caption {
 }
 
 /* --------------------------------------------------
-    VERSION TABLETTE
+    VERSION TABLETTE 
 -------------------------------------------------- */
 @media screen and (max-width: 1300px) {
     .shop-page {
@@ -345,28 +345,61 @@ body.dark .shop-photos__caption {
         padding: 2rem 1rem 1rem;
     }
 
-    /* Compact menu so each product fits on one line */
+    /* Chaque produit devient une petite carte vanille :
+       ligne 1 = le nom, ligne 2 = le prix à gauche et la quantité à droite */
     .shop-menu__item {
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 0.5rem;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 1rem;
+        padding: 0.75rem 1rem;
+        background-color: var(--french-vanilla);
+        border: 2px solid var(--strawberry);
+        border-radius: 1.5rem;
+        box-shadow: var(--pink-shadow);
     }
 
+    body.dark .shop-menu__item {
+        border-color: var(--bubble-gum);
+        box-shadow: var(--pink-shadow-dark);
+    }
+
+    /* Le nom et le prix ne sont plus des encadrés séparés : c'est la carte qui encadre */
     .shop-menu__name,
     .shop-menu__price,
-    .shop-menu .shop-menu__qty {
-        padding: 0.6rem 0.75rem;
+    body.dark .shop-menu__name,
+    body.dark .shop-menu__price {
+        padding: 0;
+        background: none;
+        border: none;
+        box-shadow: none;
         font-size: 1rem;
+    }
+
+    .shop-menu__name {
+        grid-column: 1 / -1;
+        overflow-wrap: anywhere;
     }
 
     .shop-menu__price {
         min-width: 0;
         margin-right: 0;
-        white-space: nowrap;
+        text-align: left;
     }
 
     .shop-menu__quantity {
         gap: 0.4rem;
-         margin-left: 1rem;
+        margin-left: 0;
+        justify-self: end;
+    }
+
+    .shop-menu .shop-menu__qty {
+        padding: 0.6rem 0.75rem;
+        font-size: 1rem;
+    }
+
+    /* Pas d'ombre sur la case de quantité, la carte en a déjà une */
+    .shop-menu input.shop-menu__qty,
+    body.dark .shop-menu input.shop-menu__qty {
+        box-shadow: none;
     }
 
     .shop-menu__qty-btn {
@@ -422,15 +455,6 @@ body.dark .shop-photos__caption {
         padding: 2.5rem 2rem 1rem;
     }
 
-    .shop-details__item {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-    }
-
-    .shop-details__label {
-        text-align: center;
-    }
-
     .shop-photos__frame,
     .shop-menu__frame {
         padding: 2rem 1rem 1rem;
@@ -440,39 +464,6 @@ body.dark .shop-photos__caption {
     .shop-photos__title,
     .shop-menu__title {
         font-size: 1.5rem;
-    }
-
-    .shop-menu__list {
-        gap: 2rem;
-
-    }
-
-    /* Each product stays on one line, text size like the categories */
-    .shop-menu__item {
-        gap: 0.5rem;
-    }
-
-    .shop-menu__name,
-    .shop-menu__price,
-    .shop-menu .shop-menu__qty {
-        padding: 0.6rem 0.75rem;
-        font-size: 1rem;
-    }
-
-    .shop-menu__price {
-        min-width: 0;
-        margin-right: 0;
-    }
-
-    .shop-menu__quantity {
-        gap: 0.4rem;
-        margin-left: 0;
-    }
-
-    .shop-menu__qty-btn {
-        width: 1.75rem;
-        height: 1.75rem;
-        font-size: 1rem;
     }
 
     .shop-menu__order {
@@ -486,15 +477,7 @@ body.dark .shop-photos__caption {
         flex-direction: column;
     }
 
-    .shop-actions__form {
-        width: 100%;
-        margin-left: 0;
-    }
-
     .shop-actions__btn {
-        box-sizing: border-box;
-        display: inline-block;
-        width: 100%;
         padding: 1rem;
         font-size: 1rem;
     }
