@@ -33,6 +33,15 @@ class ProductForm extends HTMLElement {
       event.preventDefault();
       this.#addItem();
     });
+
+    this.#list.addEventListener("click", (event) => {
+      const target = /** @type {HTMLElement} */ (event.target);
+      const removeButton = target.closest("[data-remove-new]");
+      if (removeButton === null) return;
+
+      event.preventDefault();
+      this.#removeItem(removeButton);
+    });
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -64,6 +73,35 @@ class ProductForm extends HTMLElement {
     const nameInput = item.querySelector('input[type="text"]');
     if (nameInput !== null) {
       nameInput.focus();
+    }
+  }
+
+  /**
+   * Removes the product block associated with the clicked remove button, respecting min-items.
+   * @param {Element} removeButton
+   */
+  #removeItem(removeButton) {
+    const items = Array.from(this.#list.querySelectorAll(".product-item"));
+    if (items.length <= this.#minItems) return;
+
+    const item = removeButton.closest(".product-item");
+    if (item === null) return;
+
+    const removedIndex = items.indexOf(item);
+    item.remove();
+    this.#reindexItems();
+
+    const remainingItems = this.#list.querySelectorAll(".product-item");
+    let nextFocusTarget = this.#addButton;
+
+    if (remainingItems[removedIndex] !== undefined) {
+      nextFocusTarget = remainingItems[removedIndex].querySelector("input");
+    } else if (remainingItems[removedIndex - 1] !== undefined) {
+      nextFocusTarget = remainingItems[removedIndex - 1].querySelector("input");
+    }
+
+    if (nextFocusTarget !== null) {
+      nextFocusTarget.focus({ preventScroll: true });
     }
   }
 
