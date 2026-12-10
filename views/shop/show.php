@@ -5,6 +5,7 @@
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/reviews.js"></script>
     <script type="module" src="{{ asset }}/js/favorite.js"></script>
+    <script type="module" src="{{ asset }}/js/QuantityStepper.js"></script>
 {% endblock %}
 
 {% block main %}
@@ -81,7 +82,7 @@
                 <h2 class="shop-menu__title">Menu</h2>
 
                 {% if products is not empty %}
-                {# À IMPLÉMENTER : la route /order/create et le JS des boutons - et + #}
+                {# À IMPLÉMENTER (sprint 3) : la route /order/create #}
                 <form method="post" action="{{ base }}/order/create">
                     <input type="hidden" name="shop_id" value="{{ shop.id }}">
 
@@ -92,14 +93,15 @@
                             <p class="shop-menu__price">{{ product.price|number_format(2, ',', ' ') }} $</p>
 
                             {% if session.user_role == 'client' %}
-                            <div class="shop-menu__quantity">
+                            {# Les boutons - et + fonctionnent grâce à QuantityStepper.js #}
+                            <quantity-stepper class="shop-menu__quantity">
                                 <button type="button" class="shop-menu__qty-btn" aria-label="Retirer un {{ product.name }}">-</button>
                                 <input type="number" class="shop-menu__qty"
                                        name="quantities[{{ product.id }}]"
                                        value="0" min="0" max="99"
                                        aria-label="Quantité de {{ product.name }}">
                                 <button type="button" class="shop-menu__qty-btn shop-menu__qty-btn--plus" aria-label="Ajouter un {{ product.name }}">+</button>
-                            </div>
+                            </quantity-stepper>
                             {% endif %}
                         </li>
                         {% endfor %}
