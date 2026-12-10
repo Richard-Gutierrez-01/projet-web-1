@@ -217,9 +217,9 @@ body.dark .theme-mode {
 	.nav-account {
 		margin-left: 16px;
 	}
-
-	/* Equal width across the 3 links, for stable spacing even when wrapped to 2 lines */
-	.nav-links li {
+	
+	/* :has(li:nth-child(3)) = seulement si la liste a au moins 3 liens */
+	.nav-links:has(li:nth-child(3)) li {
 		flex: 1;
 		text-align: center;
 	}
@@ -238,7 +238,7 @@ nav.mobile,
 	display: none;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
 
 	body:has(.mobile-menu:popover-open) {
 		overflow: hidden;
