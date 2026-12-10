@@ -56,5 +56,6 @@ Route::get('/user/orders/show', 'OrderController@show');
 Route::post('/api/account/password/validate', 'ApiController@validatePassword');
 Route::post('/api/favorites/store', 'FavoriteController@store');
 Route::post('/api/favorites/delete', 'FavoriteController@delete');
+Route::get('/api/shops', 'ApiController@shops');
 
 Route::dispatch();
