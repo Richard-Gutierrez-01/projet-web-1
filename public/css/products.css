@@ -16,6 +16,7 @@
 }
 
 .product-fieldset {
+    border: 2px solid #000;
     margin-top: 2rem;
     padding: 1.5rem;
 }
@@ -28,13 +29,6 @@
 .product-item {
     display: grid;
     gap: 0.75rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid color-mix(in srgb, #000 20%, transparent);
-}
-
-.product-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
 }
 
 .product-item__title {
@@ -73,16 +67,9 @@
     margin-top: 1.5rem;
 }
 
-/* ------ Mode sombre ------ */
-
-body.dark .product-form .btn_delete,
-body.dark .product-item__delete {
-    background-color: var(--dark-chocolat);
-    color: var(--french-vanilla);
-    border-color: var(--french-vanilla);
-}
-
-/* ------ Mobile ------ */
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
 
 @media (max-width: 850px) {
     .product-fieldset {
