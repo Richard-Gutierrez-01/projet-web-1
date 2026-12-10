@@ -1,14 +1,5 @@
 /* ------ PAGES AJOUTER ET MODIFIER LES PRODUITS ------ */
 
-/* Image de fond : alignée comme dans formulaire.css et dimensionnée pour la hauteur du formulaire */
-main:has(.product-form) {
-    min-height: 78dvh;
-    background-image: url("../img/popsicles.png");
-    background-position: right 10% center;
-    background-size: auto 68dvh;
-    background-repeat: no-repeat;
-}
-
 .product-form__shop {
     display: grid;
 }
@@ -89,16 +80,6 @@ body.dark .product-item__delete {
     background-color: var(--dark-chocolat);
     color: var(--french-vanilla);
     border-color: var(--french-vanilla);
-}
-
-/* ------ Tablette ------ */
-
-@media (max-width: 1100px) {
-    main:has(.product-form),
-    body.dark main:has(.product-form) {
-        background-image: none;
-        min-height: auto;
-    }
 }
 
 /* ------ Mobile ------ */
