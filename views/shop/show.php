@@ -109,14 +109,15 @@
                     <button type="submit" class="shop-menu__order">Commander</button>
                     {% endif %}
 
-        
-                    {% if session.user_id == shop.owner_user_id %}
-                    <a href="{{ base }}/products/edit?shop_id={{ shop.id }}" class="shop-menu__order">Modifier le menu</a>
-                    {% endif %}
-
                 </form>
                 {% else %}
                 <p>Aucun produit pour le moment.</p>
+                {% endif %}
+
+                {% if session.user_id == shop.owner_user_id %}
+                <a href="{{ base }}/products/edit?shop_id={{ shop.id }}" class="shop-menu__order">
+                    Modifier le menu
+                </a>
                 {% endif %}
             </div>
         </section>

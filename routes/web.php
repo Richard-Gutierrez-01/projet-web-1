@@ -32,6 +32,13 @@ Route::get('/shops/edit', 'ShopController@edit');
 Route::post('/shops/edit', 'ShopController@update');
 Route::post('/shops/delete', 'ShopController@delete');
 
+// Gestion des produits
+Route::get('/products/create', 'ProductController@create');
+Route::post('/products/create', 'ProductController@store');
+Route::get('/products/edit', 'ProductController@edit');
+Route::post('/products/edit', 'ProductController@update');
+Route::post('/products/delete', 'ProductController@delete');
+
 Route::get('/reviews/create', 'ReviewController@create');
 Route::post('/reviews/create', 'ReviewController@store');
 

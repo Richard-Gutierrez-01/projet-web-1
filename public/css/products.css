@@ -1,0 +1,95 @@
+/* ------ PAGES AJOUTER ET MODIFIER LES PRODUITS ------ */
+
+.product-form__shop {
+    display: grid;
+}
+
+.product-form__shop .label_name {
+    padding-top: 0.5rem;
+}
+
+.product-form__shop .select_province,
+.product-form__shop .description-list_detail {
+    width: 100%;
+    box-sizing: border-box;
+    font-weight: 600;
+}
+
+.product-fieldset {
+    border: 2px solid #000;
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+
+.product-fieldset__list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.product-item {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.product-item__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.product-item__row {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.product-item__label {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.product-item__row input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.product-item__row .form-error {
+    grid-column: 2;
+    margin-top: 0;
+}
+
+.product-item__delete {
+    margin-top: 0.25rem;
+}
+
+.product-fieldset__add {
+    width: auto;
+    margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+
+@media (max-width: 850px) {
+    .product-fieldset {
+        padding: 1rem;
+    }
+
+    .product-item__title {
+        font-size: 1rem;
+    }
+
+    .product-item__row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .product-item__row .form-error {
+        grid-column: 1;
+    }
+
+    .product-fieldset__add {
+        width: 100%;
+    }
+}
