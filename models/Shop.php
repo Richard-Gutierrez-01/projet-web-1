@@ -201,4 +201,124 @@ class Shop extends CRUD {
         $stmt->bindValue(':owner_id', $ownerId);
         return $stmt->execute();
     }
+    // Recherche et filtre les crèmeries actives (accueil et API /api/shops)
+    // Retourne false si la ville, une catégorie ou le tri est invalide
+    public function search(array $filters = [], string $sort = 'name') {
+        $search = trim((string)($filters['search'] ?? ''));
+        $cityId = isset($filters['city_id']) && $filters['city_id'] !== '' ? (int)$filters['city_id'] : 0;
+
+        $rawCategories = $filters['categories'] ?? [];
+        $categoryIds = [];
+        if (is_array($rawCategories)) {
+            foreach ($rawCategories as $catId) {
+                $id = (int)$catId;
+                if ($id > 0 && !in_array($id, $categoryIds, true)) {
+                    $categoryIds[] = $id;
+                }
+            }
+        }
+
+        if ($cityId > 0) {
+            $stmt = $this->prepare("SELECT 1 FROM cities WHERE id = :id");
+            $stmt->bindValue(':id', $cityId);
+            $stmt->execute();
+            if (!$stmt->fetch()) {
+                return false;
+            }
+        }
+
+        foreach ($categoryIds as $categoryId) {
+            $stmt = $this->prepare("SELECT 1 FROM categories WHERE id = :id");
+            $stmt->bindValue(':id', $categoryId);
+            $stmt->execute();
+            if (!$stmt->fetch()) {
+                return false;
+            }
+        }
+
+        switch ($sort) {
+            case 'rating':
+                $orderBy = "ORDER BY average_rating DESC, s.name ASC, s.id ASC";
+                break;
+            case 'newest':
+                $orderBy = "ORDER BY s.created DESC, s.name ASC, s.id ASC";
+                break;
+            case 'name':
+                $orderBy = "ORDER BY s.name ASC, s.id ASC";
+                break;
+            case 'proximity':
+                if (!isset($filters['latitude'], $filters['longitude'])) {
+                    return false;
+                }
+                $orderBy = "ORDER BY
+                    POW(SIN(RADIANS(c.latitude - :lat1) / 2), 2)
+                    + COS(RADIANS(:lat2)) * COS(RADIANS(c.latitude))
+                    * POW(SIN(RADIANS(c.longitude - :lng) / 2), 2) ASC,
+                    s.name ASC, s.id ASC";
+                break;
+            default:
+                return false;
+        }
+
+        $sql = "SELECT s.id, s.name, s.description, s.street_address, s.postal_code,
+                    c.name AS city_name,
+                    p.name AS province_name,
+                    ROUND(COALESCE(AVG(r.rating), 0), 1) AS average_rating,
+                    i.url AS image_url,
+                    i.caption AS image_caption
+                FROM shops AS s
+                INNER JOIN cities AS c ON c.id = s.city_id
+                INNER JOIN provinces AS p ON p.id = c.province_id
+                LEFT JOIN reviews AS r ON r.shop_id = s.id
+                LEFT JOIN shop_images AS i ON i.shop_id = s.id AND i.position = 1
+                WHERE s.is_active = 1";
+
+        $params = [];
+
+        if ($search !== '') {
+            $sql .= " AND (s.name LIKE :search_name OR s.description LIKE :search_desc)";
+            $pattern = '%' . $search . '%';
+            $params[':search_name'] = $pattern;
+            $params[':search_desc'] = $pattern;
+        }
+
+        if ($cityId > 0) {
+            $sql .= " AND s.city_id = :city_id";
+            $params[':city_id'] = $cityId;
+        }
+
+        if (!empty($categoryIds)) {
+            $placeholders = [];
+            foreach ($categoryIds as $index => $categoryId) {
+                $key = ':cat_' . $index;
+                $placeholders[] = $key;
+                $params[$key] = $categoryId;
+            }
+            $sql .= " AND s.id IN (
+                        SELECT sc.shop_id
+                        FROM shop_categories AS sc
+                        WHERE sc.category_id IN (" . implode(', ', $placeholders) . ")
+                        GROUP BY sc.shop_id
+                        HAVING COUNT(DISTINCT sc.category_id) = :cat_count
+                      )";
+            $params[':cat_count'] = count($categoryIds);
+        }
+
+        if ($sort === 'proximity') {
+            $params[':lat1'] = (float)$filters['latitude'];
+            $params[':lat2'] = (float)$filters['latitude'];
+            $params[':lng'] = (float)$filters['longitude'];
+        }
+
+        $sql .= " GROUP BY s.id, s.name, s.description, s.street_address, s.postal_code,
+                           c.name, p.name, c.latitude, c.longitude, s.created, i.url, i.caption
+                  $orderBy";
+
+        $stmt = $this->prepare($sql);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value);
+        }
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }
