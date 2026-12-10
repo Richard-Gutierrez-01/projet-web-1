@@ -44,6 +44,9 @@ Route::post('/reviews/create', 'ReviewController@store');
 
 Route::get('/shops/favorites', 'FavoriteController@index');
 
+// Panier
+Route::get('/cart', 'CartController@show');
+
 // API JSON
 Route::post('/api/account/password/validate', 'ApiController@validatePassword');
 Route::post('/api/favorites/store', 'FavoriteController@store');

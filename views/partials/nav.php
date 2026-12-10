@@ -7,7 +7,7 @@
         {% if session.user_role == 'client' %}
             <ul class="nav-links">
                 <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
-                <li><a href="{{ base }}/account/orders">Mes commandes</a></li>
+                <li><a href="{{ base }}/user/orders">Mes commandes</a></li>
             </ul>
         {%elseif session.user_role == 'owner' %}
             <ul class="nav-links">
@@ -89,7 +89,7 @@
             {% if session.user_role == 'client' %}
                 <ul class="nav-links">
                     <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
-                    <li><a href="{{ base }}/account/orders">Mes commandes</a></li>
+                    <li><a href="{{ base }}/user/orders">Mes commandes</a></li>
                 </ul>
             {%elseif session.user_role == 'owner' %}
                 <ul class="nav-links">
