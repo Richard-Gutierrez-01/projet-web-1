@@ -2,8 +2,83 @@
 namespace App\Controllers;
 
 use App\Providers\Validator;
+use App\Models\Shop;
+use App\Models\City;
+use App\Models\Category;
 
 class ApiController {
+
+    // GET /api/shops — Recherche, filtrage et tri des crèmeries en JSON
+    public function shops($data = []) {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $sort = $_GET['sort'] ?? 'name';
+        $filters = [
+            'search' => $_GET['search'] ?? '',
+            'city_id' => $_GET['city_id'] ?? '',
+            'categories' => $_GET['categories'] ?? [],
+        ];
+
+        if (isset($_GET['latitude'], $_GET['longitude']) && $_GET['latitude'] !== '' && $_GET['longitude'] !== '') {
+            if (!is_numeric($_GET['latitude']) || !is_numeric($_GET['longitude'])) {
+                http_response_code(400);
+                echo json_encode(['message' => 'Paramètres de coordonnées invalides.']);
+                return;
+            }
+            $filters['latitude'] = (float)$_GET['latitude'];
+            $filters['longitude'] = (float)$_GET['longitude'];
+        }
+
+        $shopModel = new Shop;
+        $shops = $shopModel->search($filters, $sort);
+
+        if ($shops === false) {
+            http_response_code(400);
+            echo json_encode(['message' => 'Paramètres de recherche invalides.']);
+            return;
+        }
+
+        $formattedShops = [];
+        foreach ($shops as $item) {
+            $categories = $shopModel->selectCategories($item['id']);
+            $categoryNames = array_map(fn($cat) => $cat['name'], $categories);
+
+            $formattedShops[] = [
+                'id' => (int)$item['id'],
+                'name' => $item['name'],
+                'description' => $item['description'] ?? '',
+                'address' => [
+                    'street' => $item['street_address'],
+                    'city' => $item['city_name'],
+                    'province' => $item['province_name'],
+                ],
+                'average_rating' => (float)$item['average_rating'],
+                'categories' => $categoryNames,
+                'image' => !empty($item['image_url']) ? [
+                    'url' => $item['image_url'],
+                    'caption' => $item['image_caption'] ?? '',
+                ] : null,
+            ];
+        }
+
+        $cityModel = new City;
+        $cities = array_map(fn($c) => [
+            'id' => (int)$c['id'],
+            'name' => $c['name'],
+        ], $cityModel->select('name'));
+
+        $categoryModel = new Category;
+        $categories = array_map(fn($cat) => [
+            'id' => (int)$cat['id'],
+            'name' => $cat['name'],
+        ], $categoryModel->select('name'));
+
+        echo json_encode([
+            'shops' => $formattedShops,
+            'categories' => $categories,
+            'cities' => $cities,
+        ]);
+    }
 
     // POST /api/account/password/validate, reçoit {"password": "..."} en JSON
     // Valide : 200 {"valid": true},  Invalide : 422 {"valid": false, "field_errors": {"password": "message"}}

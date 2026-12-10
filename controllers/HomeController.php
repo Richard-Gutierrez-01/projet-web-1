@@ -8,21 +8,42 @@ use App\Models\Shop;
 
 class HomeController {
     public function index() {
-        // Villes triées par nom, pour le menu « Ville » des filtres
         $city = new City;
         $cities = $city->select('name');
 
-        // Catégories triées par nom, pour les cases à cocher des filtres
         $category = new Category;
         $categories = $category->select('name');
 
-        // Crèmeries de l'accueil, avec leurs catégories
+        $form = [
+            'search' => $_GET['search'] ?? '',
+            'city_id' => $_GET['city_id'] ?? '',
+            'categories' => is_array($_GET['categories'] ?? null) ? array_map('intval', $_GET['categories']) : [],
+            'sort' => $_GET['sort'] ?? 'name',
+        ];
+
+        $filters = $form;
+        if (isset($_GET['latitude'], $_GET['longitude']) && is_numeric($_GET['latitude']) && is_numeric($_GET['longitude'])) {
+            $filters['latitude'] = (float)$_GET['latitude'];
+            $filters['longitude'] = (float)$_GET['longitude'];
+        }
+
         $shop = new Shop;
-        $shops = $shop->selectHome();
+        $shops = $shop->search($filters, $form['sort']);
+        if ($shops === false) {
+            http_response_code(400);
+            View::render('error', ['message' => 'Paramètres de recherche invalides.']);
+            return;
+        }
+
         foreach ($shops as $key => $item) {
             $shops[$key]['categories'] = $shop->selectCategories($item['id']);
         }
 
-        View::render('home', ['cities' => $cities, 'categories' => $categories, 'shops' => $shops]);
+        View::render('home', [
+            'cities' => $cities,
+            'categories' => $categories,
+            'shops' => $shops,
+            'form' => $form,
+        ]);
     }
 }

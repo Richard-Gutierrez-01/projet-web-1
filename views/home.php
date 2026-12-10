@@ -3,12 +3,12 @@
 {% block title %}Crèmeries{% endblock %}
 
 {% block scripts %}
-<script type="module" src="{{ asset }}/js/SearchHistory.js"></script>
-    {# À IMPLÉMENTER PLUS TARD (sprint 2) : recherche en direct avec l'API <script type="module" src="{{ asset }}/js/live-search.js"></script> #}
+    <script type="module" src="{{ asset }}/js/SearchHistory.js"></script>
+    <script type="module" src="{{ asset }}/js/live-search.js"></script>
 {% endblock %}
 
 {% block main %}
-<live-search src="{{ base }}/api/shops">
+<live-search src="{{ base }}/api/shops" base-url="{{ base }}" asset-url="{{ asset }}">
     <form method="get" action="{{ base }}/" role="search">
         <div class="search-bar">
             <div class="search-field">
@@ -102,9 +102,6 @@
         {{ include('partials/shop_list.php') }}
     </div>
 
-    {# À IMPLÉMENTER PLUS TARD : modèle de carte pour la recherche en direct
-       Équivalent de 
-       {{ template "shop-card-template" }}
-       {{ include('partials/shop_card_template.php') }} #}
+    {{ include('partials/shop_card_template.php') }}
 </live-search>
 {% endblock %}
