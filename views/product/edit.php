@@ -16,10 +16,11 @@
         <span class="label_name">Nom de la crèmerie *</span>
         <p class="description-list_detail">{{ shop.name }}</p>
     </div>
-<product-form min-items="0">
+
     <fieldset id="products-section" class="image-fields_creme product-fieldset">
         <legend class="legend_images">Produits</legend>
 
+        <product-form min-items="0">
         <div class="product-fieldset__list">
             {% if items is not empty %}
                 {% for item in items %}
@@ -85,8 +86,9 @@
         <button type="submit" name="add_product" value="1" formnovalidate class="btn-image product-fieldset__add">
             Ajouter un autre produit
         </button>
+        </product-form>
     </fieldset>
-</product-form>
+
     <div class="form_buttons">
         <button type="submit" class="btn_form">Enregistrer</button>
         {% if items is not empty %}
