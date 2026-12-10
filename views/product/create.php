@@ -27,10 +27,10 @@
         {% endif %}
     </div>
 
-    <product-form min-items="1">
-        <fieldset class="image-fields_creme product-fieldset">
-            <legend class="legend_images">Produits</legend>
+    <fieldset class="image-fields_creme product-fieldset">
+        <legend class="legend_images">Produits</legend>
 
+        <product-form min-items="1">
             <div class="product-fieldset__list">
                 {% for item in items %}
                     {% set idx = loop.index0 %}
@@ -81,8 +81,8 @@
             <button type="submit" name="add_product" value="1" formnovalidate class="btn-image product-fieldset__add">
                 Ajouter un autre produit
             </button>
-        </fieldset>
-    </product-form>
+        </product-form>
+    </fieldset>
 
     <div class="form_buttons">
         <button type="submit" class="btn_form">Enregistrer</button>
