@@ -1,0 +1,292 @@
+/* --------------------------------------------------
+    PAGE MON PANIER
+-------------------------------------------------- */
+
+/* Le tableau : bordure rose et coins arrondis */
+.cart-table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: separate; /* Nécessaire pour les coins arrondis */
+    border-spacing: 0;
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    background-color: var(--french-vanilla);
+    color: #000;
+}
+
+/* Nom de la crèmerie : au-dessus du tableau, aligné à gauche */
+.cart-table__caption {
+    margin-block: 1rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.cart-table__shop-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cart-table__shop-link:hover {
+    text-decoration: underline 2px solid;
+    text-underline-offset: 4px;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+}
+
+/* En-tête rose */
+.cart-table thead th {
+    background-color: var(--default-form-light);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Arrondit des coins de l'en-tête, pour suivre les coins du tableau
+   (2rem - 2px : le rayon du tableau moins l'épaisseur de sa bordure) */
+.cart-table thead th:first-child {
+    border-top-left-radius: calc(2rem - 2px);
+}
+
+.cart-table thead th:last-child {
+    border-top-right-radius: calc(2rem - 2px);
+}
+
+.cart-table tbody td {
+    border-top: 2px solid var(--strawberry);
+    font-weight: 600;
+}
+
+/* Une ligne sur deux en rose pâle */
+.cart-table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--strawberry) 10%, var(--french-vanilla));
+}
+
+/* Quantité au centre, prix et sous-total à droite */
+.cart-table thead th:nth-child(2) {
+    text-align: center;
+}
+
+.cart-table th:nth-child(n+3),
+.cart-table td:nth-child(n+3) {
+    text-align: right;
+}
+
+/* Ligne du total */
+.cart-table tfoot th,
+.cart-table tfoot td {
+    padding-block: 2rem;
+    border-top: 2px solid var(--strawberry);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Boutons - et + (classe .shop-menu__qty-btn du menu) avec la quantité */
+.cart-table__qty-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.cart-table input.cart-table__qty,
+body.dark .cart-table input.cart-table__qty {
+    box-sizing: content-box;
+    width: 2ch;
+    padding: 0.4rem 0.6rem;
+    border: none;
+    border-radius: 1rem;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+    font-weight: 600;
+    appearance: textfield;
+}
+
+/* Cache les flèches du navigateur : les boutons - et + les remplacent */
+.cart-table__qty::-webkit-inner-spin-button,
+.cart-table__qty::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* « / unité » : seulement en mobile */
+.cart-table__unit {
+    display: none;
+}
+
+/* Bouton Commander (et Voir les crèmeries si le panier est vide) */
+.cart__order {
+    display: inline-block;
+    margin-block: 2rem;
+    padding: 0.6rem 3rem;
+    border: none;
+    border-radius: 2rem;
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cart__empty {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+}
+
+/* Mode sombre */
+body.dark .cart-table {
+    border-color: var(--bubble-gum);
+}
+
+body.dark .cart-table thead th {
+    background-color: var(--default-form-dark);
+}
+
+body.dark .cart-table tbody td,
+body.dark .cart-table tfoot th,
+body.dark .cart-table tfoot td {
+    border-color: var(--bubble-gum);
+}
+
+body.dark .cart__order {
+    background-color: var(--french-vanilla);
+    color: var(--dark-chocolat);
+}
+
+body.dark .cart-table__caption,
+body.dark .cart__empty {
+    color: var(--french-vanilla);
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE : une seule carte, une ligne par produit
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+
+    .cart__title {
+        margin-bottom: 1rem;
+    }
+
+    .cart-table {
+        display: block;
+        border-radius: 1.5rem;
+        overflow: hidden;
+    }
+
+    /* Le nom de la crèmerie devient le bandeau rose de la carte */
+    .cart-table__caption,
+    body.dark .cart-table__caption {
+        display: block;
+        margin: 0;
+        padding: 1rem;
+        background-color: var(--default-form-light);
+        border-bottom: 2px solid var(--strawberry);
+        color: #000;
+        font-size: 1.25rem;
+        text-align: center;
+    }
+
+    body.dark .cart-table__caption {
+        background-color: var(--default-form-dark);
+        border-color: var(--bubble-gum);
+    }
+
+    /* Plus besoin de l'en-tête des colonnes */
+    .cart-table thead {
+        display: none;
+    }
+
+    .cart-table tbody,
+    .cart-table tfoot {
+        display: block;
+    }
+
+    /* Ligne 1 : nom et prix à l'unité. Ligne 2 : quantité et sous-total */
+    .cart-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 1rem;
+        align-items: center;
+        padding: 0.75rem 1rem;
+    }
+
+    /* La première ligne touche le bandeau : pas de bordure en double */
+    .cart-table tbody tr + tr {
+        border-top: 2px solid var(--strawberry);
+    }
+
+    body.dark .cart-table tbody tr + tr {
+        border-color: var(--bubble-gum);
+    }
+
+    .cart-table tbody td {
+        padding: 0;
+        border: none;
+    }
+
+    .cart-table td.cart-table__name {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .cart-table td.cart-table__price {
+        grid-row: 1;
+        grid-column: 2;
+        font-weight: 400;
+    }
+
+    .cart-table td.cart-table__quantity {
+        grid-row: 2;
+        grid-column: 1;
+    }
+
+    .cart-table__qty-group {
+        justify-content: flex-start;
+    }
+
+    .cart-table td.cart-table__subtotal {
+        grid-row: 2;
+        grid-column: 2;
+        font-size: 1.25rem;
+    }
+
+    .cart-table__unit {
+        display: inline;
+    }
+
+    /* Le total : dans la même carte, nom à gauche et montant à droite */
+    .cart-table tfoot tr {
+        display: flex;
+        justify-content: space-between;
+        padding: 1.5rem 1rem;
+        border-top: 2px solid var(--strawberry);
+    }
+
+    body.dark .cart-table tfoot tr {
+        border-color: var(--bubble-gum);
+    }
+
+    .cart-table tfoot th,
+    .cart-table tfoot td {
+        padding: 0;
+        border: none;
+        font-size: 1.5rem;
+    }
+
+    .cart__order {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+    }
+}
