@@ -1,0 +1,127 @@
+/* ------ PAGES AJOUTER ET MODIFIER LES PRODUITS ------ */
+
+/* Image de fond : alignée comme dans formulaire.css et dimensionnée pour la hauteur du formulaire */
+main:has(.product-form) {
+    min-height: 78dvh;
+    background-image: url("../img/popsicles.png");
+    background-position: right 10% center;
+    background-size: auto 68dvh;
+    background-repeat: no-repeat;
+}
+
+.product-form__shop {
+    display: grid;
+}
+
+.product-form__shop .label_name {
+    padding-top: 0.5rem;
+}
+
+.product-form__shop .select_province,
+.product-form__shop .description-list_detail {
+    width: 100%;
+    box-sizing: border-box;
+    font-weight: 600;
+}
+
+.product-fieldset {
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+
+.product-fieldset__list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.product-item {
+    display: grid;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid color-mix(in srgb, #000 20%, transparent);
+}
+
+.product-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.product-item__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.product-item__row {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.product-item__label {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.product-item__row input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.product-item__row .form-error {
+    grid-column: 2;
+    margin-top: 0;
+}
+
+.product-item__delete {
+    margin-top: 0.25rem;
+}
+
+.product-fieldset__add {
+    width: auto;
+    margin-top: 1.5rem;
+}
+
+/* ------ Mode sombre ------ */
+
+body.dark .product-form .btn_delete,
+body.dark .product-item__delete {
+    background-color: var(--dark-chocolat);
+    color: var(--french-vanilla);
+    border-color: var(--french-vanilla);
+}
+
+/* ------ Tablette ------ */
+
+@media (max-width: 1100px) {
+    main:has(.product-form),
+    body.dark main:has(.product-form) {
+        background-image: none;
+        min-height: auto;
+    }
+}
+
+/* ------ Mobile ------ */
+
+@media (max-width: 850px) {
+    .product-fieldset {
+        padding: 1rem;
+    }
+
+    .product-item__title {
+        font-size: 1rem;
+    }
+
+    .product-item__row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .product-item__row .form-error {
+        grid-column: 1;
+    }
+
+    .product-fieldset__add {
+        width: 100%;
+    }
+}
