@@ -1,0 +1,445 @@
+/* --------------------------------------------------
+    PAGES MES COMMANDES ET DÉTAIL D'UNE COMMANDE
+-------------------------------------------------- */
+
+/* Illustration collée au footer, de taille fixe (même technique que register.css) */
+main:has(.orders),
+main:has(.order-detail) {
+    --orders-area: clamp(60dvh, 45vw, 120dvh);
+    min-height: var(--orders-area);
+    background: url("../img/cone-light.png")
+        right 10% bottom / auto calc(var(--orders-area) * 0.9)
+        no-repeat;
+}
+
+body.dark main:has(.orders),
+body.dark main:has(.order-detail) {
+    background-image: url("../img/cone-dark.png");
+}
+
+
+/* --------------------------------------------------
+    MES COMMANDES
+-------------------------------------------------- */
+.orders {
+    display: grid;
+    gap: 2rem;
+    max-width: 950px;
+    margin-block: 2rem;
+    list-style: none;
+}
+
+/* Une carte par commande */
+.order-card {
+    overflow: hidden;
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    background-color: var(--french-vanilla);
+    color: #000;
+}
+
+/* Bandeau rose : la crèmerie à gauche, le statut à droite */
+.order-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--default-form-light);
+    border-bottom: 2px solid var(--strawberry);
+}
+
+.order-card__shop,
+.order-card__status {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Les infos à gauche, le bouton à droite */
+.order-card__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 2rem;
+}
+
+.order-card__info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 4rem;
+}
+
+/* Une paire « libellé : valeur » */
+.order-card__info div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.order-card__info dd {
+    font-weight: 600;
+}
+
+/* Bouton Voir le détail (et Voir les crèmeries si aucune commande) */
+.order-card__btn {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.orders__empty {
+    margin-block: 2rem 1rem;
+    font-size: 1.25rem;
+}
+
+/* Mode sombre */
+body.dark .order-card {
+    border-color: var(--bubble-gum);
+}
+
+body.dark .order-card__header {
+    background-color: var(--default-form-dark);
+    border-color: var(--bubble-gum);
+}
+
+body.dark .order-card .order-card__btn {
+    background-color: var(--dark-chocolat);
+}
+
+body.dark .orders__empty {
+    color: var(--french-vanilla);
+}
+
+
+/* --------------------------------------------------
+    DÉTAIL D'UNE COMMANDE
+-------------------------------------------------- */
+.order-detail {
+    max-width: 950px;
+}
+
+/* « Chaeban Ice Cream — #5247 · 26/07/2026 · Payée » */
+.order-detail__meta {
+    margin-block: 1rem 2rem;
+    font-size: 1.25rem;
+}
+
+/* Le nom de la crèmerie : lien vers la fiche, souligné au survol (comme la nav) */
+.order-detail__shop {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.order-detail__shop:hover {
+    text-decoration: underline 2px solid;
+    text-underline-offset: 4px;
+}
+
+/* Le tableau : bordure rose et coins arrondis */
+.order-table {
+    width: 100%;
+    border-collapse: separate; /* Nécessaire pour les coins arrondis */
+    border-spacing: 0;
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    background-color: var(--french-vanilla);
+    color: #000;
+}
+
+.order-table th,
+.order-table td {
+    padding: 1.25rem 2rem;
+    text-align: left;
+}
+
+/* En-tête rose */
+.order-table thead th {
+    background-color: var(--default-form-light);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Arrondit les cellules des coins de l'en-tête, pour suivre les coins du tableau */
+.order-table thead th:first-child {
+    border-top-left-radius: calc(2rem - 2px);
+}
+
+.order-table thead th:last-child {
+    border-top-right-radius: calc(2rem - 2px);
+}
+
+.order-table tbody td {
+    border-top: 2px solid var(--strawberry);
+    font-weight: 600;
+}
+
+/* Une ligne sur deux en rose très pâle */
+.order-table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--strawberry) 10%, var(--french-vanilla));
+}
+
+/* Les chiffres à droite (quantité, prix, sous-total) */
+.order-table th:not(:first-child),
+.order-table td:not(:first-child) {
+    text-align: right;
+}
+
+/* Ligne du total */
+.order-table tfoot th,
+.order-table tfoot td {
+    padding-block: 2rem;
+    border-top: 2px solid var(--strawberry);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+/* « 10 × 5,25 $ » sous le nom : seulement en mobile */
+.order-table__unit {
+    display: none;
+}
+
+/* Boutons : Retour à gauche, Annuler à droite */
+.order-detail__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 2rem;
+}
+
+.order-detail__btn {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    border: 2px solid var(--chocolat-milk);
+    border-radius: 2rem;
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Annuler : contour noir, sans fond (comme le bouton Désactiver d'une crèmerie) */
+.order-detail__btn--outline {
+    border-color: #000;
+    background-color: transparent;
+    color: #000;
+}
+
+/* Mode sombre */
+body.dark .order-detail__meta {
+    color: var(--french-vanilla);
+}
+
+body.dark .order-table {
+    border-color: var(--bubble-gum);
+}
+
+body.dark .order-table thead th {
+    background-color: var(--default-form-dark);
+}
+
+body.dark .order-table tbody td,
+body.dark .order-table tfoot th,
+body.dark .order-table tfoot td {
+    border-color: var(--bubble-gum);
+}
+
+body.dark .order-detail__btn {
+    border-color: var(--french-vanilla);
+    background-color: var(--french-vanilla);
+    color: var(--dark-chocolat);
+}
+
+body.dark .order-detail__btn--outline {
+    background-color: transparent;
+    color: var(--french-vanilla);
+}
+
+
+/* --------------------------------------------------
+    VERSION TABLETTE
+-------------------------------------------------- */
+@media screen and (max-width: 1100px) {
+    main:has(.orders),
+    main:has(.order-detail),
+    body.dark main:has(.orders),
+    body.dark main:has(.order-detail) {
+        background-image: none;
+    }
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+    /* --- Mes commandes : les infos l'une sous l'autre --- */
+    .orders {
+        gap: 1.5rem;
+    }
+
+    .order-card {
+        border-radius: 1.5rem;
+    }
+
+    .order-card__header {
+        padding: 1rem 1.25rem;
+    }
+
+    .order-card__shop,
+    .order-card__status {
+        font-size: 1rem;
+    }
+
+    /* Le bouton passe sous les infos, en pleine largeur */
+    .order-card__body {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .order-card__info {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    /* Libellé à gauche, valeur à droite */
+    .order-card__info div {
+        justify-content: space-between;
+    }
+
+    .order-card__btn {
+        padding: 0.75rem;
+    }
+
+    /* --- Détail d'une commande --- */
+
+    /* Centré : la crèmerie sur sa propre ligne, le numéro, la date et le statut en dessous */
+    .order-detail__meta {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .order-detail__shop {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+    }
+
+    .order-detail__dash {
+        display: none;
+    }
+
+    /* Le tableau n'est plus un vrai tableau : chaque ligne devient un bloc flex.
+       Le colspan="3" du total n'a donc plus d'effet. */
+    .order-table,
+    .order-table thead,
+    .order-table tbody,
+    .order-table tfoot {
+        display: block;
+    }
+
+    .order-table {
+        overflow: hidden; /* Les fonds roses suivent les coins arrondis */
+        border-radius: 1.5rem;
+    }
+
+    /* Chaque ligne : le produit à gauche, le sous-total à droite */
+    .order-table tr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+    }
+
+    /* Les bordures et le fond passent des cellules aux lignes */
+    .order-table th,
+    .order-table td,
+    .order-table tbody td,
+    .order-table tfoot th,
+    .order-table tfoot td {
+        padding: 0;
+        border: none;
+    }
+
+    .order-table thead tr {
+        background-color: var(--default-form-light);
+    }
+
+    body.dark .order-table thead tr {
+        background-color: var(--default-form-dark);
+    }
+
+    .order-table thead th {
+        background: none;
+        font-size: 1rem;
+    }
+
+    .order-table tbody tr,
+    .order-table tfoot tr {
+        border-top: 2px solid var(--strawberry);
+    }
+
+    body.dark .order-table tbody tr,
+    body.dark .order-table tfoot tr {
+        border-color: var(--bubble-gum);
+    }
+
+    /* Cache les colonnes Quantité et Prix... */
+    .order-table__qty,
+    .order-table__price {
+        display: none;
+    }
+
+    /* ... et affiche « 10 × 5,25 $ » sous le nom */
+    .order-table__unit {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.9rem;
+        font-weight: 400;
+    }
+
+    .order-table tbody td:last-child {
+        font-size: 1.25rem;
+        white-space: nowrap;
+    }
+
+    .order-table tfoot tr {
+        padding-block: 1.5rem;
+    }
+
+    /* Les boutons l'un sous l'autre, en pleine largeur */
+    .order-detail__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .order-detail__actions form {
+        display: contents; /* Le bouton du formulaire prend la pleine largeur, comme le lien */
+    }
+
+    .order-detail__btn {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+}
