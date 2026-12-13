@@ -51,10 +51,10 @@ Route::post('/cart/update', 'CartController@update');
 Route::post('/cart/delete', 'CartController@delete');
 
 // Commandes
-// À IMPLÉMENTER: la route POST /user/orders/cancel
 Route::post('/order/create', 'OrderController@store');
 Route::get('/user/orders', 'OrderController@index');
 Route::get('/user/orders/show', 'OrderController@show');
+Route::post('/user/orders/cancel', 'OrderController@cancel');
 
 // API JSON
 Route::post('/api/account/password/validate', 'ApiController@validatePassword');

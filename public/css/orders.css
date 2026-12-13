@@ -443,3 +443,22 @@ body.dark .order-detail__btn--outline {
         font-size: 1rem;
     }
 }
+
+/* --------------------------------------------------
+    CONFIRMATION D'ANNULATION : popover plus large 
+-------------------------------------------------- */
+.delete-popover--wide {
+    max-width: 600px;
+}
+
+
+.delete-popover--wide .delete-actions button {
+    padding-inline: 1.5rem;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 850px) {
+    .delete-popover--wide .delete-actions button {
+        white-space: normal;
+    }
+}

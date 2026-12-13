@@ -56,11 +56,23 @@
 
         {# Annulation possible seulement si la commande est payée et a été passée il y a moins de 24 h #}
         {% if can_cancel %}
-        {# À IMPLÉMENTER la route /user/orders/cancel #}
-        <form method="post" action="{{ base }}/user/orders/cancel?id={{ order.id }}">
-            <button type="submit" class="order-detail__btn order-detail__btn--outline">Annuler la commande</button>
-        </form>
+        <button type="button" class="order-detail__btn order-detail__btn--outline" popovertarget="cancel-confirm">Annuler la commande</button>
         {% endif %}
     </div>
 </div>
+
+{% if can_cancel %}
+{# Fenêtre de confirmation (mêmes classes que celle de « Modifier la crèmerie », dans formulaire.css) #}
+<div id="cancel-confirm" popover class="delete-popover delete-popover--wide">
+    <p>Annuler la commande {{ order.order_number }} ? Cette action est définitive.</p>
+    <div class="delete-actions">
+        {# form="cancel-form" : ce bouton envoie le formulaire caché #}
+        <button type="submit" form="cancel-form" class="btn_popover">Annuler la commande</button>
+        <button type="button" popovertarget="cancel-confirm" popovertargetaction="hide">Garder la commande</button>
+    </div>
+</div>
+
+{# Formulaire caché, envoyé par le bouton de la fenêtre de confirmation #}
+<form method="post" action="{{ base }}/user/orders/cancel?id={{ order.id }}" id="cancel-form" hidden></form>
+{% endif %}
 {% endblock %}

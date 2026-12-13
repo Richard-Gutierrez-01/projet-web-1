@@ -146,4 +146,29 @@ class OrderController {
         $_SESSION['flash'] = "Commande réussie! Votre commande $orderNumber a été payée.";
         return View::redirect('user/orders');
     }
+
+    // POST /user/orders/cancel?id=6 (bouton « Annuler la commande » du détail)
+    public function cancel($data = [], $params = []) {
+        $user = $this->requireClient();
+        if (!$user) return;
+
+        $id = filter_var($params['id'] ?? '', FILTER_VALIDATE_INT);
+        $orderModel = new Order;
+
+        // Même vérification que show() : la commande doit appartenir au client
+        $order = ($id === false) ? false : $orderModel->selectForUserById($id, (int) $user['id']);
+
+        if (!$order) {
+            http_response_code(404);
+            return View::render('error', ['message' => "Cette commande n'existe pas."]);
+        }
+
+        if ($orderModel->cancel($id, (int) $user['id'])) {
+            $_SESSION['flash'] = "La commande {$order['order_number']} a été annulée.";
+        } else {
+            $_SESSION['flash'] = "La commande {$order['order_number']} ne peut plus être annulée.";
+        }
+
+        return View::redirect('user/orders/show?id=' . $id);
+    }
 }

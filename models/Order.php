@@ -115,4 +115,22 @@ class Order extends CRUD {
             return false;
         }
     }
+
+    // Annule une commande : seulement si elle appartient au client, est payée et a été passée il y a moins de 24 h (retourne true si la commande a bien été annulée)
+    public function cancel(int $id, int $userId): bool {
+        $sql = "UPDATE orders
+                SET status = 'annulee'
+                WHERE id = :id
+                  AND user_id = :user_id
+                  AND status = 'payee'
+                  AND created >= NOW() - INTERVAL 24 HOUR";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->bindValue(':user_id', $userId, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        // rowCount() = le nombre de lignes modifiées : 1 si l'annulation a fonctionné, 0 sinon
+        return $stmt->rowCount() === 1;
+    }
 }
