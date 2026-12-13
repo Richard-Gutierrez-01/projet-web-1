@@ -16,9 +16,12 @@
                 <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
             </ul>
 
-        {% else %}  
-         {# menu pour l'admin #}
-
+        {% else %}
+            {# Menu de l'administrateur #}
+                <ul class="nav-links">
+                    <li><a href="{{ base }}/admin/shops">Les crèmeries</a></li>
+                    <li><a href="{{ base }}/admin/users">Les comptes</a></li>
+                </ul>
         {% endif %}
 
         <a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
@@ -98,10 +101,14 @@
                     <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
                 </ul>
 
-            {% else %}  
-            {# menu pour l'admin #}
-
+            {% else %}
+                {# Menu de l'administrateur #}
+                <ul class="nav-links">
+                    <li><a href="{{ base }}/admin/shops">Les crèmeries</a></li>
+                    <li><a href="{{ base }}/admin/users">Les comptes</a></li>
+                </ul>
             {% endif %}
+            
             <ul class="nav-account">
                 <li class="btn">
                     <a href="{{ base }}/user">
