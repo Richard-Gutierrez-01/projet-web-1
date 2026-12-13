@@ -44,11 +44,14 @@ Route::post('/reviews/create', 'ReviewController@store');
 
 Route::get('/shops/favorites', 'FavoriteController@index');
 
-// Panier
+// Panier 
 Route::get('/cart', 'CartController@show');
+Route::post('/cart/add', 'CartController@store');
+Route::post('/cart/update', 'CartController@update');
+Route::post('/cart/delete', 'CartController@delete');
 
 // Mes commandes
-// À IMPLÉMENTER (sprint 3) : la route POST /user/orders/cancel
+// À IMPLÉMENTER: la route POST /order/create et la route POST /user/orders/cancel
 Route::get('/user/orders', 'OrderController@index');
 Route::get('/user/orders/show', 'OrderController@show');
 
