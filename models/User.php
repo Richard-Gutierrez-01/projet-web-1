@@ -86,4 +86,37 @@ class User extends CRUD {
         return $stmt->execute();
     }
 
+    // Comptes de l'espace administrateur () $filter : 'client', 'owner', 'inactive' ou '' (tous))
+    public function selectForAdmin(string $filter = ''): array {
+        $sql = "SELECT u.id, u.first_name, u.last_name, u.email, u.role, u.is_active, u.created,
+                    (SELECT COUNT(*) FROM shops AS s WHERE s.owner_user_id = u.id) AS shop_count
+                FROM users AS u
+                WHERE u.role != 'admin'";
+
+        if ($filter === 'client') {
+            $sql .= " AND u.role = 'client'";
+        } elseif ($filter === 'owner') {
+            $sql .= " AND u.role = 'owner'";
+        } elseif ($filter === 'inactive') {
+            $sql .= " AND u.is_active = 0";
+        }
+
+        $sql .= " ORDER BY u.last_name ASC, u.first_name ASC";
+
+        $stmt = $this->query($sql);
+        return $stmt->fetchAll();
+    }
+
+    // Nombres affichés dans les filtres : tous, clients, propriétaires, désactivés (sans les administrateurs)
+    public function countForAdmin(): array {
+        $sql = "SELECT COUNT(*) AS total,
+                    COALESCE(SUM(role = 'client'), 0) AS clients,
+                    COALESCE(SUM(role = 'owner'), 0)  AS owners,
+                    COALESCE(SUM(is_active = 0), 0)   AS inactive
+                FROM users
+                WHERE role != 'admin'";
+
+        $stmt = $this->query($sql);
+        return $stmt->fetch();
+    }
 }

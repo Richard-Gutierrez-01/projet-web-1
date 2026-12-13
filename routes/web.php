@@ -56,6 +56,13 @@ Route::get('/user/orders', 'OrderController@index');
 Route::get('/user/orders/show', 'OrderController@show');
 Route::post('/user/orders/cancel', 'OrderController@cancel');
 
+// Espace administrateur
+// À IMPLÉMENTER (sprint 3) : les routes /admin/shops (T42)
+Route::get('/admin/users', 'AdminController@users');
+Route::post('/admin/users/deactivate', 'AdminController@deactivateUser');
+Route::post('/admin/users/reactivate', 'AdminController@reactivateUser');
+
+
 // API JSON
 Route::post('/api/account/password/validate', 'ApiController@validatePassword');
 Route::post('/api/favorites/store', 'FavoriteController@store');

@@ -147,19 +147,34 @@ class AccountController {
         View::redirect('user');
     }
 
+    // Le compte administrateur ne peut pas être désactivé. (retourne true (et affiche la page d'erreur) si c'est l'administrateur)
+    private function refuseAdmin(array $user): bool {
+        if ($user['role'] === 'admin') {
+            http_response_code(403);
+            View::render('error', [
+                'message' => "Le compte administrateur ne peut pas être désactivé."
+            ]);
+            return true;
+        }
+        return false;
+    }
+
     // GET /user/delete
     public function delete(): void {
         $user = $this->requireUser();
         if (!$user) return;
 
+        if ($this->refuseAdmin($user)) return;
+
         View::render('user/delete');
     }
 
     // POST /user/delete (le compte est désactivé au lieu d'être supprimé.)
-    // Seul l'administrateur peut le réactiver.
     public function deleteAccount(): void {
         $user = $this->requireUser();
         if (!$user) return;
+
+        if ($this->refuseAdmin($user)) return;
 
         $userId = (int) $user['id'];
 
@@ -184,4 +199,5 @@ class AccountController {
         $_SESSION['flash'] = 'Compte désactivé avec succès.';
         View::redirect('login');
     }
+
 }
