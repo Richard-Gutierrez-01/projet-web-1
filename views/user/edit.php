@@ -71,6 +71,10 @@
 
 <div class="account-actions">
     <a href="{{ base }}/user/password" class="user-edit_btn">Modifier le mot de passe</a>
+
+    {# Le compte administrateur ne peut pas être désactivé  #}
+    {% if session.user_role != 'admin' %}
     <a href="{{ base }}/user/delete" class="user-edit_btn-delete">Désactiver le compte</a>
+    {% endif %}
 </div>
 {% endblock %}
