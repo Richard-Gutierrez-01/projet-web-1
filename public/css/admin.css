@@ -1,0 +1,379 @@
+/* --------------------------------------------------
+    ESPACE ADMINISTRATEUR
+-------------------------------------------------- */
+.admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-block: 1.5rem 2.5rem;
+}
+
+.admin-filters__link {
+    padding: 0.5rem 2rem;
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    color: var(--strawberry);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* Le filtre choisi (aria-current) : brun plein */
+.admin-filters__link[aria-current="page"] {
+    border-color: var(--chocolat-milk);
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+}
+
+/* Tableau : même style que le panier */
+.admin-table {
+    width: 100%;
+    border-collapse: separate; /* Nécessaire pour les coins arrondis */
+    border-spacing: 0;
+    border: 2px solid var(--strawberry);
+    border-radius: 2rem;
+    background-color: var(--french-vanilla);
+    color: #000;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1.25rem 2rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-table thead th {
+    background-color: var(--default-form-light);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Coins arrondis : le rayon du tableau moins l'épaisseur de sa bordure */
+.admin-table thead th:first-child {
+    border-top-left-radius: calc(2rem - 2px);
+}
+
+.admin-table thead th:last-child {
+    border-top-right-radius: calc(2rem - 2px);
+}
+
+.admin-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: calc(2rem - 2px);
+}
+
+.admin-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: calc(2rem - 2px);
+}
+
+.admin-table tbody td {
+    border-top: 2px solid var(--strawberry);
+    font-weight: 600;
+}
+
+
+.admin-table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--strawberry) 10%, var(--french-vanilla));
+}
+
+.admin-table__email {
+    overflow-wrap: anywhere; /* Un long courriel passe à la ligne (en mobile) */
+}
+
+/* Rôle et État au centre, Actions à droite */
+.admin-table .admin-table__role,
+.admin-table .admin-table__state {
+    text-align: center;
+}
+
+.admin-table .admin-table__actions {
+    text-align: right;
+}
+
+/* Les colonnes d'information prennent seulement la largeur de leur plus long contenu, et la colonne Actions prend tout l'espace qui reste : le vide se place avant les boutons. */
+.admin-table th,
+.admin-table td {
+    white-space: nowrap;
+}
+
+.admin-table .admin-table__actions {
+    width: 100%;
+}
+
+.admin-table .delete-popover {
+    white-space: normal;
+    text-align: center;
+    font-weight: 400;
+}
+
+/* Libellés visibles seulement en mobile */
+.admin-table__label {
+    display: none;
+}
+
+/* Badges pleins : rôle et état */
+.admin-badge {
+    display: inline-block;
+    min-width: 7rem;
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    color: var(--french-vanilla);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.admin-badge--client {
+    background-color: var(--blueberry);
+}
+
+.admin-badge--owner {
+    background-color: var(--orange);
+}
+
+.admin-badge--active {
+    background-color: var(--green-bush);
+}
+
+.admin-badge--inactive {
+    background-color: #c4c4c4;
+    color: #000;
+}
+
+.admin-btn {
+    padding: 0.5rem 1.25rem;
+    border: 2px solid #000;
+    border-radius: 2rem;
+    background-color: transparent;
+    color: #000;
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.admin-btn--fill {
+    border-color: var(--chocolat-milk);
+    background-color: var(--chocolat-milk);
+    color: var(--french-vanilla);
+}
+
+.admin__empty {
+    font-size: 1.25rem;
+}
+
+/* Mode sombre */
+body.dark .admin-filters__link {
+    border-color: var(--bubble-gum);
+    color: var(--bubble-gum);
+}
+
+body.dark .admin-filters__link[aria-current="page"] {
+    border-color: var(--french-vanilla);
+    background-color: var(--french-vanilla);
+    color: var(--dark-chocolat);
+}
+
+body.dark .admin-table,
+body.dark .admin-table tbody td {
+    border-color: var(--bubble-gum);
+}
+
+body.dark .admin-table thead th {
+    background-color: var(--default-form-dark);
+}
+
+body.dark .admin__empty {
+    color: var(--french-vanilla);
+}
+
+
+/* --------------------------------------------------
+    VERSION TABLETTE 
+-------------------------------------------------- */
+@media screen and (max-width: 1300px) {
+    .admin-table th,
+    .admin-table td {
+        padding-inline: 0.5rem;
+    }
+}
+
+
+/* --------------------------------------------------
+    VERSION MOBILE 
+-------------------------------------------------- */
+@media screen and (max-width: 975px) {
+
+    /* Filtres : grille de 2 × 2, sans les nombres */
+    .admin-filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .admin-filters__link {
+        padding: 0.4rem 0.5rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .admin-filters__extra {
+        display: none;
+    }
+
+    /* Le tableau n'a plus de cadre : chaque ligne devient sa propre carte */
+    .admin-table,
+    .admin-table tbody {
+        display: block;
+        border: none;
+        background: none;
+    }
+
+    .admin-table thead {
+        display: none;
+    }
+
+    /* Carte : nom + état dans le bandeau, puis courriel, rôle + date, bouton */
+    .admin-table tbody tr,
+    .admin-table tbody tr:nth-child(even) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name    name    state"
+            "email   email   email"
+            "role    date    date"
+            "actions actions actions";
+        overflow: hidden; /* Coupe le bandeau rose selon les coins arrondis */
+        margin-bottom: 1.5rem;
+        border: 2px solid var(--strawberry);
+        border-radius: 1.5rem;
+        background-color: #fff;
+    }
+
+    .admin-table tbody td {
+        padding: 0 1.25rem;
+        border: none;
+        border-radius: 0; /* Annule les coins arrondis de la dernière ligne (version bureau) */
+        font-weight: 400;
+        white-space: normal; 
+    }
+
+
+    .admin-table .admin-table__name,
+    .admin-table .admin-table__state {
+        padding-block: 1rem;
+        border-bottom: 2px solid var(--strawberry);
+        background-color: var(--default-form-light);
+    }
+
+    .admin-table .admin-table__name {
+        grid-area: name;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+    }
+
+    .admin-table .admin-table__state {
+        grid-area: state;
+        padding-left: 0;
+        text-align: right;
+    }
+
+    .admin-table .admin-table__email {
+        grid-area: email;
+        padding-top: 1rem;
+    }
+
+    .admin-table .admin-table__role {
+        grid-area: role;
+        padding-top: 1rem;
+        padding-right: 0.5rem;
+        text-align: left;
+    }
+
+    /* La date reste sur une seule ligne, à côté du badge */
+    .admin-table .admin-table__date {
+        grid-area: date;
+        align-self: end;
+        padding-left: 0;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .admin-table .admin-table__actions {
+        grid-area: actions;
+        width: auto;
+        padding-block: 1rem 1.25rem;
+        text-align: left;
+    }
+
+    .admin-table__label {
+        display: inline;
+    }
+
+    /* Badges plus compacts */
+    .admin-badge {
+        min-width: 0;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .admin-badge--inactive {
+        background-color: #e8e8e8;
+    }
+
+   
+    .admin-btn {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.6rem;
+        font-size: 1rem;
+    }
+
+    /* Mode sombre */
+    body.dark .admin-table tbody tr,
+    body.dark .admin-table .admin-table__name,
+    body.dark .admin-table .admin-table__state {
+        border-color: var(--bubble-gum);
+    }
+
+    body.dark .admin-table .admin-table__name,
+    body.dark .admin-table .admin-table__state {
+        background-color: var(--default-form-dark);
+    }
+}
+
+/* --------------------------------------------------
+    TRÈS PETITS ÉCRANS : la date passe sous le badge du rôle
+-------------------------------------------------- */
+@media screen and (max-width: 350px) {
+
+    .admin-table tbody tr,
+    .admin-table tbody tr:nth-child(even) {
+        grid-template-areas:
+            "name    name    state"
+            "email   email   email"
+            "role    role    role"
+            "date    date    date"
+            "actions actions actions";
+    }
+
+    .admin-table .admin-table__date {
+        padding-top: 0.5rem;
+        padding-left: 1.25rem;
+    }
+
+    /* Sous le badge, le point « · » n'a plus de sens : on garde seulement « depuis le » */
+    .admin-table__label {
+        font-size: 0;
+    }
+
+    .admin-table__label::after {
+        content: "Depuis le ";
+        font-size: 0.9rem;
+    }
+}
