@@ -50,8 +50,9 @@ Route::post('/cart/add', 'CartController@store');
 Route::post('/cart/update', 'CartController@update');
 Route::post('/cart/delete', 'CartController@delete');
 
-// Mes commandes
-// À IMPLÉMENTER: la route POST /order/create et la route POST /user/orders/cancel
+// Commandes
+// À IMPLÉMENTER: la route POST /user/orders/cancel
+Route::post('/order/create', 'OrderController@store');
 Route::get('/user/orders', 'OrderController@index');
 Route::get('/user/orders/show', 'OrderController@show');
 
