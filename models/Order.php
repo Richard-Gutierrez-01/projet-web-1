@@ -9,7 +9,64 @@ class Order extends CRUD {
     protected $primaryKey = 'id';
     protected $fillable = ['user_id', 'shop_id', 'order_number', 'status'];
 
-    // Crée une commande payée et ses lignes, dans une transaction : tout est enregistré, ou rien.
+    // Colonnes communes à la liste et au détail :
+    // le nom de la crèmerie, le total (vue order_totals) et si la commande peut être annulée (payée et passée depuis moins de 24 h)
+    private const ORDER_COLUMNS = "o.id, o.order_number, o.status, o.created, o.shop_id,
+                    s.name AS shop_name,
+                    s.is_active AS shop_is_active,
+                    t.total_amount AS total,
+                    (o.status = 'payee' AND o.created >= NOW() - INTERVAL 24 HOUR) AS can_cancel";
+
+    // Les commandes d'un client, de la plus récente à la plus ancienne
+    public function selectForUser(int $userId): array {
+        $sql = "SELECT " . self::ORDER_COLUMNS . "
+                FROM orders AS o
+                INNER JOIN shops AS s ON s.id = o.shop_id
+                INNER JOIN order_totals AS t ON t.order_id = o.id
+                WHERE o.user_id = :user_id
+                ORDER BY o.created DESC, o.id DESC";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':user_id', $userId, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    // Une commande, seulement si elle appartient au client (sinon false)
+    public function selectForUserById(int $id, int $userId) {
+        $sql = "SELECT " . self::ORDER_COLUMNS . "
+                FROM orders AS o
+                INNER JOIN shops AS s ON s.id = o.shop_id
+                INNER JOIN order_totals AS t ON t.order_id = o.id
+                WHERE o.id = :id AND o.user_id = :user_id";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->bindValue(':user_id', $userId, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetch();
+    }
+
+    // Les produits d'une commande, avec le prix payé au moment de l'achat
+    public function selectItems(int $orderId): array {
+        $sql = "SELECT p.name, oi.quantity, oi.unit_price AS price
+                FROM order_items AS oi
+                INNER JOIN products AS p ON p.id = oi.product_id
+                WHERE oi.order_id = :order_id
+                ORDER BY p.name ASC";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':order_id', $orderId, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+
+    // $items : [['product_id' => 43, 'quantity' => 2, 'unit_price' => '5.25'], ...]
+    // Retourne le numéro de la commande (ex. : CMD-2026-0006), ou false en cas d'erreur.
     public function createWithItems(int $userId, int $shopId, array $items): string|false {
         try {
             $this->beginTransaction();
