@@ -47,7 +47,7 @@ main:has(.login-form) {
 
 .container{
     background-color: var(--default-form-light);
-    max-width: 500px;
+    max-width: 900px;
     padding: 1rem;
     border:  2px solid var(--strawberry);
     border-radius: 2rem;
@@ -100,8 +100,8 @@ body.dark .container {
 -------------------------------------------------- */
 @media screen and (max-width: 850px) {
     .container{
-    margin: 1.5rem auto;
-    padding: 0.5rem;
+    margin: 1.5rem 1rem;
+    padding: 0.5rem 1rem;
     }
 
     .container__messages {

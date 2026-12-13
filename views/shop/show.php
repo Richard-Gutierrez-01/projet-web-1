@@ -82,8 +82,7 @@
                 <h2 class="shop-menu__title">Menu</h2>
 
                 {% if products is not empty %}
-                {# À IMPLÉMENTER (sprint 3) : la route /order/create #}
-                <form method="post" action="{{ base }}/order/create">
+                <form method="post" action="{{ base }}/cart/add">
                     <input type="hidden" name="shop_id" value="{{ shop.id }}">
 
                     <ul class="shop-menu__list">
@@ -108,7 +107,7 @@
                     </ul>
 
                     {% if session.user_role == 'client' %}
-                    <button type="submit" class="shop-menu__order">Commander</button>
+                    <button type="submit" class="shop-menu__order">Ajouter au panier</button>
                     {% endif %}
 
                 </form>

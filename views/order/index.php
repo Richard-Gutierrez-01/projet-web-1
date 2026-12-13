@@ -20,7 +20,7 @@
                 <dl class="order-card__info">
                     <div>
                         <dt>Commande</dt>
-                        <dd>#{{ order.id }}</dd>
+                        <dd>{{ order.order_number }}</dd>
                     </div>
                     <div>
                         <dt>Date</dt>
@@ -32,7 +32,6 @@
                     </div>
                 </dl>
 
-                {# À IMPLÉMENTER : la page /user/orders/show #}
                 <a href="{{ base }}/user/orders/show?id={{ order.id }}" class="order-card__btn">Voir le détail</a>
             </div>
         </article>

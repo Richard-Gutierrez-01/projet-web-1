@@ -11,14 +11,20 @@
 
 {% if cart.items is not empty %}
 
-{# À IMPLÉMENTER (sprint 3) : la route /order/create et le recalcul des sous-totals #}
-<form method="post" action="{{ base }}/order/create" class="cart">
-    <input type="hidden" name="shop_id" value="{{ cart.shop.id }}">
+{# Par défaut, le formulaire met à jour les quantités (/cart/update).
+   Le bouton Commander l'envoie plutôt à /order/create grâce à formaction. #}
+<form method="post" action="{{ base }}/cart/update" class="cart">
 
     <table class="cart-table">
         {# Le titre du tableau : au-dessus en desktop, bandeau rose en mobile.  #}
         <caption class="cart-table__caption">
-            <a href="{{ base }}/shops/show?id={{ cart.shop.id }}" class="cart-table__shop-link">{{ cart.shop.name }}</a>
+            <div class="cart-table__caption-row">
+                <a href="{{ base }}/shops/show?id={{ cart.shop.id }}" class="cart-table__shop-link">{{ cart.shop.name }}</a>
+
+                {# Ce bouton envoie le formulaire #cart-clear (plus bas) grâce à l'attribut form :
+                   on ne peut pas mettre un formulaire dans un autre. #}
+                <button type="submit" form="cart-clear" class="cart__clear">Vider le panier</button>
+            </div>
         </caption>
 
         <thead>
@@ -35,7 +41,7 @@
             <tr>
                 <td class="cart-table__name">{{ item.name }}</td>
                 <td class="cart-table__quantity">
-                    {# Les boutons - et + fonctionnent grâce à QuantityStepper.js #}
+                    {# Les boutons - et + fonctionnent grâce à QuantityStepper.js. 0 retire le produit. #}
                     <quantity-stepper class="cart-table__qty-group">
                         <button type="button" class="shop-menu__qty-btn" aria-label="Retirer un {{ item.name }}">-</button>
                         <input type="number" class="cart-table__qty"
@@ -60,8 +66,15 @@
         </tfoot>
     </table>
 
-    <button type="submit" class="cart__order">Commander</button>
+    <div class="cart__actions">
+        <button type="submit" class="cart__update">Mettre à jour le panier</button>
+        {# À IMPLÉMENTER  : la route /order/create #}
+        <button type="submit" class="cart__order" formaction="{{ base }}/order/create">Commander</button>
+    </div>
 </form>
+
+{# Formulaire vide : envoyé par le bouton « Vider le panier » de la légende #}
+<form method="post" action="{{ base }}/cart/delete" id="cart-clear"></form>
 
 {% else %}
 <p class="cart__empty">Votre panier est vide.</p>
