@@ -5,6 +5,7 @@ use App\Providers\Validator;
 use App\Models\Shop;
 use App\Models\City;
 use App\Models\Category;
+use App\Models\Province;
 
 class ApiController {
 
@@ -110,6 +111,36 @@ class ApiController {
         echo json_encode([
             'valid' => false,
             'field_errors' => ['password' => $validator->getErrors()['password']]
+        ]);
+    }
+
+    // POST /api/cities — Retourne les identifiants des villes d'une province en JSON
+    public function cities($data = []) {
+        $body = json_decode(file_get_contents('php://input'), true);
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        $provinceId = is_array($body) ? ($body['province_id'] ?? null) : null;
+
+        if (!is_string($provinceId) || trim($provinceId) === '') {
+            http_response_code(400);
+            echo json_encode(['message' => 'Requête invalide.']);
+            return;
+        }
+
+        $provinceId = trim($provinceId);
+        $province = (new Province)->selectId($provinceId);
+
+        if (!$province) {
+            http_response_code(400);
+            echo json_encode(['message' => 'Province invalide.']);
+            return;
+        }
+
+        $cityIds = (new City)->selectIdsByProvince($provinceId);
+
+        echo json_encode([
+            'city_ids' => $cityIds
         ]);
     }
 }
