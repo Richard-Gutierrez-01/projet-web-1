@@ -1,6 +1,8 @@
 /* --------------------------------------------------
-    ESPACE ADMINISTRATEUR
+    ESPACE ADMINISTRATEUR (comptes et crèmeries)
 -------------------------------------------------- */
+
+/* Filtres (ex. : Tous les comptes / Clients / Propriétaires / Désactivés) */
 .admin-filters {
     display: flex;
     flex-wrap: wrap;
@@ -19,7 +21,7 @@
     text-decoration: none;
 }
 
-/* Le filtre choisi (aria-current) : brun plein */
+
 .admin-filters__link[aria-current="page"] {
     border-color: var(--chocolat-milk);
     background-color: var(--chocolat-milk);
@@ -72,13 +74,13 @@
     font-weight: 600;
 }
 
-
+/* Une ligne sur deux en rose pâle */
 .admin-table tbody tr:nth-child(even) {
     background-color: color-mix(in srgb, var(--strawberry) 10%, var(--french-vanilla));
 }
 
 .admin-table__email {
-    overflow-wrap: anywhere; /* Un long courriel passe à la ligne (en mobile) */
+    overflow-wrap: anywhere; /* Un long courriel passe à la ligne (dans les cartes) */
 }
 
 /* Rôle et État au centre, Actions à droite */
@@ -91,7 +93,8 @@
     text-align: right;
 }
 
-/* Les colonnes d'information prennent seulement la largeur de leur plus long contenu, et la colonne Actions prend tout l'espace qui reste : le vide se place avant les boutons. */
+/* Les colonnes d'information prennent seulement la largeur de leur plus long contenu,
+   et la colonne Actions prend tout l'espace qui reste : le vide se place avant les boutons. */
 .admin-table th,
 .admin-table td {
     white-space: nowrap;
@@ -101,13 +104,59 @@
     width: 100%;
 }
 
+/* La fenêtre de confirmation est placée dans la cellule Actions :
+   on annule ce qu'elle hérite du tableau (pas de retour à la ligne, texte à droite et en gras) */
 .admin-table .delete-popover {
     white-space: normal;
     text-align: center;
     font-weight: 400;
 }
 
-/* Libellés visibles seulement en mobile */
+/* Page des crèmeries : largeur d'une colonne de boutons
+   (utilisée par la grille des boutons et par le titre « Actions ») */
+.admin-table--shops {
+    --admin-actions-col: 9.5rem;
+}
+
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(2, var(--admin-actions-col));
+    justify-content: end;
+    justify-items: start;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-actions .admin-btn--danger {
+    grid-column: 2;
+}
+
+/* Titre « Actions » centré au-dessus des deux colonnes de boutons
+   (même largeur que la grille : 2 colonnes + l'espace entre les deux) */
+.admin-table--shops thead .admin-table__actions span {
+    display: inline-block;
+    width: calc(var(--admin-actions-col) * 2 + 1rem);
+    text-align: center;
+}
+
+
+.admin-table--users {
+    --admin-actions-col: 9.5rem;
+}
+
+.admin-table--users .admin-btn {
+    box-sizing: border-box;
+    min-width: var(--admin-actions-col);
+}
+
+.admin-table--users thead .admin-table__actions span {
+    display: inline-block;
+    width: var(--admin-actions-col);
+    text-align: center;
+}
+
+/* Libellés visibles seulement dans les cartes (tablette et mobile) */
 .admin-table__label {
     display: none;
 }
@@ -118,7 +167,7 @@
     min-width: 7rem;
     padding: 0.35rem 1rem;
     border-radius: 2rem;
-    color: var(--french-vanilla);
+    color: #fff;
     font-size: 0.95rem;
     font-weight: 600;
     text-align: center;
@@ -161,6 +210,11 @@
     color: var(--french-vanilla);
 }
 
+.admin-btn--danger {
+    border-color: #d40000;
+    color: #d40000;
+}
+
 .admin__empty {
     font-size: 1.25rem;
 }
@@ -192,68 +246,47 @@ body.dark .admin__empty {
 
 
 /* --------------------------------------------------
-    VERSION TABLETTE 
+    TABLETTE
 -------------------------------------------------- */
 @media screen and (max-width: 1300px) {
     .admin-table th,
     .admin-table td {
-        padding-inline: 0.5rem;
+        padding-inline: 1rem;
     }
 }
 
 
 /* --------------------------------------------------
-    VERSION MOBILE 
+    TABLETTE PETIT ET MOBILE : le tableau devient des cartes
+    (2 cartes par ligne en tablette, 1 en mobile )
 -------------------------------------------------- */
-@media screen and (max-width: 975px) {
-
-    /* Filtres : grille de 2 × 2, sans les nombres */
-    .admin-filters {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
-    }
-
-    .admin-filters__link {
-        padding: 0.4rem 0.5rem;
-        font-size: 1rem;
-        text-align: center;
-    }
-
-    .admin-filters__extra {
-        display: none;
-    }
+@media screen and (max-width: 1100px) {
 
     /* Le tableau n'a plus de cadre : chaque ligne devient sa propre carte */
-    .admin-table,
-    .admin-table tbody {
+    .admin-table {
         display: block;
         border: none;
         background: none;
-    }
-
-
-    .admin-table tbody tr:last-child td:first-child,
-    .admin-table tbody tr:last-child td:last-child {
-        border-radius: 0;
     }
 
     .admin-table thead {
         display: none;
     }
 
-    /* Carte : nom + état dans le bandeau, puis courriel, rôle + date, bouton */
+    /* Tablette : 2 cartes par ligne */
+    .admin-table tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Carte  */
     .admin-table tbody tr,
     .admin-table tbody tr:nth-child(even) {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
-        grid-template-areas:
-            "name    name    state"
-            "email   email   email"
-            "role    date    date"
-            "actions actions actions";
+        align-content: start;
         overflow: hidden; /* Coupe le bandeau rose selon les coins arrondis */
-        margin-bottom: 1.5rem;
         border: 2px solid var(--strawberry);
         border-radius: 1.5rem;
         background-color: #fff;
@@ -262,12 +295,17 @@ body.dark .admin__empty {
     .admin-table tbody td {
         padding: 0 1.25rem;
         border: none;
-        border-radius: 0; /* Annule les coins arrondis de la dernière ligne (version bureau) */
+        border-radius: 0; /* Annule les coins arrondis de la dernière ligne  */
         font-weight: 400;
-        white-space: normal; 
+        white-space: normal; /* Dans les cartes, le texte peut passer à la ligne */
     }
 
+    .admin-table tbody tr:last-child td:first-child,
+    .admin-table tbody tr:last-child td:last-child {
+        border-radius: 0;
+    }
 
+    /* Bandeau rose : les cellules du nom et de l'état */
     .admin-table .admin-table__name,
     .admin-table .admin-table__state {
         padding-block: 1rem;
@@ -289,32 +327,19 @@ body.dark .admin__empty {
         text-align: right;
     }
 
-    .admin-table .admin-table__email {
-        grid-area: email;
-        padding-top: 1rem;
-    }
-
-    .admin-table .admin-table__role {
-        grid-area: role;
-        padding-top: 1rem;
-        padding-right: 0.5rem;
-        text-align: left;
-    }
-
-    /* La date reste sur une seule ligne, à côté du badge */
-    .admin-table .admin-table__date {
-        grid-area: date;
-        align-self: end;
-        padding-left: 0;
-        font-size: 0.9rem;
-        white-space: nowrap;
-    }
-
     .admin-table .admin-table__actions {
         grid-area: actions;
+        align-self: end;
         width: auto;
         padding-block: 1rem 1.25rem;
         text-align: left;
+    }
+
+    .admin-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
     }
 
     .admin-table__label {
@@ -324,7 +349,7 @@ body.dark .admin__empty {
     /* Badges plus compacts */
     .admin-badge {
         min-width: 0;
-        padding: 0.3rem 0.8rem;
+        padding: 0.25rem 0.75rem;
         font-size: 0.85rem;
     }
 
@@ -332,12 +357,12 @@ body.dark .admin__empty {
         background-color: #e8e8e8;
     }
 
-   
+    /* Bouton pleine largeur */
     .admin-btn {
         box-sizing: border-box;
         width: 100%;
         padding: 0.6rem;
-        font-size: 1rem;
+        font-size: 1.1rem;
     }
 
     /* Mode sombre */
@@ -351,15 +376,107 @@ body.dark .admin__empty {
     body.dark .admin-table .admin-table__state {
         background-color: var(--default-form-dark);
     }
+
+
+    /* ---------- Page des comptes ---------- */
+    .admin-table--users tbody tr {
+        grid-template-areas:
+            "name    name    state"
+            "email   email   email"
+            "role    date    date"
+            "actions actions actions";
+    }
+
+    .admin-table--users .admin-table__email {
+        grid-area: email;
+        padding-top: 1rem;
+    }
+
+    .admin-table--users .admin-table__role {
+        grid-area: role;
+        padding-top: 1rem;
+        padding-right: 0.5rem;
+        text-align: left;
+    }
+
+    /* La date reste sur une seule ligne, à côté du badge */
+    .admin-table--users .admin-table__date {
+        grid-area: date;
+        align-self: end;
+        padding-left: 0;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+
+    /* ---------- Page des crèmeries ---------- */
+    .admin-table--shops tbody tr {
+        grid-template-areas:
+            "name    name    state"
+            "city    owner   owner"
+            "orders  orders  orders"
+            "actions actions actions";
+    }
+
+    .admin-table--shops .admin-table__city {
+        grid-area: city;
+        padding-top: 1rem;
+        padding-right: 0.25rem;
+    }
+
+    .admin-table--shops .admin-table__owner {
+        grid-area: owner;
+        padding-top: 1rem;
+        padding-left: 0;
+    }
+
+    .admin-table--shops .admin-table__orders {
+        grid-area: orders;
+        padding-top: 0.5rem;
+    }
 }
 
-/* --------------------------------------------------
-    TRÈS PETITS ÉCRANS : la date passe sous le badge du rôle
--------------------------------------------------- */
-@media screen and (max-width: 350px) {
 
-    .admin-table tbody tr,
-    .admin-table tbody tr:nth-child(even) {
+/* --------------------------------------------------
+    MOBILE : une carte par ligne, et filtres en grille
+-------------------------------------------------- */
+@media screen and (max-width: 850px) {
+
+
+    .admin-filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .admin-filters__link {
+        padding: 0.4rem 0.5rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .admin-filters__extra {
+        display: none;
+    }
+
+    /* « Toutes les crèmeries » prend toute la ligne */
+    .admin-filters__link--all {
+        grid-column: 1 / -1;
+    }
+
+    /* Une seule carte par ligne */
+    .admin-table tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* --------------------------------------------------
+    TRÈS PETITS ÉCRANS (page des comptes)
+-------------------------------------------------- */
+@media screen and (max-width: 400px) {
+
+    .admin-table--users tbody tr {
         grid-template-areas:
             "name    name    state"
             "email   email   email"
@@ -368,17 +485,17 @@ body.dark .admin__empty {
             "actions actions actions";
     }
 
-    .admin-table .admin-table__date {
+    .admin-table--users .admin-table__date {
         padding-top: 0.5rem;
         padding-left: 1.25rem;
     }
 
-    /* Sous le badge, le point « · » n'a plus de sens : on garde seulement « depuis le » */
-    .admin-table__label {
+    /* Sous le badge, le point « · » n'a plus de sens : on garde seulement « Depuis le » */
+    .admin-table__date .admin-table__label {
         font-size: 0;
     }
 
-    .admin-table__label::after {
+    .admin-table__date .admin-table__label::after {
         content: "Depuis le ";
         font-size: 0.9rem;
     }

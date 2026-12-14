@@ -14,7 +14,7 @@
 </div>
 
 {% if users is not empty %}
-<table class="admin-table">
+<table class="admin-table admin-table--users">
     <thead>
         <tr>
             <th scope="col">Nom</th>
@@ -22,7 +22,7 @@
             <th scope="col" class="admin-table__role">Rôle</th>
             <th scope="col">Inscription</th>
             <th scope="col" class="admin-table__state">État</th>
-            <th scope="col" class="admin-table__actions">Actions</th>
+            <th scope="col" class="admin-table__actions"><span>Actions</span></th>
         </tr>
     </thead>
 

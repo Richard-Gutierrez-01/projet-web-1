@@ -42,20 +42,22 @@ class AdminController {
         return $user;
     }
 
-    // Filtre de la liste des comptes : 'client', 'owner', 'inactive' ou '' (tous). Toute autre valeur affiche tous les comptes.
-    private function readUserFilter(array $data): string {
+    // Lit le filtre de la liste. Retourne '' (tout afficher) si la valeur n'est pas permise.
+    private function readFilter(array $data, array $allowed): string {
         $filter = $data['filter'] ?? '';
-        return in_array($filter, ['client', 'owner', 'inactive']) ? $filter : '';
+        return in_array($filter, $allowed) ? $filter : '';
     }
 
-    // Retour à la liste des comptes, en gardant le filtre choisi
-    private function redirectToUsers(string $filter) {
-        $url = 'admin/users';
+    // Retour à une liste (ex. : 'admin/users'), en gardant le filtre choisi
+    private function redirectWithFilter(string $url, string $filter) {
         if ($filter !== '') {
             $url .= '?filter=' . $filter;
         }
         return View::redirect($url);
     }
+
+    // Filtres permis pour la liste des comptes
+    private const USER_FILTERS = ['client', 'owner', 'inactive'];
 
     // Retourne le compte visé (client ou propriétaire seulement), sinon affiche la page 404
     private function findManagedUser(array $params): ?array {
@@ -77,7 +79,7 @@ class AdminController {
         $admin = $this->requireAdmin();
         if (!$admin) return;
 
-        $filter = $this->readUserFilter($data);
+        $filter = $this->readFilter($data, self::USER_FILTERS);
         $userModel = new User;
 
         return View::render('admin/users', [
@@ -110,10 +112,10 @@ class AdminController {
             ? "Le compte de $name a été désactivé."
             : "Le compte de $name n'a pas pu être désactivé.";
 
-        return $this->redirectToUsers($this->readUserFilter($data));
+        return $this->redirectWithFilter('admin/users', $this->readFilter($data, self::USER_FILTERS));
     }
 
-    // POST Les crèmeries d'un propriétaire restent désactivées : l'administrateur les réactive une par une.
+    // POST les crèmeries d'un propriétaire restent désactivées : l'administrateur les réactive une par une.
     public function reactivateUser($data = [], $params = []) {
         $admin = $this->requireAdmin();
         if (!$admin) return;
@@ -133,6 +135,89 @@ class AdminController {
             $_SESSION['flash'] = "Le compte de $name n'a pas pu être réactivé.";
         }
 
-        return $this->redirectToUsers($this->readUserFilter($data));
+        return $this->redirectWithFilter('admin/users', $this->readFilter($data, self::USER_FILTERS));
+    }
+
+    // Filtres permis pour la liste des crèmeries
+    private const SHOP_FILTERS = ['active', 'inactive'];
+
+    // Retourne la crèmerie visée (active ou non), sinon affiche la page 404
+    private function findShop(array $params): ?array {
+        $id = filter_var($params['id'] ?? '', FILTER_VALIDATE_INT);
+        $shop = ($id === false) ? false : (new Shop)->selectId($id);
+
+        if (!$shop) {
+            http_response_code(404);
+            View::render('error', ['message' => "Cette crèmerie n'existe pas."]);
+            return null;
+        }
+
+        return $shop;
+    }
+
+    // GET /admin/shops  (filtre : ?filter=active ou inactive)
+    public function shops($data = []) {
+        $admin = $this->requireAdmin();
+        if (!$admin) return;
+
+        $filter = $this->readFilter($data, self::SHOP_FILTERS);
+        $shopModel = new Shop;
+
+        return View::render('admin/shops', [
+            'shops'  => $shopModel->selectForAdmin($filter),
+            'counts' => $shopModel->countForAdmin(),
+            'filter' => $filter
+        ]);
+    }
+
+    // POST /admin/shops/deactivate?id=9
+    public function deactivateShop($data = [], $params = []) {
+        $admin = $this->requireAdmin();
+        if (!$admin) return;
+
+        $shop = $this->findShop($params);
+        if (!$shop) return;
+
+        $_SESSION['flash'] = (new Shop)->setActiveByAdmin((int) $shop['id'], false)
+            ? "La crèmerie {$shop['name']} a été désactivée."
+            : "La crèmerie {$shop['name']} n'a pas pu être désactivée.";
+
+        return $this->redirectWithFilter('admin/shops', $this->readFilter($data, self::SHOP_FILTERS));
+    }
+
+    // POST /admin/shops/reactivate?id=9 refusé si le propriétaire est désactivé.
+    public function reactivateShop($data = [], $params = []) {
+        $admin = $this->requireAdmin();
+        if (!$admin) return;
+
+        $shop = $this->findShop($params);
+        if (!$shop) return;
+
+        $owner = (new User)->selectId((int) $shop['owner_user_id']);
+
+        if (!$owner || (int) $owner['is_active'] !== 1) {
+            $_SESSION['flash'] = "Le propriétaire de {$shop['name']} est désactivé : réactivez d'abord son compte dans la page Les comptes.";
+        } elseif ((new Shop)->setActiveByAdmin((int) $shop['id'], true)) {
+            $_SESSION['flash'] = "La crèmerie {$shop['name']} a été réactivée.";
+        } else {
+            $_SESSION['flash'] = "La crèmerie {$shop['name']} n'a pas pu être réactivée.";
+        }
+
+        return $this->redirectWithFilter('admin/shops', $this->readFilter($data, self::SHOP_FILTERS));
+    }
+
+    // POST /admin/shops/delete?id=9  (seulement si la crèmerie n'a aucune commande (vérifié par la requête SQL elle-même))
+    public function deleteShop($data = [], $params = []) {
+        $admin = $this->requireAdmin();
+        if (!$admin) return;
+
+        $shop = $this->findShop($params);
+        if (!$shop) return;
+
+        $_SESSION['flash'] = (new Shop)->deleteWithoutOrders((int) $shop['id'])
+            ? "La crèmerie {$shop['name']} a été supprimée."
+            : "La crèmerie {$shop['name']} a des commandes : elle ne peut pas être supprimée, mais vous pouvez la désactiver.";
+
+        return $this->redirectWithFilter('admin/shops', $this->readFilter($data, self::SHOP_FILTERS));
     }
 }
