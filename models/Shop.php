@@ -321,4 +321,66 @@ class Shop extends CRUD {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+        // Crèmeries de l'espace administrateur, avec la ville, le propriétaire et le nombre de commandes.
+    // $filter : 'active', 'inactive' ou '' (toutes). Seuls des morceaux de SQL fixes sont ajoutés à la requête, jamais la valeur reçue.
+    public function selectForAdmin(string $filter = ''): array {
+        $sql = "SELECT s.id, s.name, s.is_active,
+                    c.name AS city_name,
+                    u.first_name AS owner_first_name,
+                    u.last_name AS owner_last_name,
+                    (SELECT COUNT(*) FROM orders AS o WHERE o.shop_id = s.id) AS order_count
+                FROM shops AS s
+                INNER JOIN cities AS c ON c.id = s.city_id
+                INNER JOIN users AS u ON u.id = s.owner_user_id";
+
+        if ($filter === 'active') {
+            $sql .= " WHERE s.is_active = 1";
+        } elseif ($filter === 'inactive') {
+            $sql .= " WHERE s.is_active = 0";
+        }
+
+        $sql .= " ORDER BY s.name ASC";
+
+        $stmt = $this->query($sql);
+        return $stmt->fetchAll();
+    }
+
+    // Nombres affichés dans les filtres : toutes, actives, désactivées
+    public function countForAdmin(): array {
+        $sql = "SELECT COUNT(*) AS total,
+                    COALESCE(SUM(is_active = 1), 0) AS active,
+                    COALESCE(SUM(is_active = 0), 0) AS inactive
+                FROM shops";
+
+        $stmt = $this->query($sql);
+        return $stmt->fetch();
+    }
+
+    // Désactive (false) ou réactive (true) n'importe quelle crèmerie. Réservé à l'administrateur.
+    public function setActiveByAdmin(int $id, bool $isActive): bool {
+        $sql = "UPDATE shops SET is_active = :is_active WHERE id = :id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':is_active', $isActive ? 1 : 0, \PDO::PARAM_INT);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        return $stmt->execute();
+    }
+
+    // Supprime une crèmerie, seulement si elle n'a aucune commande
+    // Ses images, catégories, produits, avis et favoris sont supprimés aussi (ON DELETE CASCADE dans la base).
+    public function deleteWithoutOrders(int $id): bool {
+        try {
+            $sql = "DELETE FROM shops
+                    WHERE id = :id
+                      AND NOT EXISTS (SELECT 1 FROM orders WHERE orders.shop_id = shops.id)";
+            $stmt = $this->prepare($sql);
+            $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->rowCount() === 1;
+        } catch (\Throwable $error) {
+            // Ex. : la base refuse la suppression (clé étrangère)
+            return false;
+        }
+    }
 }
