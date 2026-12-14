@@ -21,7 +21,7 @@
     text-decoration: none;
 }
 
-/* Le filtre choisi (aria-current) : brun plein */
+
 .admin-filters__link[aria-current="page"] {
     border-color: var(--chocolat-milk);
     background-color: var(--chocolat-milk);
@@ -118,9 +118,7 @@
     --admin-actions-col: 9.5rem;
 }
 
-/* Boutons de la page des crèmeries : 2 colonnes de largeur fixe, comme sur la maquette.
-   Désactiver/Réactiver commence toujours au même endroit (1re colonne), Supprimer dans la 2e.
-   Les boutons gardent leur largeur naturelle et s'alignent au début de leur colonne. */
+
 .admin-actions {
     display: grid;
     grid-template-columns: repeat(2, var(--admin-actions-col));
@@ -142,8 +140,7 @@
     text-align: center;
 }
 
-/* Page des comptes : Désactiver et Réactiver ont la même largeur (comme sur la maquette),
-   et le titre « Actions » est centré au-dessus de cette largeur */
+
 .admin-table--users {
     --admin-actions-col: 9.5rem;
 }
@@ -194,7 +191,6 @@
     color: #000;
 }
 
-/* Boutons : Désactiver (contour noir), Réactiver (brun plein), Supprimer (contour rouge) */
 .admin-btn {
     padding: 0.5rem 1.25rem;
     border: 2px solid #000;
@@ -250,8 +246,7 @@ body.dark .admin__empty {
 
 
 /* --------------------------------------------------
-    PETIT ÉCRAN D'ORDINATEUR : moins d'espace autour des cellules,
-    pour que le tableau entre dans l'écran
+    TABLETTE
 -------------------------------------------------- */
 @media screen and (max-width: 1300px) {
     .admin-table th,
@@ -262,8 +257,8 @@ body.dark .admin__empty {
 
 
 /* --------------------------------------------------
-    TABLETTE ET MOBILE : le tableau devient des cartes
-    (2 cartes par ligne en tablette, 1 en mobile : voir plus bas)
+    TABLETTE PETIT ET MOBILE : le tableau devient des cartes
+    (2 cartes par ligne en tablette, 1 en mobile )
 -------------------------------------------------- */
 @media screen and (max-width: 1100px) {
 
@@ -285,7 +280,7 @@ body.dark .admin__empty {
         gap: 1.5rem;
     }
 
-    /* Carte (la disposition des cellules est propre à chaque page, plus bas) */
+    /* Carte  */
     .admin-table tbody tr,
     .admin-table tbody tr:nth-child(even) {
         display: grid;
@@ -300,13 +295,11 @@ body.dark .admin__empty {
     .admin-table tbody td {
         padding: 0 1.25rem;
         border: none;
-        border-radius: 0; /* Annule les coins arrondis de la dernière ligne (version bureau) */
+        border-radius: 0; /* Annule les coins arrondis de la dernière ligne  */
         font-weight: 400;
         white-space: normal; /* Dans les cartes, le texte peut passer à la ligne */
     }
 
-    /* Annule aussi les coins arrondis de la dernière ligne de la version bureau.
-       Ces sélecteurs sont plus spécifiques : il faut les répéter pour les annuler. */
     .admin-table tbody tr:last-child td:first-child,
     .admin-table tbody tr:last-child td:last-child {
         border-radius: 0;
@@ -334,7 +327,6 @@ body.dark .admin__empty {
         text-align: right;
     }
 
-    /* Annule le width: 100% de la version bureau (sinon le bouton dépasse de la carte) */
     .admin-table .admin-table__actions {
         grid-area: actions;
         align-self: end;
@@ -343,7 +335,6 @@ body.dark .admin__empty {
         text-align: left;
     }
 
-    /* Boutons empilés, pleine largeur (au lieu de la grille de 2 colonnes) */
     .admin-actions {
         display: flex;
         flex-direction: column;
@@ -451,7 +442,7 @@ body.dark .admin__empty {
 -------------------------------------------------- */
 @media screen and (max-width: 850px) {
 
-    /* Filtres : grille de 2 colonnes, sans les nombres */
+
     .admin-filters {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -481,7 +472,7 @@ body.dark .admin__empty {
 
 
 /* --------------------------------------------------
-    TRÈS PETITS ÉCRANS (page des comptes) : la date passe sous le badge du rôle
+    TRÈS PETITS ÉCRANS (page des comptes)
 -------------------------------------------------- */
 @media screen and (max-width: 400px) {
 
