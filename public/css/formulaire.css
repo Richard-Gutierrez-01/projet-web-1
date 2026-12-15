@@ -219,10 +219,11 @@
     }
 
     .btn-image,
-    .btn-image_delete{
+    .btn-image_delete {
         grid-column: 1 / -1;
         justify-self: start;
-	    width: 12rem;
+        width: fit-content;
+        padding-inline: 1.5rem;
     }
 
     /* IMG (preview) */
