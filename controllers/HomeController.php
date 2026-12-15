@@ -2,12 +2,16 @@
 namespace App\Controllers;
 
 use App\Providers\View;
+use App\Models\Province;
 use App\Models\City;
 use App\Models\Category;
 use App\Models\Shop;
 
 class HomeController {
     public function index() {
+        $province = new Province;
+        $provinces = $province->select('name');
+
         $city = new City;
         $cities = $city->select('name');
 
@@ -16,6 +20,7 @@ class HomeController {
 
         $form = [
             'search' => $_GET['search'] ?? '',
+            'province_id' => $_GET['province_id'] ?? '',
             'city_id' => $_GET['city_id'] ?? '',
             'categories' => is_array($_GET['categories'] ?? null) ? array_map('intval', $_GET['categories']) : [],
             'sort' => $_GET['sort'] ?? 'name',
@@ -40,6 +45,7 @@ class HomeController {
         }
 
         View::render('home', [
+            'provinces' => $provinces,
             'cities' => $cities,
             'categories' => $categories,
             'shops' => $shops,
