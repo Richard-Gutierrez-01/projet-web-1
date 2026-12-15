@@ -201,10 +201,12 @@ class Shop extends CRUD {
         $stmt->bindValue(':owner_id', $ownerId);
         return $stmt->execute();
     }
+    
     // Recherche et filtre les crèmeries actives (accueil et API /api/shops)
-    // Retourne false si la ville, une catégorie ou le tri est invalide
+    // Retourne false si la province, la ville, une catégorie ou le tri est invalide
     public function search(array $filters = [], string $sort = 'name') {
         $search = trim((string)($filters['search'] ?? ''));
+        $provinceId = trim((string)($filters['province_id'] ?? ''));
         $cityId = isset($filters['city_id']) && $filters['city_id'] !== '' ? (int)$filters['city_id'] : 0;
 
         $rawCategories = $filters['categories'] ?? [];
@@ -215,6 +217,15 @@ class Shop extends CRUD {
                 if ($id > 0 && !in_array($id, $categoryIds, true)) {
                     $categoryIds[] = $id;
                 }
+            }
+        }
+
+        if ($provinceId !== '') {
+            $stmt = $this->prepare("SELECT 1 FROM provinces WHERE id = :id");
+            $stmt->bindValue(':id', $provinceId);
+            $stmt->execute();
+            if (!$stmt->fetch()) {
+                return false;
             }
         }
 
@@ -242,6 +253,9 @@ class Shop extends CRUD {
                 break;
             case 'newest':
                 $orderBy = "ORDER BY s.created DESC, s.name ASC, s.id ASC";
+                break;
+            case 'province':
+                $orderBy = "ORDER BY p.name ASC, c.name ASC, s.name ASC, s.id ASC";
                 break;
             case 'name':
                 $orderBy = "ORDER BY s.name ASC, s.id ASC";
@@ -280,6 +294,11 @@ class Shop extends CRUD {
             $pattern = '%' . $search . '%';
             $params[':search_name'] = $pattern;
             $params[':search_desc'] = $pattern;
+        }
+
+        if ($provinceId !== '') {
+            $sql .= " AND c.province_id = :province_id";
+            $params[':province_id'] = $provinceId;
         }
 
         if ($cityId > 0) {
