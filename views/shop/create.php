@@ -4,14 +4,15 @@
 
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/FormValidator.js"></script>
-    {# À IMPLÉMENTER : villes selon la province  et images dynamiques  #}
+    <script type="module" src="{{ asset }}/js/cities.js"></script>
+    <script type="module" src="{{ asset }}/js/shop-images.js"></script>
 {% endblock %}
 
 {% block main %}
 <h1 class="ajout_creme">Ajouter une crèmerie</h1>
 
 <form-validator>
-<form method="post" action="{{ base }}/shops/create" class="formulaire_creme">
+<form method="post" action="{{ base }}/shops/create" class="formulaire_creme" data-base-url="{{ base }}">
 
     {{ include('partials/shop_fields.php') }}
 
