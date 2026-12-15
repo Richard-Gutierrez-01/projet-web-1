@@ -5,11 +5,12 @@
 {% block scripts %}
     <script type="module" src="{{ asset }}/js/SearchHistory.js"></script>
     <script type="module" src="{{ asset }}/js/live-search.js"></script>
+    <script type="module" src="{{ asset }}/js/cities.js"></script>
 {% endblock %}
 
 {% block main %}
 <live-search src="{{ base }}/api/shops" base-url="{{ base }}" asset-url="{{ asset }}">
-    <form method="get" action="{{ base }}/" role="search">
+    <form method="get" action="{{ base }}/" role="search" data-base-url="{{ base }}">
         <div class="search-bar">
             <div class="search-field">
                 <label for="search">Recherche</label>
@@ -42,16 +43,35 @@
             </div>
 
             <div>
+                <label for="province">Province</label>
+                <select id="province" name="province_id">
+                    <option value="">Toutes les provinces</option>
+                    {% for province in provinces %}
+                        <option
+                            value="{{ province.id }}"
+                            {% if form.province_id == province.id %}selected{% endif %}
+                        >
+                            {{ province.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
                 <label for="city">Ville</label>
                 <select id="city" name="city_id">
                     <option value="">Toutes les villes</option>
-                    {% for city in cities %}
-                        <option
-                            value="{{ city.id }}"
-                            {% if form.city_id == city.id %}selected{% endif %}
-                        >
-                            {{ city.name }}
-                        </option>
+                    {% for province in provinces %}
+                        <optgroup label="{{ province.name }}">
+                            {% for city in cities|filter(city => city.province_id == province.id) %}
+                                <option
+                                    value="{{ city.id }}"
+                                    {% if form.city_id == city.id %}selected{% endif %}
+                                >
+                                    {{ city.name }}
+                                </option>
+                            {% endfor %}
+                        </optgroup>
                     {% endfor %}
                 </select>
             </div>
@@ -79,6 +99,9 @@
                 <select id="sort" name="sort">
                     <option value="name" {% if form.sort == 'name' %}selected{% endif %}>
                         Nom (A à Z)
+                    </option>
+                    <option value="province" {% if form.sort == 'province' %}selected{% endif %}>
+                        Province (A à Z)
                     </option>
                     <option value="rating" {% if form.sort == 'rating' %}selected{% endif %}>
                         Note (plus élevée d'abord)
