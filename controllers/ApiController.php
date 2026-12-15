@@ -16,6 +16,7 @@ class ApiController {
         $sort = $_GET['sort'] ?? 'name';
         $filters = [
             'search' => $_GET['search'] ?? '',
+            'province_id' => $_GET['province_id'] ?? '',
             'city_id' => $_GET['city_id'] ?? '',
             'categories' => $_GET['categories'] ?? [],
         ];
@@ -62,10 +63,17 @@ class ApiController {
             ];
         }
 
+        $provinceModel = new Province;
+        $provinces = array_map(fn($p) => [
+            'id' => $p['id'],
+            'name' => $p['name'],
+        ], $provinceModel->select('name'));
+
         $cityModel = new City;
         $cities = array_map(fn($c) => [
             'id' => (int)$c['id'],
             'name' => $c['name'],
+            'province_id' => $c['province_id'],
         ], $cityModel->select('name'));
 
         $categoryModel = new Category;
@@ -78,6 +86,7 @@ class ApiController {
             'shops' => $formattedShops,
             'categories' => $categories,
             'cities' => $cities,
+            'provinces' => $provinces,
         ]);
     }
 
